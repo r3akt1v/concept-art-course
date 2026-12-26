@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" font-family="Arial, sans-serif">
+  <rect width="760" height="450" fill="#FAFAF7"/>
+  <text x="380" y="30" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">Цветовой этюд с кадра — по шагам</text>
+
+  <!-- Шаг 1: кадр-референс (условный) -->
+  <g transform="translate(30,60)">
+    <rect width="200" height="112" fill="#1B2A45"/>
+    <rect x="0" y="66" width="200" height="46" fill="#31456B"/>
+    <circle cx="150" cy="34" r="22" fill="#F2C879"/>
+    <rect x="30" y="40" width="46" height="72" fill="#0E1626"/>
+    <rect x="86" y="58" width="30" height="54" fill="#22334F"/>
+    <polygon points="150,56 200,60 200,66 150,60" fill="#F2C879" opacity="0.5"/>
+    <rect x="120" y="70" width="18" height="42" rx="6" fill="#C9593F"/>
+    <text x="100" y="136" font-size="12" text-anchor="middle" fill="#333">1. Референс (film-grab.com)</text>
+    <text x="100" y="152" font-size="11" text-anchor="middle" fill="#666">рядом в PureRef, не под холстом</text>
+  </g>
+
+  <!-- Шаг 2: пятна -->
+  <g transform="translate(280,60)">
+    <rect width="200" height="112" fill="#22334F"/>
+    <rect x="0" y="66" width="200" height="46" fill="#31456B"/>
+    <ellipse cx="150" cy="34" rx="30" ry="24" fill="#E8B964"/>
+    <rect x="28" y="38" width="50" height="74" fill="#101B30"/>
+    <rect x="120" y="68" width="20" height="44" rx="7" fill="#C9593F"/>
+    <text x="100" y="136" font-size="12" text-anchor="middle" fill="#333">2. 3–5 пятен, крупная кисть</text>
+    <text x="100" y="152" font-size="11" text-anchor="middle" fill="#666">первые 5–7 минут, никаких деталей</text>
+  </g>
+
+  <!-- Шаг 3: уточнение -->
+  <g transform="translate(530,60)">
+    <rect width="200" height="112" fill="#1B2A45"/>
+    <rect x="0" y="66" width="200" height="46" fill="#31456B"/>
+    <circle cx="150" cy="34" r="22" fill="#F2C879"/>
+    <circle cx="150" cy="34" r="30" fill="none" stroke="#E8B964" stroke-width="6" opacity="0.5"/>
+    <rect x="30" y="40" width="46" height="72" fill="#0E1626"/>
+    <rect x="86" y="58" width="30" height="54" fill="#22334F"/>
+    <rect x="120" y="70" width="18" height="42" rx="6" fill="#C9593F"/>
+    <rect x="124" y="66" width="10" height="8" rx="3" fill="#E8956B"/>
+    <text x="100" y="136" font-size="12" text-anchor="middle" fill="#333">3. 1–2 акцента, стоп</text>
+    <text x="100" y="152" font-size="11" text-anchor="middle" fill="#666">15–25 минут всего, не доводить!</text>
+  </g>
+
+  <!-- правила -->
+  <rect x="30" y="222" width="340" height="208" rx="6" fill="#FFFFFF" stroke="#999"/>
+  <text x="46" y="246" font-size="14" font-weight="bold" fill="#222">Правила этюда</text>
+  <g font-size="12" fill="#333">
+    <text x="46" y="270">• Холст маленький: 800–1200 px по ширине.</text>
+    <text x="46" y="290">• Прищурься: сначала 3–5 главных пятен.</text>
+    <text x="46" y="310">• Пипетка по референсу ЗАПРЕЩЕНА —</text>
+    <text x="58" y="326">подбирай цвет в селекторе сам.</text>
+    <text x="46" y="346">• Лица — три мазка, руки — одно пятно.</text>
+    <text x="46" y="366">• 15–25 минут, таймер. Не успела —</text>
+    <text x="58" y="382">значит, лезла в детали.</text>
+    <text x="46" y="402">• Крупная кисть, зум не ближе 50%.</text>
+  </g>
+
+  <!-- разбор после -->
+  <rect x="390" y="222" width="340" height="208" rx="6" fill="#FFFFFF" stroke="#999"/>
+  <text x="406" y="246" font-size="14" font-weight="bold" fill="#222">После — разбор одной строкой</text>
+  <g font-size="12" fill="#333">
+    <text x="406" y="270">1. Какая гармония у кадра?</text>
+    <text x="406" y="290">2. Где акцент? Чем сделан:</text>
+    <text x="418" y="306">тон, насыщенность или оттенок?</text>
+    <text x="406" y="326">3. Температура света vs тени?</text>
+    <text x="406" y="346">4. Пропорции 60/30/10 какие?</text>
+  </g>
+  <rect x="406" y="360" width="308" height="56" rx="4" fill="#F0EDE4"/>
+  <text x="416" y="380" font-size="11" fill="#333">Пример записи: «раздельная комплементарная,</text>
+  <text x="416" y="396" font-size="11" fill="#333">акцент — красная фигура (тон+оттенок), тени</text>
+  <text x="416" y="411" font-size="11" fill="#333">синие при тёплом лунном (!) свете»</text>
+  <text x="380" y="444" font-size="11" fill="#555" text-anchor="middle">Заметка: в кино часто «врут» ради красоты — луна тёплая, а тени синие. Заметил такое — записывай, это фирменные приёмы.</text>
+</svg>

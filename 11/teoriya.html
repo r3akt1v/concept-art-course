@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пайплайн и инструменты — Теория — Курс концепт-арта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf5f8; --card:#ffffff; --ink:#3a2a33; --ink2:#8d6f7e;
+  --teal:#e0578a; --violet:#a75fc0; --line:#f3dce5; --soft:#fae9f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+/* сайдбар */
+.sidebar{width:290px;flex-shrink:0;background:var(--card);border-right:1px solid var(--line);
+  height:100vh;position:sticky;top:0;overflow-y:auto;padding:18px 14px}
+.sidebar h1{font-size:17px;margin:4px 8px 14px;line-height:1.3}
+.sidebar h1 small{display:block;font-size:12px;color:var(--ink2);font-weight:400}
+.mod{margin-bottom:4px}
+.mod-head{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;
+  cursor:pointer;user-select:none;font-weight:600;font-size:14px}
+.mod-head:hover{background:var(--soft)}
+.mod-num{width:26px;height:26px;flex-shrink:0;border-radius:8px;background:var(--soft);
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2)}
+.mod.open .mod-num{background:var(--teal);color:#fff}
+.mod-bar{height:4px;border-radius:2px;background:var(--soft);margin:3px 8px 6px 42px;overflow:hidden}
+.mod-bar i{display:block;height:100%;width:0%;background:var(--teal);border-radius:2px;transition:width .3s}
+.mod-links{display:none;padding:0 0 6px 42px}
+.mod.open .mod-links{display:block}
+.mod-links a{display:block;padding:4px 8px;font-size:13.5px;color:var(--ink2);border-radius:8px}
+.mod-links a:hover{color:var(--ink);background:var(--soft);text-decoration:none}
+.mod-links a.active{color:var(--violet);font-weight:600;background:#f5e6f8}
+.home-link{display:block;padding:7px 8px;margin-bottom:8px;font-weight:700;font-size:14px;border-radius:10px;color:var(--ink)}
+.home-link:hover{background:var(--soft);text-decoration:none}
+/* контент */
+.content{flex:1;min-width:0;padding:28px 20px 80px}
+.page{max-width:780px;margin:0 auto}
+.crumb{font-size:13px;color:var(--ink2);margin-bottom:10px}
+.crumb a{color:var(--ink2)}
+h1.pagetitle{font-size:28px;line-height:1.25;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 30px;
+  box-shadow:0 1px 4px rgba(60,50,30,.05)}
+/* типографика контента */
+.card h1{font-size:24px;margin:26px 0 12px;line-height:1.3}
+.card h2{font-size:20px;margin:30px 0 10px;line-height:1.35;padding-bottom:6px;border-bottom:2px solid var(--soft)}
+.card h3{font-size:17px;margin:22px 0 8px}
+.card h4{font-size:15px;margin:18px 0 6px}
+.card p{margin:10px 0}
+.card img{max-width:100%;height:auto;border-radius:12px;margin:8px 0;background:#fff}
+.card blockquote{margin:14px 0;padding:12px 16px;border-left:4px solid var(--teal);
+  background:#eef7f5;border-radius:0 12px 12px 0;color:#8a3a5c}
+.card blockquote p{margin:4px 0}
+.card code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px;
+  font-family:'JetBrains Mono',Consolas,monospace}
+.card pre{background:#2e2a35;color:#e8e4f0;padding:14px 16px;border-radius:12px;overflow-x:auto}
+.card pre code{background:none;color:inherit;padding:0}
+.card table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+.card table thead{display:table-header-group}
+.card table.tablefix{display:table}
+.card th,.card td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.card th{background:var(--soft);font-weight:600}
+.card tr:nth-child(even) td{background:#fdf8fa}
+.card hr{border:none;border-top:2px solid var(--soft);margin:26px 0}
+.card ul,.card ol{padding-left:24px}
+.card li{margin:5px 0}
+/* чекбоксы */
+li.task{list-style:none;margin-left:-20px}
+li.task input[type=checkbox]{appearance:none;width:19px;height:19px;border:2px solid #dfb8c9;
+  border-radius:6px;vertical-align:-4px;margin-right:9px;cursor:pointer;position:relative;background:#fff;transition:all .15s}
+li.task input[type=checkbox]:checked{background:var(--teal);border-color:var(--teal)}
+li.task input[type=checkbox]:checked::after{content:'';position:absolute;left:5px;top:1.5px;
+  width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+li.task.done{color:var(--ink2)}
+li.task.done .tasktext{text-decoration:line-through;text-decoration-color:#d0a4b8}
+.progressline{display:flex;align-items:center;gap:10px;margin:14px 0;padding:10px 14px;
+  background:var(--soft);border-radius:12px;font-size:13.5px;color:var(--ink2)}
+.progressline .cnt{white-space:nowrap;min-width:44px}
+.progressline .bar{flex:1;height:6px;border-radius:3px;background:#f0d8e2;overflow:hidden}
+.progressline .bar i{display:block;height:100%;background:var(--teal);width:0%;transition:width .3s}
+/* навигация пред/след */
+.prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.prevnext a{flex:1;max-width:48%;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;font-size:14px;color:var(--ink)}
+.prevnext a:hover{border-color:var(--teal);text-decoration:none}
+.prevnext .lbl{font-size:12px;color:var(--ink2);display:block}
+.prevnext a.next{text-align:right}
+/* главная */
+.hero{background:linear-gradient(135deg,#c05fc5 0%,#e0578a 55%,#f082a8 100%);border-radius:20px;color:#fff;
+  padding:34px 30px;margin-bottom:24px}
+.hero h1{margin:0 0 8px;font-size:27px}
+.hero p{margin:4px 0;opacity:.92;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stats span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:99px;font-size:13px}
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:8px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+  display:flex;flex-direction:column;gap:6px;transition:all .15s;color:var(--ink)}
+.mcard:hover{border-color:var(--teal);box-shadow:0 3px 12px rgba(224,87,138,.15);text-decoration:none;transform:translateY(-2px)}
+.mcard .num{font-size:12px;color:var(--violet);font-weight:700}
+.mcard .ttl{font-weight:700;font-size:15.5px;line-height:1.3}
+.mcard .dsc{font-size:13px;color:var(--ink2);flex:1}
+.mcard .wks{font-size:12px;color:var(--teal);font-weight:600}
+.mcard .bar{height:5px;border-radius:3px;background:var(--soft);overflow:hidden}
+.mcard .bar i{display:block;height:100%;width:0%;background:var(--teal)}
+/* работы Шу в разборе */
+.workrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px}
+.worklink{display:block;flex:1 1 200px;max-width:340px}
+.workimg{width:100%;border-radius:12px;border:1px solid var(--line);display:block;
+  transition:transform .15s, box-shadow .15s}
+.worklink:hover .workimg{transform:scale(1.015);box-shadow:0 4px 14px rgba(60,50,30,.14)}
+/* гамбургер */
+.burger{display:none;position:fixed;top:12px;left:12px;z-index:60;width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;line-height:1;padding:9px}
+.overlay{display:none}
+@media (max-width:900px){
+  .burger{display:block}
+  .sidebar{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);transition:transform .25s;width:300px}
+  .sidebar.show{transform:none}
+  .overlay.show{display:block;position:fixed;inset:0;background:rgba(40,35,50,.35);z-index:40}
+  .content{padding:66px 14px 60px}
+  .card{padding:20px 18px}
+  h1.pagetitle{font-size:23px}
+  .card h1{font-size:21px}
+}
+@media print{.sidebar,.burger,.prevnext,.progressline{display:none}.content{padding:0}}
+</style>
+</head>
+<body data-page="11_teoriya">
+<button class="burger" onclick="burger()" aria-label="меню">☰</button>
+<div class="overlay" onclick="burger()"></div>
+<div class="layout">
+<nav class="sidebar">
+  <h1>Курс концепт-арта<small>от нуля до портфолио · 26 недель</small></h1>
+  <a class="home-link" href="../index.html">⌂ Главная</a>
+<div class="mod" data-pages="00_index 00_analiz 00_programmy 00_raspisanie 00_praktika_start 00_razminki 00_treker 00_resursy_obshie 00_glossary"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">00</span><span>Старт</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../00/index.html">★ Обзор</a><a href="../00/analiz.html">Разбор твоих работ</a><a href="../00/programmy.html">Программы</a><a href="../00/raspisanie.html">Расписание</a><a href="../00/praktika_start.html">Практика старта</a><a href="../00/razminki.html">Разминки</a><a href="../00/treker.html">Трекер прогресса</a><a href="../00/resursy_obshie.html">Ресурсы общие</a><a href="../00/glossary.html">Словарик</a></div></div>
+<div class="mod" data-pages="01_index 01_teoriya 01_praktika 01_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">01</span><span>Конструкция и формы</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../01/index.html">★ Обзор</a><a href="../01/teoriya.html">Теория</a><a href="../01/praktika.html">Практика</a><a href="../01/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="02_index 02_teoriya 02_praktika 02_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">02</span><span>Перспектива</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../02/index.html">★ Обзор</a><a href="../02/teoriya.html">Теория</a><a href="../02/praktika.html">Практика</a><a href="../02/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="03_index 03_teoriya 03_praktika 03_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">03</span><span>Тон и свет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../03/index.html">★ Обзор</a><a href="../03/teoriya.html">Теория</a><a href="../03/praktika.html">Практика</a><a href="../03/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="04_index 04_teoriya 04_praktika 04_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">04</span><span>Цвет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../04/index.html">★ Обзор</a><a href="../04/teoriya.html">Теория</a><a href="../04/praktika.html">Практика</a><a href="../04/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="05_index 05_teoriya 05_praktika 05_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">05</span><span>Анатомия и фигура</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../05/index.html">★ Обзор</a><a href="../05/teoriya.html">Теория</a><a href="../05/praktika.html">Практика</a><a href="../05/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="06_index 06_teoriya 06_praktika 06_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">06</span><span>Композиция</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../06/index.html">★ Обзор</a><a href="../06/teoriya.html">Теория</a><a href="../06/praktika.html">Практика</a><a href="../06/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="07_index 07_teoriya 07_praktika 07_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">07</span><span>Дизайн персонажей</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../07/index.html">★ Обзор</a><a href="../07/teoriya.html">Теория</a><a href="../07/praktika.html">Практика</a><a href="../07/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="08_index 08_teoriya 08_praktika 08_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">08</span><span>Пропсы и оружие</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../08/index.html">★ Обзор</a><a href="../08/teoriya.html">Теория</a><a href="../08/praktika.html">Практика</a><a href="../08/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="09_index 09_teoriya 09_praktika 09_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">09</span><span>Окружение</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../09/index.html">★ Обзор</a><a href="../09/teoriya.html">Теория</a><a href="../09/praktika.html">Практика</a><a href="../09/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="10_index 10_teoriya 10_praktika 10_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">10</span><span>Существа</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../10/index.html">★ Обзор</a><a href="../10/teoriya.html">Теория</a><a href="../10/praktika.html">Практика</a><a href="../10/resursy.html">Ресурсы</a></div></div>
+<div class="mod open" data-pages="11_index 11_teoriya 11_praktika 11_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">11</span><span>Пайплайн и инструменты</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="index.html">★ Обзор</a><a class="active" href="teoriya.html">Теория</a><a href="praktika.html">Практика</a><a href="resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="12_index 12_teoriya 12_praktika 12_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">12</span><span>Портфолио и финальный проект</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../12/index.html">★ Обзор</a><a href="../12/teoriya.html">Теория</a><a href="../12/praktika.html">Практика</a><a href="../12/resursy.html">Ресурсы</a></div></div>
+</nav>
+<main class="content">
+<div class="page">
+<div class="crumb"><a href="../index.html">Главная</a> · Пайплайн и инструменты · недели 21–22</div><h1 class="pagetitle">Пайплайн и инструменты — Теория</h1><div class="card"><h1>Модуль 11. Пайплайн и инструменты — теория</h1>
+<blockquote>
+<p>Один урок = один день (план в <a href="index.html">README.md</a>). Это модуль про программы, поэтому правило особенное: <strong>не читай урок целиком, как книгу. Открой программу и повторяй каждый шаг сразу, абзац за абзацем.</strong> Прочитанное без нажатого — забудется к вечеру.</p>
+</blockquote>
+<hr>
+<h2>Урок 1. Как работают концепт-художники в студии</h2>
+<h3>День концептера</h3>
+<p>Представь: ты приходишь (или подключаешься удалённо) в студию. Утром арт-директор выдаёт <strong>бриф</strong>: «Нужен подъезд жилого дома для хоррора. Ночь. Героиня — подросток. До пятницы — три варианта, потом выберем один и доведём». Дальше твой цикл выглядит так:</p>
+<ol>
+<li><strong>Ресерч (30 мин – 2 ч).</strong> Собираешь референсы: фото подъездов, свет, материалы, чужие работы. Никто не рисует «из головы» — голова для решений, а не для хранения картинок.</li>
+<li><strong>Thumbnails (1–2 ч).</strong> 10–20 маленьких эскизов пятнами. Это ты уже умеешь из модуля 09.</li>
+<li><strong>Варианты (iterations).</strong> 2–3 лучших доводятся до «полусерого» состояния и показываются арт-директору. Он выбирает направление и говорит, что поправить. Фидбек — это не критика тебя, это настройка курса.</li>
+<li><strong>Доведение.</strong> Тут и начинаются инструменты этого модуля: блокинг в Blender для перспективы и света, фотобаш для текстур, 3D-манекен для позы. Поверх — ручная живопись.</li>
+<li><strong>Сдача.</strong> Финал + рабочие файлы. 3D-моделлер строит по твоему концепту локацию, художник по свету ставит её в движке.</li>
+</ol>
+<h3>Почему профи используют 3D и фото</h3>
+<p>Не потому что «не умеют рисовать» — наоборот, рисовать они умеют лучше всех. Причины другие:</p>
+<ul>
+<li><strong>Скорость.</strong> Комната в Blender — 40 минут, идеальная перспектива любого ракурса. Руками — вечер, и один ракурс.</li>
+<li><strong>Переделки бесплатны.</strong> Арт-директор: «А давай камеру ниже и свет слева». В 3D — 5 минут. В ручной перспективе — рисовать заново.</li>
+<li><strong>Свет честный.</strong> Рендер считает отскоки и тени физически. Ты потом корректируешь, но база верная.</li>
+<li><strong>Консистентность.</strong> Персонаж ходит по локации в десяти кадрах — пространство везде одно и то же.</li>
+</ul>
+<p>Важно понимать границу: <strong>3D и фото — это фундамент, а не дом.</strong> Картинка «голый рендер» выглядит мёртвой, «голый фотобаш» — как коллаж. Настроение, дизайн, стиль, детали-истории — это всё ещё ты. Твоя рука — последний и главный слой.</p>
+<h3>Photoshop — что знать на будущее</h3>
+<p>Честно и коротко. Photoshop — индустриальный стандарт в западных студиях, и в требованиях вакансий ты будешь видеть его постоянно. Но:</p>
+<ul>
+<li><strong>Тебе он сейчас не нужен.</strong> Всё из этого курса делается в Krita и CSP. Krita открывает и сохраняет PSD.</li>
+<li>Если пойдёшь в студию — переучишься за неделю: слои, режимы наложения, выделения, маски везде одинаковые. Разница в цене: Photoshop — подписка, Krita — бесплатна навсегда.</li>
+<li>Что полезно знать заранее: в Photoshop Ctrl+T — тоже трансформация, лассо — тоже L, кисть — тоже B. Создатели программ копируют друг друга, и это тебе на руку.</li>
+</ul>
+<h3>Установка недели (если ещё не поставила)</h3>
+<p><strong>Blender:</strong>
+1. Открой <a href="https://www.blender.org/download/" target="_blank" rel="noopener">blender.org/download</a>.
+2. Жми большую кнопку загрузки — <strong>Windows Installer</strong> (или выбери версию <strong>LTS</strong> чуть ниже — она самая стабильная). Файл ~350–400 МБ.
+3. Запусти скачанный <code>.msi</code> → Next → Next → Install. Всё, больше ничего настраивать не нужно.
+4. Твоя RTX 2070 Super и 16 ГБ памяти — выше минимальных требований в разы. Blender будет летать.</p>
+<p><strong>PureRef:</strong>
+1. Открой <a href="https://www.pureref.com/download.php" target="_blank" rel="noopener">pureref.com/download.php</a>.
+2. Выбери платформу <strong>Windows Installer 64bit</strong>.
+3. В разделе суммы выбери <strong>Custom Amount</strong> и впиши <strong>0</strong> — разработчики официально разрешают скачать бесплатно, чтобы попробовать. Если программа приживётся (а она приживётся) — можешь вернуться и поддержать.
+4. Установи и запусти. Пока просто перетащи в его окошко пару своих картинок — он весь такой.</p>
+<h3>Структура папок проекта</h3>
+<p>С этого модуля у тебя будут файлы разных типов: <code>.kra</code>, <code>.blend</code>, <code>.png</code>, референсы, фото. Чтобы через месяц не утонуть, держи порядок с первого дня:</p>
+<p><img alt="" src="img/struktura_papok.svg"></p>
+<p>Правило имён: <code>проект_этап_версия</code>, например <code>podezd_blockout_v01.blend</code>, <code>podezd_overpaint_v02.kra</code>. Никаких <code>fdgdgdggdggdg</code> — в модуле 12 займёмся этим вплотную.</p>
+<h3>Типичные ошибки урока</h3>
+<ul>
+<li>Думать, что 3D/фото — «читерство». Это индустрия, а не экзамен на чистоту руки.</li>
+<li>Поставить программы «на потом». Blender нужен установленным уже сейчас, даже если откроешь его только в уроке 8.</li>
+<li>Скачивать Blender не с официального сайта. Только blender.org.</li>
+</ul>
+<hr>
+<h2>Урок 2. Krita продвинуто I: выделения, лассо-заливки, скорость</h2>
+<p>Ты пользуешься Krita весь курс — но, скорее всего, процентов на 30. Сегодня добавляем инструменты скорости.</p>
+<h3>Выделения — невидимые трафареты</h3>
+<p><strong>Выделение</strong> (selection) — это область, внутри которой ты рисуешь. Всё снаружи защищено. Концептеры рисуют выделениями чуть ли не чаще, чем кистью.</p>
+<table>
+<thead>
+<tr>
+<th>Инструмент</th>
+<th>Как включить</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Свободное выделение (лассо)</td>
+<td>панель инструментов, иконка лассо</td>
+<td>рисуешь контур от руки — область замыкается</td>
+</tr>
+<tr>
+<td>Прямоугольное / эллиптическое</td>
+<td>иконки рядом</td>
+<td>быстрые геометричные выделения</td>
+</tr>
+<tr>
+<td>Смежное выделение («волшебная палочка»)</td>
+<td>иконка палочки</td>
+<td>выделяет область одного цвета — кликни по заливке</td>
+</tr>
+<tr>
+<td>Выделение по цвету</td>
+<td>иконка с каплей</td>
+<td>выделяет ВСЕ похожие цвета на холсте, даже разрозненные</td>
+</tr>
+</tbody>
+</table>
+<p>Модификаторы (держать, пока рисуешь выделение):
+- <strong>Shift</strong> — добавить к выделению;
+- <strong>Alt</strong> — вычесть;
+- <strong>Shift+Alt</strong> — пересечение;
+- <strong>Ctrl+Shift+A</strong> — снять выделение полностью.</p>
+<p><strong>Заливка выделения:</strong> <strong>Backspace</strong> — залить основным цветом, <strong>Shift+Backspace</strong> — фоновым. Это и есть знаменитая «лассо-заливка»: нарисовал лассо силуэт горы — Backspace — готовая плоская форма с идеально чётким краем. Горы, здания, тени, волосы — всё так делается.</p>
+<h3>Лассо-заливки как метод живописи</h3>
+<p>Профи-приём, который изменит твою скорость:
+1. Большие пятна — <strong>только лассо+заливка</strong>, никакой кисти. Края получаются жёсткими и чистыми.
+2. Поверх — лассо меньшего размера вырезает/добавляет тон. Получаются «резные» плоскости, как у Марко Буччи.
+3. Кисть подключается только для мягких переходов и деталей.</p>
+<p>Попробуй мысленно на своей ванной: плитка — одна заливка, тень от ванны — вторая заливка поверх, блик — третья. Три лассо вместо получаса кисти.</p>
+<h3>Трансформации (Ctrl+T)</h3>
+<p>Выдели область (или работай со слоем целиком) и нажми <strong>Ctrl+T</strong>. Режимы в панели параметров инструмента:
+- <strong>Свободная</strong> — масштаб, поворот, наклон. Держи <strong>Shift</strong>, чтобы сохранять пропорции (или наоборот — проверь галочку в настройках, в разных версиях по-разному).
+- <strong>Перспектива</strong> — тянешь углы независимо: вставить плакат на стену в перспективе — это сюда.
+- <strong>Деформация (Warp)</strong> — сетка, которую можно гнуть: согнуть вывеску по стене, поправить ткань.
+- <strong>Пластилин (Liquify)</strong> — «размазать» пиксели пальцем: поправить силуэт, не перерисовывая. Применяй точечно — на полном холсте тормозит даже на хорошем железе.</p>
+<p>Enter — применить, Esc — отменить.</p>
+<h3>Speedpaint: правила скорости</h3>
+<p><strong>Speedpaint</strong> — этюд на таймере: 20–40 минут, не больше. Его цель — не красота, а тренировка решений: композиция, свет, цвет — быстро. Правила:
+1. Таймер реально стоит (телефон). Звонок — стоп, перо вниз.
+2. Холст маленький: 1600×900 хватает.
+3. 3–4 тона сначала, цвет потом, детали — только в последние 5 минут и только в фокусе.
+4. Запрещено: зум ближе 50% (значит, полез в детали), стирание залитых пятен дольше 2 секунд раздумий.
+5. Каждый speedpaint начинается с одного слова-задания: «туман», «ночь», «закат», «после дождя».</p>
+<h3>Шпаргалка клавиш Krita (выучить в этом модуле)</h3>
+<table>
+<thead>
+<tr>
+<th>Клавиша</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>B / E</strong></td>
+<td>кисть / режим ластика</td>
+</tr>
+<tr>
+<td><strong>M</strong></td>
+<td>зеркало холста (Alt+M — вокруг курсора)</td>
+</tr>
+<tr>
+<td><strong>4 / 6 / 5</strong></td>
+<td>повернуть холст туда-сюда / сброс поворота</td>
+</tr>
+<tr>
+<td><strong>1 / 2 / 3</strong></td>
+<td>зум 100% / в окно / по ширине</td>
+</tr>
+<tr>
+<td><strong>Ctrl+T</strong></td>
+<td>трансформация</td>
+</tr>
+<tr>
+<td><strong>Ins</strong></td>
+<td>новый слой, <strong>Ctrl+J</strong> — дублировать, <strong>Ctrl+E</strong> — слить с нижним</td>
+</tr>
+<tr>
+<td><strong>Ctrl+G / Ctrl+Shift+G</strong></td>
+<td>группа / быстрая обтравочная группа</td>
+</tr>
+<tr>
+<td><strong>Backspace / Shift+Backspace</strong></td>
+<td>заливка основным / фоновым цветом</td>
+</tr>
+<tr>
+<td><strong>Ctrl+Shift+A</strong></td>
+<td>снять выделение</td>
+</tr>
+<tr>
+<td><strong>F5</strong></td>
+<td>редактор кисти (завтра!)</td>
+</tr>
+<tr>
+<td><strong>Shift+перетаскивание пера</strong></td>
+<td>размер кисти</td>
+</tr>
+<tr>
+<td><strong>Ctrl+клик</strong></td>
+<td>пипетка</td>
+</tr>
+</tbody>
+</table>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Рисовать кистью то, что быстрее залить лассо (горы, здания, большие тени).</li>
+<li>Liquify по всему холсту — программа думает минуту, результат мыльный.</li>
+<li>Забыть снять выделение и удивляться, почему «кисть не рисует» за его пределами. Это классика, случится и у тебя — теперь ты знаешь, где искать.</li>
+</ul>
+<hr>
+<h2>Урок 3. Krita II: кисти — настройка и создание своих</h2>
+<h3>Кисть — это рецепт, а не волшебство</h3>
+<p>Каждая кисть в Krita — это набор параметров: форма кончика (brush tip), реакция на давление, расстояние между отпечатками, текстура. «Фирменные кисти» художников — это не секретные технологии, а настроенные рецепты. Сегодня ты соберёшь свои.</p>
+<h3>Редактор кисти (F5)</h3>
+<p>Выбери любую кисть и нажми <strong>F5</strong> — откроется редактор. Слева список параметров, справа — настройки выбранного, внизу полоса-тест. Главное, что нужно уметь:</p>
+<ol>
+<li><strong>Размер по давлению.</strong> Параметр <strong>Size</strong> → включи галочку и в графике давления оставь кривую дугой: лёгкое касание — тонкий штрих, сильный нажим — толстый. Основа живой линии.</li>
+<li><strong>Непрозрачность по давлению (Opacity).</strong> Лёгкое касание — полупрозрачно. Включай для живописных кистей, выключай для лайна.</li>
+<li><strong>Spacing (интервал).</strong> Насколько часто ставятся отпечатки кончика. Маленький интервал — сплошная линия; большой — ряд отдельных пятен (для кистей-печатей — то, что нужно).</li>
+<li><strong>Sharpness.</strong> Как кончик проявляется с ростом давления — мягкое или резкое начало штриха.</li>
+</ol>
+<p><strong>Три рабочие кисти концептера</strong> (настрой их сегодня и сохрани как свои пресеты):
+- <strong>Hard round</strong> — твёрдый круг, размер по давлению, непрозрачность 100%. Рабочая лошадь: пятна, лайн, всё.
+- <strong>Soft airbrush</strong> — мягкий, непрозрачность по давлению. Атмосфера, туман, мягкие тени.
+- <strong>Текстурная</strong> — любая пятнистая (из стандартных с тегом Texture или набор Дэвида Ревоя). Бетон, листва, кожа.</p>
+<p>Чтобы сохранить настройки как свою кисть: в редакторе F5 нажми <strong>Save Brush Preset</strong> (кнопка сохранения) и дай имя, например <code>shu_hard</code>. Свои имена — чтобы находить.</p>
+<h3>Своя кисть из пятна — пошагово</h3>
+<p>Сценарий: хочешь кисть-печать «трещина», «листва», «брызги» (брызги! — для твоих работ с кровью это золото).</p>
+<ol>
+<li>На новом слое нарисуй форму кончика: чёрным по белому, внутри квадрата примерно 300×300 px. Несколько пятнышек вразброс — кисть будет ставить их сериями.</li>
+<li><strong>Select → Select All</strong> (Ctrl+A), затем <strong>Edit → Copy Merged</strong> (Ctrl+Shift+C).</li>
+<li>Нажми <strong>F5</strong> → раздел <strong>Brush tip</strong> → вкладка <strong>Predefined</strong> → кнопка <strong>Clipboard</strong> (буфер обмена) внизу.</li>
+<li>В окне дай имя (<code>shu_bрызги</code>) и <strong>сними галочку</strong> «Create Mask From Color», если хочешь сохранить серые полутона кончика. OK.</li>
+<li>Выбери новый кончик в списке. <strong>Brush mode</strong>:
+   - <strong>Alpha Mask</strong> — кончик красится в текущий цвет (то, что нужно для живописи);
+   - <strong>Color Image</strong> — кончик ставится «как есть», со своими цветами (режим печати-стикера).</li>
+<li>Настрой <strong>Spacing</strong> повыше (1.5–3), размер по давлению. Потестируй внизу редактора.</li>
+<li><strong>Save Brush Preset</strong> — готово, она в библиотеке навсегда.</li>
+</ol>
+<blockquote>
+<p>Бонус: Krita читает кисти Photoshop <code>.abr</code> — в том же разделе Predefined нажми иконку папки и открой файл. Лицензии читай: не все бесплатные кисти разрешают коммерцию, но для учёбы годится всё.</p>
+</blockquote>
+<h3>Текстуры и паттерны</h3>
+<p><strong>Паттерн</strong> (pattern) — маленькая картинка, которая повторяется мозаикой. Используется: в заливке (Fill tool → Pattern), в текстуре кисти (вкладка Texture в редакторе — кисть «цепляет» фактуру), в генеративных слоях.</p>
+<p>Сделать свой паттерн:
+1. Нарисуй фактуру на квадратном холсте 512×512: например, точки-швы бетона или чешуя.
+2. Проверь бесшовность: <strong>View → Wrap Around Mode</strong> — холст повторяется мозаикой, сразу видно стыки. Поправь края. Выключи тем же пунктом.
+3. Открой выпадающий список паттернов в панели (или докер Patterns) → кнопка обновления «из холста» → <strong>Add to predefined patterns</strong>. Всё, паттерн в библиотеке.
+4. Заливка паттерном: инструмент <strong>Fill</strong> → в настройках выбрать Pattern. Текстура в кисти: F5 → Texture → выбрать паттерн, поиграть scale/brightness.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Коллекционировать сотни кистей. Профи работает пятью-десятью любимыми. Качай — но пробуй и оставляй лучшее.</li>
+<li>Текстура везде и сразу. Фактура нужна в фокусе и на больших плоскостях; в мелком она шумит.</li>
+<li>Не сохранить пресет — и потерять настройки при смене кисти.</li>
+</ul>
+<hr>
+<h2>Урок 4. Krita III: ассистенты, фильтры, Gradient Map</h2>
+<h3>Ассистенты рисования — полный обзор</h3>
+<p>Ты уже знакома с точкой схода из модуля 09. Полный набор (инструмент <strong>Assistant Tool</strong>, выбор типа в параметрах):
+- <strong>Точка схода (Vanishing Point)</strong> — линии тянутся к точке. Перспектива 1–3 точек: поставь два-три ассистента.
+- <strong>Параллельная линейка (Parallel Ruler)</strong> — все линии строго параллельны заданной. Вертикали в 2-точечной перспективе!
+- <strong>Линейка (Ruler)</strong> — прямые вдоль одной линии.
+- <strong>Эллипс (Ellipse)</strong> — идеальные эллипсы от руки. Колёса, тарелки, арки.
+- <strong>Концентрический эллипс</strong> — та же ось, для цилиндров.
+- <strong>Рыбий глаз (Fish-eye Point)</strong> — искривлённая перспектива, драматичные ракурсы.</p>
+<p>Ключевые кнопки в параметрах ассистента: <strong>привязка (snap)</strong> — включена, когда кисть «прилипает». Запомни: привязка работает <strong>на кисть</strong>, а ассистент ставится отдельным инструментом. Поставил точку схода → взял кисть (B) → линии сами идут в точку.</p>
+<h3>Фильтры и слои-фильтры</h3>
+<p>Ты уже пользуешься ЧБ-фильтром. Общий принцип: <strong>Filter</strong> применяется к пикселям раз и навсегда, а <strong>слой-фильтр (Filter Layer)</strong> висит в стеке слоёв, работает в реальном времени и всегда может быть выключен. Для рабочего процесса — только второй путь.</p>
+<p>Создание: маленькая стрелка рядом с «+» в докере слоёв → <strong>Add Filter Layer</strong> (или Слой → Новый → Слой-фильтр). Полезнейшие:
+- <strong>HSL/Hue adjustment</strong> — сдвинуть цвет всей работы разом.
+- <strong>Levels / Color Balance</strong> — тональная коррекция в конце.
+- <strong>Blur → Gaussian</strong> — размыть задний план целиком (атмосферная перспектива за секунды!).
+- <strong>Gradient Map</strong> — про него ниже, отдельно.</p>
+<h3>Gradient Map — твой главный цветовой ускоритель</h3>
+<p><strong>Gradient Map (карта градиента)</strong> — фильтр, который заменяет каждый тон картинки цветом из градиента: самые тёмные пиксели получают цвет левого конца градиента, самые светлые — правого, середина — середину.</p>
+<p><img alt="" src="img/gradient_map.svg"></p>
+<p>Зачем это концептеру:
+1. <strong>Цвет поверх ЧБ.</strong> Нарисовал всю сцену в тоне (как ты училась в модулях 03 и 09) — одним фильтром раскрасил: тени в сине-фиолетовое, света в тёплое. Это мгновенное «время суток».
+2. <strong>Варианты.</strong> Пять gradient map — пять настроений одной сцены за 10 минут. Идеально для цветовых версий thumbnails.
+3. <strong>Сшивание палитры.</strong> Фотобаш и живопись «съезжаются» в одну гамму (завтра пригодится).</p>
+<p>Пошагово:
+1. Собери слой-фильтр поверх стека: стрелка у «+» в слоях → Add Filter Layer → раздел <strong>Map → Gradient Map</strong>.
+2. В окне — градиент. Кликни на него, чтобы редактировать: точки под шкалой — цвета. Левый край = тени, правый = света.
+3. Классический ночной рецепт: тени → тёмный индиго, середина → серо-синий, света → тёплый янтарный. Смотри, как работа оживает.
+4. Понизь непрозрачность слоя-фильтра до 50–80%, если эффект душит локальные цвета.
+5. Альтернатива: режим наложения слоя-фильтра <strong>Color (Цвет)</strong> — тогда он только перекрашивает, не трогая тон.</p>
+<h3>Зеркало и поворот — глаза на затылке</h3>
+<p>Напоминаю, потому что это профессиональная привычка №1: <strong>M</strong> — зеркало, жми каждые 10–15 минут. Кривые глаза, наклон дома, спорная перспектива — всё всплывает мгновенно. Поворот холста (<strong>4/6</strong>, сброс <strong>5</strong>) — для удобства руки. Зум-шаги (<strong>1/2/3</strong>) — быстрая проверка «в окно» перед сохранением.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Применять фильтры прямо на пиксели (Filter в меню) вместо слоя-фильтра. Через час передумала — а пути назад нет.</li>
+<li>Gradient map на 100% поверх всего — работа становится «в одном флаконе», теряет локальный цвет. 50–80% или режим Color.</li>
+<li>Ассистенты включены, а ты забыла — и кисть «не слушается», линии прилипают не туда. Снимай привязку, когда строишь органику (персонажа!).</li>
+</ul>
+<hr>
+<h2>Урок 5. CSP I: линейки и перспектива</h2>
+<p>Clip Studio Paint у тебя стоит, и скорее всего ты рисовала в нём «как в обычной рисовалке». А его сила — в инструментах, которых нет больше нигде: линейки и 3D. Сегодня — линейки, завтрашняя неделя — 3D.</p>
+<h3>Линейка перспективы — лучшая в индустрии</h3>
+<p>Помнишь ассистентов Krita? В CSP они взрослее: линейка перспективы — это объект с настройками, и она может жить на отдельном слое и действовать на все остальные.</p>
+<p>Пошагово — ставим 2-точечную перспективу:
+1. Меню <strong>Слой (Layer) → Линейка/Рамка (Ruler/Frame) → Создать линейку перспективы (Create Perspective Ruler)</strong>.
+2. В окне выбери <strong>2 точки схода</strong> → OK. На холсте появится линейка с двумя точками и горизонтом.
+3. Возьми инструмент <strong>Объект (Object)</strong> — иконка стрелки-кубика (клавиша <strong>O</strong>). Теперь можно хватать и двигать точки схода, поворачивать горизонт, тянуть направляющие.
+4. Рисуй любой кистью — линии автоматически идут к точкам. Вертикали — третья направляющая или с Shift.
+5. В палитре слоёв у слоя появился <strong>значок линейки</strong>. Клик по нему — включить/выключить привязку для этого слоя. Правый клик по значку — настройки: действует ли линейка на все слои или только на текущий.
+6. Когда линейка мешает визуально — в том же меню объекта выключи её отображение (привязка останется) или удали линейку, когда закончила.</p>
+<h3>Остальные линейки, которые пригодятся</h3>
+<ul>
+<li><strong>Симметричная (Symmetrical ruler)</strong> — зеркальное рисование: лица анфас, шлемы, оружие. Ставится через <strong>Суб-инструмент Figure → Create ruler</strong> или в меню линеек; число осей настраивается (2 — зеркало, 6+ — мандалы и розы).</li>
+<li><strong>Линейка-линейка (Linear ruler)</strong> и <strong>кривая (Curve ruler)</strong> — ровные прямые и гладкие дуги любой формы: перила, клинки.</li>
+<li><strong>Концентрическая (Concentric circle ruler)</strong> — круги с одним центром: эллипсы цилиндров в перспективе, щиты, арки.</li>
+<li><strong>Линейка фигуры (Figure ruler)</strong> — формы-подложки.</li>
+</ul>
+<p>Все линейки двигаются инструментом <strong>Объект (O)</strong>. У каждой в панели <strong>Параметры инструмента</strong> есть кнопка привязки — не забывай выключать, когда рисуешь органику, иначе «кисть не слушается» (знакомо из вчерашнего урока — в CSP та же логика).</p>
+<h3>Когда CSP вместо Krita</h3>
+<p>Честное разделение труда на этом курсе:
+- <strong>CSP</strong>: лайн по перспективе, 3D-подложки, манекены, печатная точность линий (у CSP лучший стабилизатор).
+- <strong>Krita</strong>: живопись пятнами, фильтры, gradient map, твои настроенные кисти, оверпейнт.
+Перебрасывать файл просто: сохраняй в <strong>PSD</strong> — обе программы его едят.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Построить линейку и не заметить, что она действует только на один слой: на новом слое кисть рисует «мимо». Настрой область действия правым кликом по значку.</li>
+<li>Забыть про Shift для вертикалей — и наклонные «вертикали» ломают здание.</li>
+<li>Симметричная линейка для всего подряд: симметрия убивает живость позы. Для поз — нет, для шлема-свинки анфас — да.</li>
+</ul>
+<hr>
+<h2>Урок 6. CSP II: 3D-манекены, 3D-модели и CSP Assets</h2>
+<h3>3D-манекен — твой неутомимый натурщик</h3>
+<p>В CSP встроены трёхмерные фигурки-манекены: ставишь позу, выбираешь ракурс — и рисуешь поверх, как с натуры. Для сидящей позы на лестнице из твоей <code>14.jpg</code> это было бы спасением. Учимся:</p>
+<ol>
+<li>Открой палитру материалов: <strong>Окно (Window) → Материал (Material) → 3D</strong> — справа появится панель. (Все материалы разом: <strong>Ctrl+Shift+M</strong>.)</li>
+<li>Раскрой папку <strong>3D → Тип тела (Body type)</strong> — там манекены «мужской» и «женский».</li>
+<li><strong>Перетащи манекен прямо на холст</strong> (или выдели и нажми иконку «вставить на холст» внизу палитры). Появится новый 3D-слой с фигуркой.</li>
+<li>Инструмент <strong>Объект (O)</strong> — главный для 3D. Кликни по части тела и тяни: части двигаются связанно (тянешь руку — плечо и корпус чуть следуют). Хочешь двигать одну часть независимо — <strong>правый клик</strong> по ней → зафиксировать сустав.</li>
+<li>Камера: вокруг фигурки есть управление, а проще — значки в <strong>Object Launcher</strong> (маленькая панель, всплывающая при выбранном 3D-объекте): вращение камеры, зум. Крути, пока ракурс не станет тем, что в твоём скетче.</li>
+<li><strong>Готовые позы</strong> — не мучай каждый сустав с нуля: в палитре <strong>3D → Поза (Pose) → Всё тело (Entire body)</strong> лежат десятки поз. Перетащи позу ПРЯМО НА фигурку — она её примет. Есть и позы кистей рук (<strong>папка Hand</strong>) — применяются на выделенную руку.</li>
+</ol>
+<h3>Как рисовать по манекену, чтобы не было мёртво</h3>
+<p>Манекен — не для кальки! Обведённая в лоб фигурка выглядит деревянной. Правильный метод:
+1. Поставь манекену позу и ракурс.
+2. Поверх, на новом слое, построй <strong>свои массы</strong>: шар головы, боб торса, цилиндры конечностей (модуль 01!) — но теперь с верной перспективой от манекена.
+3. Слой манекена — прозрачность вниз или выключить. Дальше рисуешь СВОЕГО персонажа: свои пропорции, костюм, лицо. Манекен дал скелет и ракурс — мясо твоё.
+4. Бонус: у 3D-слоя CSP создаёт <strong>линейку перспективы в тон камере</strong> — то есть фон, который ты построишь линейкой, автоматически совпадёт с ракурсом манекена. Персонаж и комната в одной перспективе, бесплатно.</p>
+<h3>3D-модели на холсте</h3>
+<p>Кроме манекенов, в CSP можно ставить целые предметы и фоны: стулья, комнаты, улицы. Источники:
+- <strong>Встроенные</strong>: папка <strong>3D</strong> в материалах — примитивы, предметы.
+- <strong>CSP Assets</strong> — про него ниже, там тысячи моделей.
+- <strong>Свои файлы</strong>: <strong>Файл → Импорт → 3D-данные</strong> (или просто перетащи файл из проводника на холст). Форматы: <strong>FBX, OBJ, GLB, glTF, VRM</strong> и родные cs3o/cs3c/cs3s. Скачал модель со <a href="https://sketchfab.com/" target="_blank" rel="noopener">Sketchfab</a> (много бесплатных, фильтр Downloadable) → импортировал → крутишь как референс.</p>
+<h3>CSP Assets — магазин бесплатных материалов</h3>
+<p><strong>Clip Studio Assets</strong> (<a href="https://assets.clip-studio.com/" target="_blank" rel="noopener">assets.clip-studio.com</a>) — библиотека, куда пользователи выкладывают кисти, позы, 3D-модели, фоны, текстуры. Огромная часть — <strong>бесплатна</strong>, а платное часто уходит в раздачу «free for a limited time» (успевай качать!).</p>
+<p>Как пользоваться:
+1. Зайди на сайт, зарегистрируйся (нужен аккаунт Clip Studio).
+2. Ищи: <code>pose sitting</code>, <code>3D room</code>, <code>texture</code>, <code>leaf brush</code> — или по-японски через переводчик для самого жирного контента: японцы выкладывают больше всех.
+3. Жми Download — материал сам прилетает в твою программу в палитру <strong>Материал → Download</strong>.
+4. Следи за лицензией: бесплатные материалы можно использовать в работах, но перепродавать сами материалы нельзя (это честно).</p>
+<p>Что качать тебе в первую очередь: позы сидя/лёжа, наборы поз рук, 3D-фоны «комната» и «коридор» (попадаются даже японские данти — очень в твоей эстетике хрущёвок), кисти-листва, кисти-текстуры ткани.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Обвести манекена в лоб и получить деревянную куклу. Манекен — скелет, не кожа.</li>
+<li>Поза соперничает с анатомией: манекен не знает про твой стиль. Пропорции головы, кистей, длины ног — свои.</li>
+<li>Качать сотни материалов «про запас». Качай под задачу, иначе утонешь в библиотеке.</li>
+</ul>
+<hr>
+<h2>Урок 7. PureRef и фотобаш</h2>
+<h3>PureRef — второй экран в одном окне</h3>
+<p><strong>PureRef</strong> — это доска, где висят твои референсы. Она умеет главное: <strong>окно поверх всех окон</strong> — рисуешь в Krita, а референсы висят рядом, не перекрываясь. Если ещё не установила — вернись к уроку 1.</p>
+<p>База за 5 минут:
+1. Перетащи картинки из папки или прямо из браузера в окно PureRef — они выстроятся на доске.
+2. Таскай мышкой, масштаб — колесо, отдельная картинка — двойной клик выделит её.
+3. Правый клик → <strong>Mode → Always on Top</strong> — поверх всех окон. Там же режим компактного окна и прозрачность.
+4. <strong>Ctrl+S</strong> — сохранить доску как файл <code>.pur</code>. Делай доску на проект: <code>podezd.pur</code>, <code>svinka_mir.pur</code>.
+5. Картинки встраиваются в файл — доска живёт автономно, можно переносить.</p>
+<p>Профессиональная привычка: <strong>одна доска = один проект</strong>, и в ней порядок: тематические кучки (архитектура / свет / материалы / настроение). Хаос на доске = хаос в голове.</p>
+<h3>Зачем вообще референсы — ещё раз, навсегда</h3>
+<p>Потому что никто не помнит, как выглядит ржавчина на сгибе трубы, свет натриевой лампы или плитка в хрущёвской ванной. Художник, который «рисует без референсов», рисует клише из чужих работ. Референс — это не списывание: ты смотришь на реальность и делаешь СВОИ выводы. Конец лекции, к практике.</p>
+<h3>Фотобаш: что это и зачем</h3>
+<p><strong>Фотобаш (photobash)</strong> — сборка частей изображения из фотографий с последующей вживлением в живопись. В индустрии это стандарт окружения: фото бетона, фото ржавчины, фото гор на заднем плане — а сверху твоя рука. Для тебя сейчас фотобаш — это в первую очередь <strong>текстуры и материалы</strong>, которых не нарисовать быстро рукой.</p>
+<h3>Легальные фото — ВАЖНО</h3>
+<p>Нельзя брать картинки из Pinterest/Google в финальную работу: они чужие. Это не страшилка, а правило профессии — в портфолио и коммерции только легальные источники:</p>
+<ul>
+<li><strong><a href="https://unsplash.com/" target="_blank" rel="noopener">unsplash.com</a></strong> и <strong><a href="https://www.pexels.com/" target="_blank" rel="noopener">pexels.com</a></strong> — бесплатные фото с лицензией «можно в коммерцию без указания автора». Качай смело.</li>
+<li><strong><a href="https://polyhaven.com/" target="_blank" rel="noopener">polyhaven.com</a></strong> — текстуры и HDRI под лицензией <strong>CC0</strong> (полный общественный достояние — можно всё).</li>
+<li><strong>Свои фото телефоном — главный источник.</strong> Помнишь прогулку из модуля 09? Подъезды, плитка, ржавые перила, гаражи — это твоя уникальная библиотека, которой нет ни у кого. Постсоветская фактура на unsplash почти не водится — у тебя конкурентное преимущество, серьёзно.</li>
+<li>Pinterest и ArtStation — только для <strong>референса-вдохновения</strong> (смотреть), не для вставки в работу.</li>
+</ul>
+<h3>Как встроить фото в живопись: 5 операций</h3>
+<p><img alt="" src="img/photobash_shema.svg"></p>
+<p>Голое фото в живописи «кричит» — другой свет, другой тон, другая резкость. Вживление — это 5 шагов:</p>
+<ol>
+<li><strong>Перспектива и масштаб.</strong> Фото должно лечь в твою перспективу: Ctrl+T, режим Perspective/Warp. Ошиблись с углом — ничто другое не спасёт.</li>
+<li><strong>Тон.</strong> Прогони фото и живопись через ЧБ-фильтр: фото обычно слишком контрастное или слишком светлое. Подгони уровнями (Filter/слой-фильтр Levels), чтобы тёмное и светлое совпали с окружением.</li>
+<li><strong>Цвет.</strong> Фото перекрась под палитру сцены: слой в режиме Color поверх фото с наследованием альфа, или тот самый Gradient Map на всю сцену в конце — он сшивает всё в одну гамму.</li>
+<li><strong>Края.</strong> У фотографии края резкие везде — в живописи нет. Замажь/сотри часть краёв, смешай кистью с соседними мазками. Уходящие в тень края — утащи в тень.</li>
+<li><strong>Шум и дорисовка.</strong> Фото зернистое по-своему, живопись гладкая. Финальный лёгкий шум/зерно поверх всего (Filter → Noise или слой с паттерном на 3–5% непрозрачности) уравнивает. И обязательно — ручная дорисовка поверх: блики, подтёки, детали. Рука должна пройтись по каждому фото-участку, иначе он останется «инородным».</li>
+</ol>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Фото «как есть» — видно за километр. Пять операций, все пять.</li>
+<li>Разные источники света в разных кусках. Перед вставкой спроси: откуда тут свет, совпадает ли со сценой?</li>
+<li>Фото в фокусе работы. Правило: фото — для больших плоскостей и фона; фокус (лицо, героиня, главная деталь) — руками.</li>
+<li>Нелегальные фото «временно». Временное становится финальным. Сразу легально.</li>
+</ul>
+<hr>
+<h2>Урок 8. Blender I: установка, навигация, примитивы</h2>
+<p>Настал день. Blender пугает всех — серый интерфейс, тысяча кнопок. Хорошая новость: концептеру нужно 5% Blender. Мы выучим эти 5% за три дня, и сегодня — первый.</p>
+<h3>Первый запуск</h3>
+<ol>
+<li>Открой Blender. Сплэш-скрин закрывается кликом в стороне. Перед тобой сцена по умолчанию: куб, камера, лампа.</li>
+<li>Интерфейс (смотри схему): центр — <strong>3D-вьюпорт</strong> (тут всё происходит); справа сверху — <strong>Список объектов (Outliner)</strong>; справа снизу — <strong>Свойства (Properties)</strong> с рядом иконок-вкладок; слева на вьюпорте — узкая панель инструментов (скрывается клавишей <strong>T</strong>); сверху вьюпорта — его меню.</li>
+</ol>
+<p><img alt="" src="img/blender_interfeys.svg"></p>
+<ol start="3">
+<li>Сначала главные три клавиши спасения: <strong>Ctrl+S</strong> — сохранить <code>.blend</code>, <strong>Ctrl+Z</strong> — отмена, <strong>F1</strong>? нет — просто запомни: если всё сломалось, File → New и начать заново — ничего страшного.</li>
+</ol>
+<h3>Навигация в 3D — танец средней кнопки</h3>
+<p>Нужна мышь с колесом (серьёзно, для Blender она важнее планшета — 3D собирается мышью, рисуется пером):</p>
+<table>
+<thead>
+<tr>
+<th>Действие</th>
+<th>Как</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Вращение вокруг сцены</td>
+<td><strong>средняя кнопка мыши (MMB)</strong> — держи и двигай</td>
+</tr>
+<tr>
+<td>Сдвиг вида</td>
+<td><strong>Shift + MMB</strong></td>
+</tr>
+<tr>
+<td>Зум</td>
+<td><strong>колесо</strong> (или Ctrl+MMB)</td>
+</tr>
+<tr>
+<td>Вид спереди / справа / сверху</td>
+<td><strong>Num 1 / Num 3 / Num 7</strong> (цифровой блок!)</td>
+</tr>
+<tr>
+<td>Перспектива/ортогональный</td>
+<td><strong>Num 5</strong></td>
+</tr>
+<tr>
+<td>Вид из камеры</td>
+<td><strong>Num 0</strong></td>
+</tr>
+<tr>
+<td>Центрировать вид на выбранном</td>
+<td><strong>Num .</strong> (точка)</td>
+</tr>
+</tbody>
+</table>
+<p>Нет цифрового блока? Edit → Preferences → Input → включи <strong>Emulate Numpad</strong> — тогда вид переключается обычными цифрами 1/3/7.</p>
+<p>Поиграй 10 минут: покрути кубик со всех сторон, переключи виды. Это как поворот холста в Krita — скоро будет рефлексом.</p>
+<h3>Объекты: добавить, двигать, вращать, масштабировать</h3>
+<ol>
+<li><strong>Shift+A</strong> — меню добавления (Add). Выбери <strong>Mesh → Cube</strong>. Куб №2 в сцене.</li>
+<li>Выделение — <strong>левый клик</strong> (в новых версиях; если выделяется правой — это старые настройки, поменяй в Preferences). Выделенный объект в оранжевой рамке.</li>
+<li>Три королевские клавиши:
+   - <strong>G</strong> (grab) — двигать. Нажала G — объект прилип к мыши, двигай, клик — отпустить.
+   - <strong>R</strong> (rotate) — вращать.
+   - <strong>S</strong> (scale) — масштабировать.</li>
+<li><strong>Ограничение по оси — вот где магия точности:</strong> после G/R/S нажми <strong>X</strong>, <strong>Y</strong> или <strong>Z</strong> — движение только вдоль этой оси. Попробуй: G, потом Z — куб едет строго вертикально.</li>
+<li><strong>Точные числа:</strong> после G/R/S можно набрать цифру: <code>S</code>, <code>2</code>, Enter — увеличил ровно в 2 раза. <code>G</code>, <code>Z</code>, <code>0.5</code>, Enter — поднял ровно на полметра. Для архитектуры — самое то.</li>
+<li><strong>Shift+D</strong> — дублировать (тут же двигай копию). <strong>X</strong> — удалить. <strong>Alt+G / Alt+R / Alt+S</strong> — сбросить перемещение/поворот/масштаб.</li>
+</ol>
+<h3>Режим редактирования: лепим форму</h3>
+<p>Пока мы двигали объекты целиком. Теперь — внутрь объекта:
+1. Выдели куб, нажми <strong>Tab</strong> — ты в <strong>Edit Mode</strong> (режим редактирования). Видны вершины, рёбра, грани.
+2. <strong>1 / 2 / 3</strong> (обычные цифры, не нумпад) — переключение: вершины / рёбра / грани.
+3. Выдели грань (клик) и нажми <strong>E</strong> (extrude, выдавливание) — тяни: из грани растёт новый объём. Это ГЛАВНЫЙ инструмент моделинга: дома, ступени, ниши — всё выдавливанием.
+4. <strong>I</strong> (inset, вставка) — вдавить грань внутрь себя рамкой: выдели грань, I, тяни — получилась рамка; потом E внутрь — и вот тебе окно с толщиной стены!
+5. <strong>Ctrl+R</strong> — разрез (loop cut): води мышью по объекту — появляется жёлтый разрез, клик — ставится. Так делят стену на этажи.
+6. <strong>Tab</strong> — обратно в объектный режим.</p>
+<h3>Мини-цель дня</h3>
+<p>Собери «тумбочку с ящиками»: куб → разрезы → вдавливания → выдавливания. Не важно, что выйдет — важно, чтобы Tab, E, I, Ctrl+R стали чуть менее чужими.</p>
+<h3>Типичные ошибки новичка в Blender</h3>
+<ul>
+<li>«Всё крутится не вокруг того» — вид вращается вокруг центра вида; выдели объект и нажми <strong>Num .</strong> чтобы сфокусироваться.</li>
+<li>Двигает мышь, а объект улетел — при G/R/S правый клик или Esc отменяет движение.</li>
+<li>Забыла, что в Edit Mode, и выделяешь грани вместо объектов. Смотри на верх левого угла вьюпорта — там написано, где ты.</li>
+<li>Не сохраняется. Blender не спрашивает при выходе! <strong>Ctrl+S</strong> каждые 15 минут, и первый раз — сразу, чтобы задать имя файла.</li>
+</ul>
+<hr>
+<h2>Урок 9. Blender II: модификаторы и блокинг комнаты</h2>
+<h3>Модификаторы — автоволшебство</h3>
+<p><strong>Модификатор</strong> — это операция, которая применяется к объекту, но не разрушает его: можно выключить или поменять в любой момент. Панель модификаторов — значок <strong>гаечного ключа</strong> в свойствах справа → <strong>Add Modifier</strong>. Концептеру нужны четыре:</p>
+<ol>
+<li><strong>Bevel (фаска)</strong> — скругляет рёбра. Идеально прямые углы в реальности не существуют: фаска 1–3 см ловит блики, и рендер сразу «взрослеет». Применяй почти ко всему.</li>
+<li><strong>Mirror (зеркало)</strong> — строишь половину комнаты, вторая достраивается сама.</li>
+<li><strong>Array (массив)</strong> — повторяет объект рядом-копиями. Ступени лестницы! Ставишь одну ступень → Array count 12, смещение по Z и по X — готовый марш. Балясины перил — туда же.</li>
+<li><strong>Solidify (толщина)</strong> — даёт плоскости толщину: ткань, крышка люка.</li>
+</ol>
+<h3>Блокинг комнаты — пошагово</h3>
+<p><strong>Блокинг (blockout)</strong> — грубая сборка пространства простыми формами. Наша цель сегодня — комната/подъезд из кубов. Порядок такой:</p>
+<ol>
+<li><strong>Стартовая сценка:</strong> File → New → General. Удали всё (A — выделить всё, X). Сразу <strong>Ctrl+S</strong>: <code>podezd_blockout_v01.blend</code>.</li>
+<li><strong>Пол:</strong> Shift+A → Mesh → Cube. <code>S</code>, <code>5</code> — увеличь. <code>S</code>, <code>Z</code>, <code>0.1</code> — сплющь в плиту. Это пол площадки 5×5 м.</li>
+<li><strong>Стены:</strong> продублируй пол (Shift+D), подними (G, Z, 2.8 — типовая высота потолка), сплющи по другой оси — вертикальная плита. Поставь у края пола. Вторая стена — дубль, поворот <code>R</code>, <code>Z</code>, <code>90</code>. Помнишь про окна? Проёмы можно пока просто «отсутствием стены» обозначить — блокинг!</li>
+<li><strong>Потолок:</strong> дубль пола, поднять на 2.8.</li>
+<li><strong>Лестница:</strong> куб-ступень (S по осям до примерно 1×0.3×0.15 м — ступень 30 см глубиной, 15 см высотой). Добавь модификатор <strong>Array</strong>: Count 8–10, в настройках Relative/Constant offset задай смещение вверх и вперёд. Ступени выстроились маршем!</li>
+<li><strong>Перила:</strong> длинный тонкий куб под углом вдоль марша (R по нужной оси, подгони угол глазом по ступеням). Балясины — кубики через Array вдоль перил.</li>
+<li><strong>Дверь лифта, почтовые ящики:</strong> коробки на стене. Не детализируй — блокинг это массы и пропорции.</li>
+<li><strong>Лампа-плафон</strong> — маленькая коробка под потолком.</li>
+</ol>
+<p>Не требуй красоты. Вопрос дня один: <strong>читаются ли пропорции подъезда?</strong> Рядом поставь куб-человечек 1.7 м высотой — масштаб проверяется им, как человечком в модулях 09.</p>
+<h3>Точность и метры</h3>
+<p>Blender по умолчанию работает в метрах, и это подарок: ступень 0.15, перила 0.9, дверь 2.0 — те же числа, что в модуле 09. Ввод чисел после G/R/S работает и тут: <code>G</code>, <code>X</code>, <code>1.5</code> — сдвиг на полтора метра. Хочешь видеть размеры объекта — нажми <strong>N</strong> в вьюпорте: панель с Location/Rotation/Scale/Dimensions.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Пытаться «смоделировать красиво». Блокинг — кубы. Красиво будет в оверпейнте.</li>
+<li>Масштаб «на глаз» — потом человечек не проходит в дверь. Пользуйся числами и кубом-человечком.</li>
+<li>Array съехал не в ту сторону — поменяй ось смещения в настройках модификатора, там всё видно наглядно.</li>
+</ul>
+<hr>
+<h2>Урок 10. Blender III: камера, свет, материалы, рендер Eevee</h2>
+<h3>Камера — твой кадр 16:9</h3>
+<ol>
+<li><strong>Shift+A → Camera.</strong> Выдели её и встань «в глаза камере»: <strong>Num 0</strong> — вид через объектив.</li>
+<li>Двигать камеру можно как объект (G/R), но удобнее так: в виде из камеры (Num 0) включи в боковой панели <strong>N → View → Lock Camera to View</strong> — и теперь обычная навигация мышью двигает саму камеру. Навёл кадр — выключи галочку обратно!</li>
+<li>Настройки камеры — зелёный значок плёнки в свойствах (Object Data): <strong>Focal Length (фокусное расстояние)</strong>. 50 мм — «как глаз»; 24–35 мм — широкий угол, драма, глубина (то, что нужно подъезду); 85+ — телефото, плоско. Для лестницы попробуй 28–35 мм.</li>
+<li><strong>Разрешение:</strong> значок принтера (Output Properties) — поставь 1920×1080. Соотношение само станет 16:9, а в камере появятся тонкие рамки кадра.</li>
+</ol>
+<h3>Свет: три типа, три роли</h3>
+<p><strong>Shift+A → Light</strong> — четыре типа, нам нужны три:</p>
+<ul>
+<li><strong>Sun (солнце)</strong> — параллельные лучи «откуда-то из бесконечности». Положение не важно, важен поворот (R). Это дневной свет и луна. Сила ~1–5.</li>
+<li><strong>Point (точечная)</strong> — лампочка: светит во все стороны из точки. Твоя лампа на лестничной площадке! Сила в ваттах — для комнаты 20–100 Вт.</li>
+<li><strong>Area (площадь)</strong> — панель света, мягкие тени, как окно или световой короб. Самый «киношный». Размер влияет на мягкость теней.</li>
+</ul>
+<p>Цвет света — в его настройках (зелёная лампочка в свойствах): холодный сине-белый для окна-луны, тёплый желтоватый для лампы. Помнишь модуль 09: ночь = холодный общий + тёплые пятна? Вот оно, в 3D.</p>
+<p><strong>Базовая постановка для подъезда ночью:</strong> Point под плафоном (тёплый) + Area в оконце между этажами (холодный) + слабый Sun холодного как «общий воздух» (сила 0.1–0.3). Плюс <strong>World</strong>: значок глобуса в свойствах — цвет фона сделай тёмно-синим, это «воздух» сцены.</p>
+<h3>Материалы — минимум выживания</h3>
+<ol>
+<li>Выдели объект, открой красный значок шара (Material Properties) → <strong>New</strong>.</li>
+<li>Главные ползунки <strong>Principled BSDF</strong>: <strong>Base Color</strong> — цвет; <strong>Roughness</strong> — шероховатость: 0 = зеркало-глянец, 1 = матовый мел. Плитка 0.2–0.4, бетон 0.8–0.95, металл крашеный 0.4.</li>
+<li>Дай разные цвета разным частям подъезда — это не для красоты, а чтобы в оверпейнте читались плоскости. Двухцветные стены! Зелёная дверь лифта!</li>
+<li>Смотреть результат: клавиша <strong>Z</strong> в вьюпорте → пирог-меню: <strong>Material Preview</strong> — материалы и свет в реальном времени (вот ради чего RTX!). <strong>Solid</strong> — обратно к серым кубикам.</li>
+</ol>
+<h3>Рендер Eevee</h3>
+<ol>
+<li>Значок фотоаппарата в свойствах (Render Properties) → <strong>Render Engine: Eevee</strong>. (Eevee — быстрый игровой движок рендера; есть ещё Cycles — физически точный, но медленный. Нам хватит Eevee с запасом.)</li>
+<li>Встань в камеру (<strong>Num 0</strong>), проверь кадр.</li>
+<li><strong>F12</strong> — рендер! RTX 2070 Super справится за секунды.</li>
+<li>В окне рендера: <strong>Image → Save As</strong> (или Alt+S) → сохрани PNG: <code>podezd_render_v01.png</code>. Всё, подложка для оверпейнта готова.</li>
+</ol>
+<h3>Если рендер чёрный или пустой — чек-лист паники</h3>
+<ul>
+<li>Нет света в сцене или лампа за стеной (она светит, но стена мешает — это физика, не баг).</li>
+<li>Камера смотрит не туда: Num 0 — что в кадре?</li>
+<li>Объект перед камерой: большая стена на пути.</li>
+<li>Сила света почти ноль — задери ватты.</li>
+</ul>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Один белый свет везде — «офис». Ты концептер: цветные источники, температурный контраст!</li>
+<li>Материалы не различаются по roughness — всё одинаково пластиковое.</li>
+<li>Рендерить не из камеры. F12 всегда рендерит ТОЛЬКО вид из камеры.</li>
+</ul>
+<hr>
+<h2>Урок 11. Оверпейнт: весь пайплайн целиком</h2>
+<p><strong>Оверпейнт (paintover/overpaint)</strong> — живопись поверх подложки: 3D-рендера или фото. Это стандартный финальный этап в студиях, и вот он — полный пайплайн, ради которого затевался модуль:</p>
+<p><img alt="" src="img/pipeline_render_overpaint.svg"></p>
+<h3>Пайплайн «thumbnail → блокинг → рендер → оверпейнт»</h3>
+<ol>
+<li><strong>Thumbnail</strong> (модуль 09) — решает композицию и свет. Всё остальное его реализует.</li>
+<li><strong>Блокинг в Blender</strong> — реализует перспективу и пропорции.</li>
+<li><strong>Камера и свет</strong> — реализуют ракурс и время суток.</li>
+<li><strong>Рендер</strong> — честные тени, отскоки, перспектива. Но мёртвые материалы и ноль настроения.</li>
+<li><strong>Оверпейнт в Krita</strong> — ты возвращаешь картинке жизнь.</li>
+</ol>
+<h3>Как красить поверх рендера: порядок слоёв</h3>
+<p><img alt="" src="img/sloi_overpainta.svg"></p>
+<p>Открыла PNG рендера в Krita. Порядок работы:</p>
+<ol>
+<li><strong>Рендер внизу</strong> — он подложка, не трогай его, работай выше новыми слоями.</li>
+<li><strong>Коррекция тона</strong> — слой-фильтр Levels/Gradient Map: рендеры часто «серые», вдави тени.</li>
+<li><strong>Атмосфера</strong> — мягкой кистью: дымка у дальней стены, пыль в луче. Это сразу убирает «3D-стерильность».</li>
+<li><strong>Материалы</strong> — самое вкусное: текстурными кистями и фотобашем (уроки 3 и 7!) кладёшь плитку, бетон, потёртости. Рендер дал честный свет — фактура ложится идеально.</li>
+<li><strong>Износ и история</strong> — подтёки, сколы, надписи на стенах, мел у дверей. Ни одно 3D это не сделает за тебя — это твоя environmental storytelling из модуля 09.</li>
+<li><strong>Смягчение краёв</strong> — у рендера все рёбра бритвенные. Мажь смесителем или закрашивай: уходящие вдаль и в тень края — мягче.</li>
+<li><strong>Персонаж</strong> — поверх, по 5 проверкам из модуля 09. Кстати, рендер уже дал тебе свет — бери его цвета пипеткой для бликов на героине, и она встанет в сцену как родная.</li>
+<li><strong>Финал</strong> — шум, зеркало-проверка (M), ЧБ-проверка, стоп по таймеру.</li>
+</ol>
+<h3>Главное правило</h3>
+<p><strong>Рендер — это не картинка, это разметка.</strong> Если в финале видно «голое 3D» — недожала оверпейнт. Метрика качества простая: человек со стороны не должен понять, что тут было 3D, пока ты не скажешь. А сказать — не стыдно: на ArtStation работы с 3D-подложкой подписывают и гордятся.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>«Причесывать» рендер вместо переписывания: подкрутила яркость и всё. Нет — красить поверх, смело, большими мазками.</li>
+<li>Оверпейнт только деталями: мелкой кистью по краям. Массы и свет важнее деталей.</li>
+<li>Оставить все края резкими — выдаёт 3D с потрохами.</li>
+</ul>
+<hr>
+<h2>Шпаргалка модуля</h2>
+<table>
+<thead>
+<tr>
+<th>Задача</th>
+<th>Где и как</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Быстрое пятно с чётким краем</td>
+<td>Krita: лассо → Backspace</td>
+</tr>
+<tr>
+<td>Подправить форму без перерисовки</td>
+<td>Krita: Ctrl+T → Liquify/Warp</td>
+</tr>
+<tr>
+<td>Раскрасить ЧБ-сцену</td>
+<td>Krita: слой-фильтр Gradient Map</td>
+</tr>
+<tr>
+<td>Своя кисть-печать</td>
+<td>Krita: Copy Merged → F5 → Predefined → Clipboard</td>
+</tr>
+<tr>
+<td>Чистая перспектива лайном</td>
+<td>CSP: линейка перспективы + Object tool</td>
+</tr>
+<tr>
+<td>Поза-референс</td>
+<td>CSP: 3D-манекен + позы из Material</td>
+</tr>
+<tr>
+<td>Поза кисти руки</td>
+<td>CSP: папка Hand в позах</td>
+</tr>
+<tr>
+<td>Бесплатные материалы/кисти/фоны</td>
+<td>CSP Assets, фильтр Free</td>
+</tr>
+<tr>
+<td>Текстуры бетона/ржавчины</td>
+<td>свои фото телефоном + polyhaven.com (CC0)</td>
+</tr>
+<tr>
+<td>Референсы поверх окон</td>
+<td>PureRef, Always on Top</td>
+</tr>
+<tr>
+<td>Комната в перспективе за час</td>
+<td>Blender: кубы + Array + Bevel</td>
+</tr>
+<tr>
+<td>Свет «ночной подъезд»</td>
+<td>Blender: Point тёплый + Area/Sun холодные</td>
+</tr>
+<tr>
+<td>Рендер-подложка</td>
+<td>Blender: Eevee, F12, Image→Save As</td>
+</tr>
+<tr>
+<td>Живая картинка в итоге</td>
+<td>Krita: оверпейнт поверх рендера, смягчить края, износ, шум</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Blender забудется — это нормально, он забывается у всех. Поэтому уроки 8–10 написаны как рецепты: возвращайся и повторяй шаг за шагом. После третьего блокинга руки запомнят сами.</p>
+</blockquote></div><div class="prevnext"><a class="prev" href="index.html"><span class="lbl">← назад</span>Пайплайн и инструменты · Обзор</a><a class="next" href="praktika.html"><span class="lbl">вперёд →</span>Пайплайн и инструменты · Практика</a></div>
+</div>
+</main>
+</div>
+<script>window.PAGE_TASKS={"00_index": 4, "00_analiz": 0, "00_programmy": 0, "00_raspisanie": 0, "00_praktika_start": 13, "00_razminki": 15, "00_treker": 0, "00_resursy_obshie": 0, "00_glossary": 0, "01_index": 4, "01_teoriya": 0, "01_praktika": 36, "01_resursy": 0, "02_index": 6, "02_teoriya": 0, "02_praktika": 45, "02_resursy": 0, "03_index": 6, "03_teoriya": 0, "03_praktika": 43, "03_resursy": 0, "04_index": 5, "04_teoriya": 0, "04_praktika": 42, "04_resursy": 0, "05_index": 6, "05_teoriya": 0, "05_praktika": 61, "05_resursy": 0, "06_index": 4, "06_teoriya": 0, "06_praktika": 28, "06_resursy": 0, "07_index": 6, "07_teoriya": 0, "07_praktika": 79, "07_resursy": 0, "08_index": 6, "08_teoriya": 0, "08_praktika": 48, "08_resursy": 0, "09_index": 8, "09_teoriya": 0, "09_praktika": 87, "09_resursy": 0, "10_index": 7, "10_teoriya": 0, "10_praktika": 56, "10_resursy": 0, "11_index": 8, "11_teoriya": 0, "11_praktika": 59, "11_resursy": 0, "12_index": 7, "12_teoriya": 0, "12_praktika": 79, "12_resursy": 0};</script>
+<script>
+const LSKEY='kurs_progress_v1';
+function loadProg(){try{return JSON.parse(localStorage.getItem(LSKEY)||'{}')}catch(e){return{}}}
+function saveProg(p){localStorage.setItem(LSKEY,JSON.stringify(p))}
+function pageId(){return document.body.dataset.page}
+function initTasks(){
+  const pid=pageId(),prog=loadProg(),mine=prog[pid]||{};
+  document.querySelectorAll('li.task input[type=checkbox]').forEach(cb=>{
+    const id=cb.dataset.id;
+    if(mine[id]){cb.checked=true;cb.closest('li').classList.add('done')}
+    cb.addEventListener('change',()=>{
+      const p=loadProg();p[pid]=p[pid]||{};
+      if(cb.checked){p[pid][id]=1}else{delete p[pid][id]}
+      saveProg(p);
+      cb.closest('li').classList.toggle('done',cb.checked);
+      updateBars();
+    });
+  });
+  updateBars();
+}
+function updateBars(){
+  // прогресс текущей страницы
+  const boxes=[...document.querySelectorAll('li.task input[type=checkbox]')];
+  const pl=document.querySelector('.progressline');
+  if(pl&&boxes.length){
+    const done=boxes.filter(b=>b.checked).length;
+    pl.querySelector('i').style.width=(done/boxes.length*100)+'%';
+    pl.querySelector('.cnt').textContent=done+' / '+boxes.length;
+  }
+  // прогресс модулей в сайдбаре
+  const prog=loadProg();
+  const totals=window.PAGE_TASKS||{};
+  document.querySelectorAll('.mod').forEach(m=>{
+    const pages=(m.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=m.querySelector('.mod-bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+  // прогресс карточек на главной
+  document.querySelectorAll('.mcard').forEach(c=>{
+    const pages=(c.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=c.querySelector('.bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+}
+function toggleMod(el){el.closest('.mod').classList.toggle('open')}
+function burger(){
+  document.querySelector('.sidebar').classList.toggle('show');
+  document.querySelector('.overlay').classList.toggle('show');
+}
+document.addEventListener('DOMContentLoaded',initTasks);
+</script>
+</body>
+</html>

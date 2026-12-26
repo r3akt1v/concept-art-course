@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" font-family="Arial, sans-serif">
+  <rect width="960" height="420" fill="#fafafa"/>
+  <text x="480" y="32" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Свет и время суток: один и тот же дом</text>
+  <!-- 4 панели -->
+  <g>
+    <rect x="20" y="55" width="220" height="230" fill="#f6d9a8"/>
+    <circle cx="60" cy="230" r="22" fill="#ffb347"/>
+    <rect x="90" y="150" width="100" height="135" fill="#c98a5a"/><rect x="90" y="150" width="35" height="135" fill="#7a5a63"/>
+    <polygon points="85,150 140,110 195,150" fill="#8a4f3e"/>
+    <text x="130" y="310" text-anchor="middle" font-size="16" font-weight="bold">Утро</text>
+    <text x="130" y="332" text-anchor="middle" font-size="12">низкое солнце, тёплый свет,</text>
+    <text x="130" y="348" text-anchor="middle" font-size="12">длинные тени, лёгкий туман</text>
+  </g>
+  <g>
+    <rect x="255" y="55" width="220" height="230" fill="#bfe0ff"/>
+    <circle cx="365" cy="80" r="20" fill="#fff4b0"/>
+    <rect x="325" y="150" width="100" height="135" fill="#e8dccb"/><rect x="390" y="150" width="35" height="135" fill="#a7a7b8"/>
+    <polygon points="320,150 375,110 430,150" fill="#b36b52"/>
+    <text x="365" y="310" text-anchor="middle" font-size="16" font-weight="bold">Полдень</text>
+    <text x="365" y="332" text-anchor="middle" font-size="12">свет сверху, короткие тени,</text>
+    <text x="365" y="348" text-anchor="middle" font-size="12">меньше драмы, ярко</text>
+  </g>
+  <g>
+    <rect x="490" y="55" width="220" height="230" fill="#e88a6a"/>
+    <rect x="490" y="55" width="220" height="90" fill="#7d5a9e"/>
+    <circle cx="680" cy="225" r="24" fill="#ff7b3a"/>
+    <rect x="550" y="150" width="100" height="135" fill="#3d2f4f"/><rect x="615" y="150" width="35" height="135" fill="#f0915a"/>
+    <polygon points="545,150 600,110 655,150" fill="#2d2340"/>
+    <text x="600" y="310" text-anchor="middle" font-size="16" font-weight="bold">Закат</text>
+    <text x="600" y="332" text-anchor="middle" font-size="12">контровой/боковой свет,</text>
+    <text x="600" y="348" text-anchor="middle" font-size="12">тёплый свет + фиолетовые тени</text>
+  </g>
+  <g>
+    <rect x="725" y="55" width="220" height="230" fill="#1b2340"/>
+    <circle cx="905" cy="85" r="12" fill="#dfe8ff"/>
+    <rect x="785" y="150" width="100" height="135" fill="#2a3355"/>
+    <rect x="805" y="190" width="22" height="28" fill="#ffd27a"/><rect x="845" y="190" width="22" height="28" fill="#ffd27a"/>
+    <polygon points="780,150 835,110 890,150" fill="#141a30"/>
+    <polygon points="805,218 827,218 840,285 792,285" fill="#ffd27a" opacity="0.25"/>
+    <text x="835" y="310" text-anchor="middle" font-size="16" font-weight="bold">Ночь</text>
+    <text x="835" y="332" text-anchor="middle" font-size="12">холодный общий свет +</text>
+    <text x="835" y="348" text-anchor="middle" font-size="12">тёплые искусственные пятна</text>
+  </g>
+  <text x="480" y="390" text-anchor="middle" font-size="14" fill="#333">Время суток = настроение. Сначала выбери его, потом рисуй. Тень всегда противоположна свету по температуре.</text>
+</svg>

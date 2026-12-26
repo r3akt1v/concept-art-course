@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Arial, sans-serif">
+  <rect x="0" y="0" width="960" height="560" fill="#fbfaf7"/>
+  <text x="480" y="38" text-anchor="middle" font-size="26" font-weight="bold" fill="#222">Иерархия форм: большое → среднее → мелкое</text>
+  <text x="480" y="64" text-anchor="middle" font-size="15" fill="#555">Детали работают, только когда рядом есть «зоны отдыха», где глазу нечего разглядывать</text>
+
+  <!-- Верх: три коробки -->
+  <text x="40" y="105" font-size="17" font-weight="bold" fill="#b33a3a">Одинаковые размеры = скучно</text>
+  <rect x="40" y="120" width="90" height="90" fill="#cfcfcf" stroke="#333" stroke-width="2"/>
+  <rect x="140" y="120" width="90" height="90" fill="#cfcfcf" stroke="#333" stroke-width="2"/>
+  <rect x="240" y="120" width="90" height="90" fill="#cfcfcf" stroke="#333" stroke-width="2"/>
+
+  <text x="520" y="105" font-size="17" font-weight="bold" fill="#2f7d45">Большая / средняя / мелкая = интересно</text>
+  <rect x="520" y="115" width="200" height="110" fill="#8fb6e0" stroke="#333" stroke-width="2"/>
+  <rect x="720" y="150" width="90" height="60" fill="#f4b183" stroke="#333" stroke-width="2"/>
+  <rect x="810" y="170" width="34" height="26" fill="#f6d36b" stroke="#333" stroke-width="2"/>
+  <text x="620" y="245" text-anchor="middle" font-size="13" fill="#333">БОЛЬШАЯ ~60–70%</text>
+  <text x="765" y="245" text-anchor="middle" font-size="13" fill="#333">СРЕДНЯЯ ~20–30%</text>
+  <text x="827" y="263" text-anchor="middle" font-size="12" fill="#333">МЕЛКАЯ ~10%</text>
+
+  <line x1="30" y1="270" x2="930" y2="270" stroke="#ddd" stroke-width="2"/>
+
+  <!-- Низ слева: всё задетализировано -->
+  <text x="235" y="300" text-anchor="middle" font-size="17" font-weight="bold" fill="#b33a3a">Деталей везде поровну = «каша»</text>
+  <g>
+    <circle cx="235" cy="345" r="26" fill="#e8d9c8" stroke="#333" stroke-width="2"/>
+    <rect x="195" y="372" width="80" height="150" rx="10" fill="#e8d9c8" stroke="#333" stroke-width="2"/>
+    <g fill="#555">
+      <circle cx="207" cy="385" r="3"/><circle cx="222" cy="385" r="3"/><circle cx="237" cy="385" r="3"/><circle cx="252" cy="385" r="3"/><circle cx="267" cy="385" r="3"/>
+      <circle cx="207" cy="405" r="3"/><circle cx="222" cy="405" r="3"/><circle cx="237" cy="405" r="3"/><circle cx="252" cy="405" r="3"/><circle cx="267" cy="405" r="3"/>
+      <circle cx="207" cy="425" r="3"/><circle cx="222" cy="425" r="3"/><circle cx="237" cy="425" r="3"/><circle cx="252" cy="425" r="3"/><circle cx="267" cy="425" r="3"/>
+      <circle cx="207" cy="445" r="3"/><circle cx="222" cy="445" r="3"/><circle cx="237" cy="445" r="3"/><circle cx="252" cy="445" r="3"/><circle cx="267" cy="445" r="3"/>
+      <circle cx="207" cy="465" r="3"/><circle cx="222" cy="465" r="3"/><circle cx="237" cy="465" r="3"/><circle cx="252" cy="465" r="3"/><circle cx="267" cy="465" r="3"/>
+      <circle cx="207" cy="485" r="3"/><circle cx="222" cy="485" r="3"/><circle cx="237" cy="485" r="3"/><circle cx="252" cy="485" r="3"/><circle cx="267" cy="485" r="3"/>
+      <circle cx="207" cy="505" r="3"/><circle cx="222" cy="505" r="3"/><circle cx="237" cy="505" r="3"/><circle cx="252" cy="505" r="3"/><circle cx="267" cy="505" r="3"/>
+    </g>
+  </g>
+  <text x="330" y="400" font-size="13" fill="#b33a3a">глазу не за что</text>
+  <text x="330" y="417" font-size="13" fill="#b33a3a">зацепиться,</text>
+  <text x="330" y="434" font-size="13" fill="#b33a3a">лицо теряется</text>
+
+  <!-- Низ справа: зоны -->
+  <text x="715" y="300" text-anchor="middle" font-size="17" font-weight="bold" fill="#2f7d45">Детали группами + зоны отдыха</text>
+  <circle cx="660" cy="345" r="26" fill="#e8d9c8" stroke="#333" stroke-width="2"/>
+  <rect x="620" y="372" width="80" height="150" rx="10" fill="#e8d9c8" stroke="#333" stroke-width="2"/>
+  <!-- кластер деталей у лица/плеча -->
+  <g fill="#b33a3a">
+    <circle cx="640" cy="330" r="4"/><circle cx="650" cy="324" r="3"/><rect x="668" y="336" width="10" height="4"/>
+    <circle cx="632" cy="384" r="4"/><circle cx="645" cy="388" r="3"/><circle cx="638" cy="398" r="3"/>
+    <rect x="652" y="380" width="14" height="6"/>
+  </g>
+  <!-- средняя деталь: пояс -->
+  <rect x="620" y="440" width="80" height="12" fill="#6b4b3a"/>
+  <rect x="655" y="438" width="14" height="16" fill="#f6d36b" stroke="#333"/>
+  <!-- зона отдыха -->
+  <rect x="628" y="460" width="64" height="55" fill="none" stroke="#2f7d45" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="635" cy="355" r="45" fill="none" stroke="#b33a3a" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="760" y="345" font-size="13" fill="#b33a3a">● плотные детали у лица</text>
+  <text x="772" y="362" font-size="13" fill="#b33a3a">(фокус внимания)</text>
+  <text x="760" y="447" font-size="13" fill="#6b4b3a">● средняя деталь: пояс</text>
+  <text x="760" y="490" font-size="13" fill="#2f7d45">● зона отдыха: пусто,</text>
+  <text x="772" y="507" font-size="13" fill="#2f7d45">глаз «дышит»</text>
+</svg>

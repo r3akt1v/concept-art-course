@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420">
+  <rect width="900" height="420" fill="#f7f5f2"/>
+  <text x="450" y="40" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#222" text-anchor="middle">Складка — это цилиндр: свет на ткани и рукавах</text>
+
+  <defs>
+    <linearGradient id="cylGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e0e0e0"/>
+      <stop offset="15%" stop-color="#f7f7f7"/>
+      <stop offset="38%" stop-color="#c8c8c8"/>
+      <stop offset="60%" stop-color="#9a9a9a"/>
+      <stop offset="73%" stop-color="#555555"/>
+      <stop offset="88%" stop-color="#4a4a4a"/>
+      <stop offset="100%" stop-color="#707070"/>
+    </linearGradient>
+    <linearGradient id="foldGrad" x1="0" y1="0" x2="0.25" y2="0" spreadMethod="repeat">
+      <stop offset="0%" stop-color="#4e4e4e"/>
+      <stop offset="18%" stop-color="#f2f2f2"/>
+      <stop offset="42%" stop-color="#c5c5c5"/>
+      <stop offset="68%" stop-color="#6a6a6a"/>
+      <stop offset="92%" stop-color="#4e4e4e"/>
+      <stop offset="100%" stop-color="#4e4e4e"/>
+    </linearGradient>
+    <marker id="arrD" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#666"/>
+    </marker>
+  </defs>
+
+  <!-- левая панель: цилиндр -->
+  <rect x="30" y="64" width="400" height="330" rx="10" fill="#ffffff" stroke="#d8d4cc"/>
+  <text x="230" y="92" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#333" text-anchor="middle">Тональная лесенка цилиндра</text>
+  <ellipse cx="170" cy="120" rx="55" ry="14" fill="#e8e8e8" stroke="#999"/>
+  <rect x="115" y="120" width="110" height="180" fill="url(#cylGrad)"/>
+  <ellipse cx="170" cy="300" rx="55" ry="14" fill="#8a8a8a" stroke="#999"/>
+  <path d="M 115 120 L 115 300 M 225 120 L 225 300" stroke="#999" stroke-width="1" fill="none"/>
+
+  <!-- подписи к зонам цилиндра -->
+  <g font-family="Arial, sans-serif" font-size="12" fill="#333">
+    <line x1="132" y1="160" x2="250" y2="130" stroke="#666" stroke-width="1" marker-end="url(#arrD)"/>
+    <text x="258" y="126">блик-полоса</text>
+    <line x1="155" y1="180" x2="250" y2="160" stroke="#666" stroke-width="1" marker-end="url(#arrD)"/>
+    <text x="258" y="156">свет</text>
+    <line x1="180" y1="200" x2="250" y2="190" stroke="#666" stroke-width="1" marker-end="url(#arrD)"/>
+    <text x="258" y="186">полутон</text>
+    <line x1="197" y1="220" x2="250" y2="220" stroke="#666" stroke-width="1" marker-end="url(#arrD)"/>
+    <text x="258" y="216">терминатор +</text>
+    <text x="258" y="230">собственная тень</text>
+    <line x1="218" y1="245" x2="250" y2="250" stroke="#666" stroke-width="1" marker-end="url(#arrD)"/>
+    <text x="258" y="246">рефлекс у края</text>
+  </g>
+  <text x="230" y="352" font-family="Arial, sans-serif" font-size="11.5" fill="#555" text-anchor="middle">Те же семь зон, что на сфере, — просто вытянутые в полосы.</text>
+  <text x="230" y="368" font-family="Arial, sans-serif" font-size="11.5" fill="#555" text-anchor="middle">Рука в рукаве, нога в брючине, шея — всё цилиндры.</text>
+
+  <!-- правая панель: складки -->
+  <rect x="460" y="64" width="410" height="330" rx="10" fill="#ffffff" stroke="#d8d4cc"/>
+  <text x="665" y="92" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#333" text-anchor="middle">Ткань — ряд цилиндров</text>
+  <!-- непрерывная ткань: повторяющийся градиент складок -->
+  <rect x="500" y="115" width="330" height="190" rx="10" fill="url(#foldGrad)"/>
+  <rect x="500" y="115" width="330" height="190" rx="10" fill="none" stroke="#999" stroke-width="1"/>
+  <text x="665" y="335" font-family="Arial, sans-serif" font-size="11.5" fill="#555" text-anchor="middle">Каждый бугор ткани шейдится как цилиндр: свет — полутон — тень.</text>
+  <text x="665" y="351" font-family="Arial, sans-serif" font-size="11.5" fill="#555" text-anchor="middle">Впадины между складками — самые тёмные места (туда не попадает свет).</text>
+  <text x="665" y="372" font-family="Arial, sans-serif" font-size="11.5" fill="#6a5423" text-anchor="middle" font-weight="bold">Не штрихуй «волосами» вдоль складки — сначала большой тон бугра!</text>
+</svg>

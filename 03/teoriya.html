@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тон и свет — Теория — Курс концепт-арта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf5f8; --card:#ffffff; --ink:#3a2a33; --ink2:#8d6f7e;
+  --teal:#e0578a; --violet:#a75fc0; --line:#f3dce5; --soft:#fae9f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+/* сайдбар */
+.sidebar{width:290px;flex-shrink:0;background:var(--card);border-right:1px solid var(--line);
+  height:100vh;position:sticky;top:0;overflow-y:auto;padding:18px 14px}
+.sidebar h1{font-size:17px;margin:4px 8px 14px;line-height:1.3}
+.sidebar h1 small{display:block;font-size:12px;color:var(--ink2);font-weight:400}
+.mod{margin-bottom:4px}
+.mod-head{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;
+  cursor:pointer;user-select:none;font-weight:600;font-size:14px}
+.mod-head:hover{background:var(--soft)}
+.mod-num{width:26px;height:26px;flex-shrink:0;border-radius:8px;background:var(--soft);
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2)}
+.mod.open .mod-num{background:var(--teal);color:#fff}
+.mod-bar{height:4px;border-radius:2px;background:var(--soft);margin:3px 8px 6px 42px;overflow:hidden}
+.mod-bar i{display:block;height:100%;width:0%;background:var(--teal);border-radius:2px;transition:width .3s}
+.mod-links{display:none;padding:0 0 6px 42px}
+.mod.open .mod-links{display:block}
+.mod-links a{display:block;padding:4px 8px;font-size:13.5px;color:var(--ink2);border-radius:8px}
+.mod-links a:hover{color:var(--ink);background:var(--soft);text-decoration:none}
+.mod-links a.active{color:var(--violet);font-weight:600;background:#f5e6f8}
+.home-link{display:block;padding:7px 8px;margin-bottom:8px;font-weight:700;font-size:14px;border-radius:10px;color:var(--ink)}
+.home-link:hover{background:var(--soft);text-decoration:none}
+/* контент */
+.content{flex:1;min-width:0;padding:28px 20px 80px}
+.page{max-width:780px;margin:0 auto}
+.crumb{font-size:13px;color:var(--ink2);margin-bottom:10px}
+.crumb a{color:var(--ink2)}
+h1.pagetitle{font-size:28px;line-height:1.25;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 30px;
+  box-shadow:0 1px 4px rgba(60,50,30,.05)}
+/* типографика контента */
+.card h1{font-size:24px;margin:26px 0 12px;line-height:1.3}
+.card h2{font-size:20px;margin:30px 0 10px;line-height:1.35;padding-bottom:6px;border-bottom:2px solid var(--soft)}
+.card h3{font-size:17px;margin:22px 0 8px}
+.card h4{font-size:15px;margin:18px 0 6px}
+.card p{margin:10px 0}
+.card img{max-width:100%;height:auto;border-radius:12px;margin:8px 0;background:#fff}
+.card blockquote{margin:14px 0;padding:12px 16px;border-left:4px solid var(--teal);
+  background:#eef7f5;border-radius:0 12px 12px 0;color:#8a3a5c}
+.card blockquote p{margin:4px 0}
+.card code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px;
+  font-family:'JetBrains Mono',Consolas,monospace}
+.card pre{background:#2e2a35;color:#e8e4f0;padding:14px 16px;border-radius:12px;overflow-x:auto}
+.card pre code{background:none;color:inherit;padding:0}
+.card table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+.card table thead{display:table-header-group}
+.card table.tablefix{display:table}
+.card th,.card td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.card th{background:var(--soft);font-weight:600}
+.card tr:nth-child(even) td{background:#fdf8fa}
+.card hr{border:none;border-top:2px solid var(--soft);margin:26px 0}
+.card ul,.card ol{padding-left:24px}
+.card li{margin:5px 0}
+/* чекбоксы */
+li.task{list-style:none;margin-left:-20px}
+li.task input[type=checkbox]{appearance:none;width:19px;height:19px;border:2px solid #dfb8c9;
+  border-radius:6px;vertical-align:-4px;margin-right:9px;cursor:pointer;position:relative;background:#fff;transition:all .15s}
+li.task input[type=checkbox]:checked{background:var(--teal);border-color:var(--teal)}
+li.task input[type=checkbox]:checked::after{content:'';position:absolute;left:5px;top:1.5px;
+  width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+li.task.done{color:var(--ink2)}
+li.task.done .tasktext{text-decoration:line-through;text-decoration-color:#d0a4b8}
+.progressline{display:flex;align-items:center;gap:10px;margin:14px 0;padding:10px 14px;
+  background:var(--soft);border-radius:12px;font-size:13.5px;color:var(--ink2)}
+.progressline .cnt{white-space:nowrap;min-width:44px}
+.progressline .bar{flex:1;height:6px;border-radius:3px;background:#f0d8e2;overflow:hidden}
+.progressline .bar i{display:block;height:100%;background:var(--teal);width:0%;transition:width .3s}
+/* навигация пред/след */
+.prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.prevnext a{flex:1;max-width:48%;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;font-size:14px;color:var(--ink)}
+.prevnext a:hover{border-color:var(--teal);text-decoration:none}
+.prevnext .lbl{font-size:12px;color:var(--ink2);display:block}
+.prevnext a.next{text-align:right}
+/* главная */
+.hero{background:linear-gradient(135deg,#c05fc5 0%,#e0578a 55%,#f082a8 100%);border-radius:20px;color:#fff;
+  padding:34px 30px;margin-bottom:24px}
+.hero h1{margin:0 0 8px;font-size:27px}
+.hero p{margin:4px 0;opacity:.92;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stats span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:99px;font-size:13px}
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:8px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+  display:flex;flex-direction:column;gap:6px;transition:all .15s;color:var(--ink)}
+.mcard:hover{border-color:var(--teal);box-shadow:0 3px 12px rgba(224,87,138,.15);text-decoration:none;transform:translateY(-2px)}
+.mcard .num{font-size:12px;color:var(--violet);font-weight:700}
+.mcard .ttl{font-weight:700;font-size:15.5px;line-height:1.3}
+.mcard .dsc{font-size:13px;color:var(--ink2);flex:1}
+.mcard .wks{font-size:12px;color:var(--teal);font-weight:600}
+.mcard .bar{height:5px;border-radius:3px;background:var(--soft);overflow:hidden}
+.mcard .bar i{display:block;height:100%;width:0%;background:var(--teal)}
+/* работы Шу в разборе */
+.workrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px}
+.worklink{display:block;flex:1 1 200px;max-width:340px}
+.workimg{width:100%;border-radius:12px;border:1px solid var(--line);display:block;
+  transition:transform .15s, box-shadow .15s}
+.worklink:hover .workimg{transform:scale(1.015);box-shadow:0 4px 14px rgba(60,50,30,.14)}
+/* гамбургер */
+.burger{display:none;position:fixed;top:12px;left:12px;z-index:60;width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;line-height:1;padding:9px}
+.overlay{display:none}
+@media (max-width:900px){
+  .burger{display:block}
+  .sidebar{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);transition:transform .25s;width:300px}
+  .sidebar.show{transform:none}
+  .overlay.show{display:block;position:fixed;inset:0;background:rgba(40,35,50,.35);z-index:40}
+  .content{padding:66px 14px 60px}
+  .card{padding:20px 18px}
+  h1.pagetitle{font-size:23px}
+  .card h1{font-size:21px}
+}
+@media print{.sidebar,.burger,.prevnext,.progressline{display:none}.content{padding:0}}
+</style>
+</head>
+<body data-page="03_teoriya">
+<button class="burger" onclick="burger()" aria-label="меню">☰</button>
+<div class="overlay" onclick="burger()"></div>
+<div class="layout">
+<nav class="sidebar">
+  <h1>Курс концепт-арта<small>от нуля до портфолио · 26 недель</small></h1>
+  <a class="home-link" href="../index.html">⌂ Главная</a>
+<div class="mod" data-pages="00_index 00_analiz 00_programmy 00_raspisanie 00_praktika_start 00_razminki 00_treker 00_resursy_obshie 00_glossary"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">00</span><span>Старт</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../00/index.html">★ Обзор</a><a href="../00/analiz.html">Разбор твоих работ</a><a href="../00/programmy.html">Программы</a><a href="../00/raspisanie.html">Расписание</a><a href="../00/praktika_start.html">Практика старта</a><a href="../00/razminki.html">Разминки</a><a href="../00/treker.html">Трекер прогресса</a><a href="../00/resursy_obshie.html">Ресурсы общие</a><a href="../00/glossary.html">Словарик</a></div></div>
+<div class="mod" data-pages="01_index 01_teoriya 01_praktika 01_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">01</span><span>Конструкция и формы</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../01/index.html">★ Обзор</a><a href="../01/teoriya.html">Теория</a><a href="../01/praktika.html">Практика</a><a href="../01/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="02_index 02_teoriya 02_praktika 02_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">02</span><span>Перспектива</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../02/index.html">★ Обзор</a><a href="../02/teoriya.html">Теория</a><a href="../02/praktika.html">Практика</a><a href="../02/resursy.html">Ресурсы</a></div></div>
+<div class="mod open" data-pages="03_index 03_teoriya 03_praktika 03_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">03</span><span>Тон и свет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="index.html">★ Обзор</a><a class="active" href="teoriya.html">Теория</a><a href="praktika.html">Практика</a><a href="resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="04_index 04_teoriya 04_praktika 04_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">04</span><span>Цвет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../04/index.html">★ Обзор</a><a href="../04/teoriya.html">Теория</a><a href="../04/praktika.html">Практика</a><a href="../04/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="05_index 05_teoriya 05_praktika 05_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">05</span><span>Анатомия и фигура</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../05/index.html">★ Обзор</a><a href="../05/teoriya.html">Теория</a><a href="../05/praktika.html">Практика</a><a href="../05/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="06_index 06_teoriya 06_praktika 06_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">06</span><span>Композиция</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../06/index.html">★ Обзор</a><a href="../06/teoriya.html">Теория</a><a href="../06/praktika.html">Практика</a><a href="../06/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="07_index 07_teoriya 07_praktika 07_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">07</span><span>Дизайн персонажей</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../07/index.html">★ Обзор</a><a href="../07/teoriya.html">Теория</a><a href="../07/praktika.html">Практика</a><a href="../07/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="08_index 08_teoriya 08_praktika 08_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">08</span><span>Пропсы и оружие</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../08/index.html">★ Обзор</a><a href="../08/teoriya.html">Теория</a><a href="../08/praktika.html">Практика</a><a href="../08/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="09_index 09_teoriya 09_praktika 09_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">09</span><span>Окружение</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../09/index.html">★ Обзор</a><a href="../09/teoriya.html">Теория</a><a href="../09/praktika.html">Практика</a><a href="../09/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="10_index 10_teoriya 10_praktika 10_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">10</span><span>Существа</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../10/index.html">★ Обзор</a><a href="../10/teoriya.html">Теория</a><a href="../10/praktika.html">Практика</a><a href="../10/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="11_index 11_teoriya 11_praktika 11_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">11</span><span>Пайплайн и инструменты</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../11/index.html">★ Обзор</a><a href="../11/teoriya.html">Теория</a><a href="../11/praktika.html">Практика</a><a href="../11/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="12_index 12_teoriya 12_praktika 12_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">12</span><span>Портфолио и финальный проект</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../12/index.html">★ Обзор</a><a href="../12/teoriya.html">Теория</a><a href="../12/praktika.html">Практика</a><a href="../12/resursy.html">Ресурсы</a></div></div>
+</nav>
+<main class="content">
+<div class="page">
+<div class="crumb"><a href="../index.html">Главная</a> · Тон и свет · недели 5–6</div><h1 class="pagetitle">Тон и свет — Теория</h1><div class="card"><h1>Модуль 03. Тон и свет — теория</h1>
+<blockquote>
+<p>Один урок = один день. Прочитала — сразу в <a href="praktika.html">практика.md</a>. В этом модуле почти всё рисуется в чёрно-белом. Это не наказание, а рентген: без цвета видно, как картинка работает на самом деле.</p>
+</blockquote>
+<hr>
+<h2>Урок 1. Тон против цвета: шкала, которую видит зритель</h2>
+<h3>Что такое тон</h3>
+<p>Тон, или светлота (value), — это «насколько светлое или тёмное пятно», безотносительно к его цвету. Светло-голубой и тёмно-синий — это один цвет (hue) в разных тонах. А вот красный и зелёный могут быть разными цветами, но <strong>одинаковым тоном</strong> — и вот тут начинаются проблемы начинающих.</p>
+<p>Посмотри на схему: красный круг на зелёном фоне в цвете ещё различим — хотя бы потому что цвета спорят. Но переведи в чб — и окажется, что их тона одинаковы: картинка исчезает целиком. Зритель в реальности читает образ именно тоном: силуэт, свет, глубину, фокус. Цвет — это украшение и вкус, тон — это конструкция.</p>
+<p><img alt="" src="img/wrong_right_tone.svg"></p>
+<h3>Шкала тонов</h3>
+<p>Удобно держать в голове шкалу из 9 ступеней от белого к чёрному. Реальные объекты в сцене никогда не используют всю шкалу сразу: белый лист бумаги в тёмной комнате будет темнее чёрного ботинка на солнце. Это важнейшая мысль: <strong>тон в рисунке всегда относителен</strong>. Ты не рисуешь «белую кофту» — ты рисуешь кофту, которая <em>светлее всего вокруг</em>, или <em>светлая, но в тени</em>.</p>
+<p>И второе важнейшее следствие: картинку можно сжать до малого числа тонов, и она не только не умрёт, но станет сильнее. Хорошая работа читается уже в <strong>трёх</strong> тонах: свет, полутон, тень. Проверка проста: прищурься на любую сильную иллюстрацию — увидишь всего три-четыре больших пятна.</p>
+<p><img alt="" src="img/tonal_scale.svg"></p>
+<h3>Приём: прищур и чб</h3>
+<ul>
+<li><strong>Прищурься</strong> на свой референс или работу — мелкие тона сливаются, и видна правда больших пятен. Старый как мир, но рабочий приём.</li>
+<li><strong>Переведи в чб</strong> — в Krita и CSP это делается за секунды, разберём в уроке 10.</li>
+</ul>
+<h3>Из индустрии</h3>
+<p>Художники окружения в студиях аниме и игр начинают сцену почти всегда с тонального наброска: 2–4 серых пятна, ни одной детали. Потому что если в трёх пятнах композиция не работает — детали её не спасут, они только дороже. Вспомни кадры «Аркейна»: выключи цвет — и каждый кадр всё равно читается: герой светлым на тёмном или наоборот, источник света виден сразу.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Выбирать цвета «по красоте», не проверяя их тон — в чб всё сливается.</li>
+<li>Ползунок тона «припаркован» в середине: вся работа из средних серых — ни света, ни тени.</li>
+<li>Думать, что чб — для «академики», а у тебя «цветной стиль». Стиль живёт поверх тона или не живёт вовсе.</li>
+</ul>
+<hr>
+<h2>Урок 2. Семь зон: анатомия света на сфере</h2>
+<p>Когда свет падает на округлый объект, на нём возникает всегда одна и та же система зон. Выучи её как таблицу умножения — это буквально алфавит объёма, работающий на сфере, щеке, плече, чайнике и мехе монстра.</p>
+<p><img alt="" src="img/sphere_light.svg"></p>
+<p>Разбираем по порядку от света к тени:</p>
+<ol>
+<li><strong>Блик (highlight)</strong> — самая яркая точка: прямое отражение источника света в поверхности. Есть только на гладких и блестящих материалах (глаза, кожа, металл, мокрое). На матовом — ткань, бумага — блика почти нет.</li>
+<li><strong>Свет (light)</strong> — освещённая сторона: поверхность повёрнута к источнику.</li>
+<li><strong>Полутон (halftone)</strong> — поверхность заворачивается от света. Важнейшее знание: <strong>полутон принадлежит семье света</strong> — он темнее света, но обязан оставаться заметно светлее любой тени.</li>
+<li><strong>Терминатор (terminator)</strong> — граница, где свет кончается и начинается тень. Самая важная линия формы: именно она рассказывает, как поверхность повёрнута. У терминатора цвет материала обычно насыщеннее всего — вспомним это в модуле 04.</li>
+<li><strong>Собственная тень (core shadow)</strong> — самая тёмная полоса на самом объекте, сразу за терминатором. Не путай с падающей!</li>
+<li><strong>Рефлекс (reflected light, bounce)</strong> — свет, отскочивший от пола/стен обратно в теневую сторону. Он смягчает тень снизу. Железный закон: <strong>рефлекс всегда темнее любой точки освещённой стороны</strong>. Светлый рефлекс — ошибка №1 в тоне, она разваливает форму.</li>
+<li><strong>Падающая тень (cast shadow)</strong> — тень, которую объект отбрасывает на другие поверхности. Она темнее всего у точки контакта и светлеет/размывается с удалением.</li>
+</ol>
+<h3>Зачем это в работе, а не только на сфере</h3>
+<p>Любая округлость — сфера или цилиндр в малом. Щека — сфера: вот почему на портрете тень от света идёт именно так. Рука в рукаве — цилиндр с теми же зонами в полосы (урок 8). Когда шейдишь лицо персонажа, ты не «затемняешь где темно» — ты кладёшь систему: свет с одной стороны, терминатор по форме, рефлекс в тени.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Шейдить «подушечкой» с мягким краем по контуру — получается грязная вата вместо системы.</li>
+<li>Рефлекс ярче полутона — теневая сторона «прозрачная», форма сломана.</li>
+<li>Терминатор проведён ровной дугой независимо от формы — а он должен описывать объём, как линия широты на глобусе.</li>
+</ul>
+<hr>
+<h2>Урок 3. Три тени: собственная, падающая, контактная</h2>
+<p>Тени бывают разных видов, и у них разные правила. Путаница между ними — причина «парящих» предметов и грязных пятен.</p>
+<p><img alt="" src="img/shadow_types.svg"></p>
+<p><strong>Собственная тень</strong> живёт на самом объекте — его неосвещённая сторона (зоны 4–6 из урока 2).</p>
+<p><strong>Падающая тень</strong> — проекция объекта на другую поверхность. У неё свои законы:
+- Она указывает направление света: все падающие тени в сцене согласованы — от одного источника в одну сторону.
+- У точки контакта она самая тёмная и резкая; дальше — светлее и мягче (в рассеянном свете).
+- Она повторяет форму поверхности, на которую ложится: тень на ступенях ломается ступенями, на стене — загибается вверх.</p>
+<p><strong>Контактная тень</strong> (occlusion shadow, тень прилегания) — тонкая самая тёмная линия/пятно там, где объект касается поверхности или две формы соприкасаются: подошва на полу, кружка на столе, подбородок и шея, складка к складке. Свет просто физически не может туда попасть.</p>
+<h3>Почему это твоя личная тема</h3>
+<p>В <code>3.jpg</code> фигура читалась парящей в воздухе — и дело не в позе, а в отсутствии контактной и падающей тени. Мозг зрителя считывает присутствие на поверхности именно по ним. Отныне правило: <strong>нет контакта без тени</strong>. Ставишь ногу на пол — тут же намечай тёмное пятно контакта. Персонаж «встаёт» на землю мгновенно, ещё до всякого рендера.</p>
+<p>То же с ванной из <code>bath.jpg</code>: ноги в воде, бортики, предметы на полочках — везде контакты, везде должны быть маленькие тёмные акценты. Они, как ни странно, и создают ощущение «реальности» в стилизованной работе.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Рисовать падающую тень и забыть контактную — предмет всё равно «приподнят».</li>
+<li>Падающая тень одинаково тёмная по всей длине и с ровными краями — выглядит наклеенной.</li>
+<li>Тени от разных объектов смотрят в разные стороны — источник света не один, а хаос.</li>
+</ul>
+<hr>
+<h2>Урок 4. Две семьи: свет и тень не смешиваются</h2>
+<p>А теперь правило, которое художник Марко Буччи (Marco Bucci) называет самым важным в живописи, — и после которого твои работы перестанут быть «грязными».</p>
+<p><strong>Все тона картинки делятся на две семьи: семью света и семью тени. И они не должны пересекаться.</strong></p>
+<ul>
+<li>Семья света: блики, свет, полутона.</li>
+<li>Семья тени: собственная тень, падающая тень, рефлексы.</li>
+</ul>
+<p>Правила границы:
+1. Самый тёмный полутон — всё равно светлее, чем самое светлое место в тени (включая рефлекс!).
+2. Хочешь показать форму — разнообразь тона <strong>внутри</strong> семьи, но не перепрыгивай через границу.
+3. Если поставить среднюю точку — «средний свет» и «среднюю тень» — уже двумя тонами можно нарисовать читаемый объём. Все остальные тона — вариации около них.</p>
+<p><img alt="" src="img/light_families.svg"></p>
+<h3>Почему работы «пыльные»</h3>
+<p>Когда полутон затемняют до уровня тени, а рефлекс высветляют до уровня света, семьи перемешиваются. Форма теряет читаемую двухчастность — и вместо объёма получается «грязь», даже если каждый мазок по отдельности красив. Проверка: сожми работу в 2 тона (в Krita — Filter → Adjust → Threshold, в CSP — Edit → Tonal Correction → Threshold или коррекционный слой Posterization/Threshold). Если двухтоновая версия читается хуже твоей полной — семьи перемешаны.</p>
+<h3>Из индустрии</h3>
+<p>Так шейдятся все аниме-фоны и цел-шейдинг в играх: чёткий сплит свет/тень, минимум полутонов. Стилизация Guilty Gear или ZZZ — буквально двухтоновая система плюс акценты. «Взрослый» рендер — это не количество градаций, а чистота семей.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Высветлять рефлекс «чтобы было красиво» — тень перестаёт быть тенью.</li>
+<li>Темнить полутон «для объёма» — получается второе солнце с обратной стороны.</li>
+<li>Делать блик на теневой стороне ярче, чем свет на освещённой.</li>
+</ul>
+<hr>
+<h2>Урок 5. Края: жёсткий, мягкий, потерянный</h2>
+<p>Форма — это тоны, а читается она через <strong>края</strong> (edges) — границы между тонами. Края бывают трёх сортов:</p>
+<ul>
+<li><strong>Жёсткий (hard)</strong> — резкий переход. Бывает на гранях куба, в тенях от прямого жёсткого света (солнце, близкая лампа), на бликах. Жёсткий край кричит «смотри сюда!».</li>
+<li><strong>Мягкий (soft)</strong> — плавный переход. Округлые формы, рассеянный свет пасмурного дня, нежные повороты формы — щека, ткань.</li>
+<li><strong>Потерянный (lost)</strong> — граница есть, но тона по обе стороны равны, и край растворяется. Потерянные края — инструмент воздуха и глубины: так уходят в тень дальние части, так сливаются силуэты в контровом свете.</li>
+</ul>
+<p><img alt="" src="img/edges.svg"></p>
+<h3>Края управляют зрителем</h3>
+<p>Зритель смотрит туда, где самый жёсткий и контрастный край. Отсюда рабочая стратегия: в фокусе картинки — лицо героини, ключевой предмет — края жёстче и контраст выше; всё второстепенное смягчается, а ненужное теряется вовсе. Это бесплатная «глубина резкости», только честнее фотографической.</p>
+<p>И ещё: края описывают материал. Металл и мокрое — жёсткие края бликов; кожа — средние; ткань и мех — мягкие и рваные.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Все края одинаково мягкие («airbrush-вата») — работа мыльная, негде остановиться взгляду.</li>
+<li>Все края жёсткие — работа резкая и плоская, как вырезанная из бумаги.</li>
+<li>Ни одного потерянного края: всё «прорисовано» — нет воздуха и тайны.</li>
+</ul>
+<hr>
+<h2>Урок 6. Notan: читаемость в 2–3 тона</h2>
+<p>У японцев есть слово нотан (notan) — искусство отношения светлого и тёмного как чистого дизайна пятен, без формы и деталей. Это лучший тренажёр читаемости и композиции из существующих.</p>
+<p>Суть: сожми сцену в 2–3 тона — и посмотри, что осталось. Если в двух пятнах уже видно, куда смотреть и что происходит, — картинка будет работать и в полном рендере. Если нет — никакой рендер не спасёт.</p>
+<p>Практический метод:
+1. Миниатюра размером со спичечный коробок (5–8 см, в цифре — холст 400–600 px). Маленький размер — это фича: детали физически не влезают, остаются только пятна.
+2. Всего 2–3 плоских тона, без градиентов. Светлое на тёмном или тёмное на светлом — обе рабочие схемы.
+3. 5–15 минут на одну. Не редактировать часами — notan либо читается сразу, либо выбрасывается.</p>
+<p>Так рождаются и композиции: профи делают 10–20 тональных миниатюр сцены и выбирают сильнейшую. Это дешевле, чем неделя рендера слабой идеи. В модуле 06 (композиция) мы поднимем это на новый уровень — но привычку заводи уже сейчас.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Превращать notan в маленький детальный рисунок — размер и число тонов жёстко ограничены.</li>
+<li>Работать только тёмным на светлом. Попробуй светлое пятно героя на тёмном фоне — часто сильнее.</li>
+</ul>
+<hr>
+<h2>Урок 7. Свет на лице: четыре схемы</h2>
+<p>Лица — твоя сильная сторона, поэтому этот урок — почти подарок. Весь свет на лице сводится к нескольким осознанным схемам, и выбор схемы — это выбор настроения.</p>
+<p><img alt="" src="img/face_lighting.svg"></p>
+<p><strong>Фронтальный</strong> — свет в лоб. Теней почти нет, лицо плоское. Выглядит мёртво и «паспортно» — но иногда это нужно (стерильные сцены, манекенность). Опасность: начинающие рисуют его по умолчанию, потому что «так видно все черты». Видно. И скучно.</p>
+<p><strong>Рембрандтовский (45°)</strong> — свет сверху и сбоку. Признак: на теневой щеке остаётся треугольник света под глазом, тень от носа соединяется с тенью щеки. Самая рабочая схема портрета в истории: объёмно, живо, благородно. Хочешь портрет по умолчанию — бери её.</p>
+<p><strong>Контровой</strong> — свет сзади. Лицо уходит в тень, читается силуэт и светящийся контур (rim light — контровой/контурный свет). Закаты, мистика, интимность, драма. Твоя сцена в <code>5.jpg</code> с силуэтами — уже почти эта схема, осталось понять её механику. В контровом детали не нужны: работают силуэт и вайб.</p>
+<p><strong>Снизу</strong> — свет снизу (костёр, фонарь в руке, экран). Тени переворачиваются вверх: глазницы темнеют сверху, тень от носа уходит вверх. Мозг читает это как «неправильно» — отсюда хоррор и тревога. Мгновенный способ сделать сцену жуткой.</p>
+<h3>Как переносить на свой стиль</h3>
+<p>В аниме-стилизации эти схемы — те же, просто зоны кладутся плоскими пятнами цел-шейдинга вместо градиентов. Погугли сцены при свече/луне в любом любимом аниме — увидишь чистый рембрандт или контровой с двумя-тремя тонами.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Рисовать тени «где получилось» вместо выбранной схемы — свет врёт, и лицо «разваливается».</li>
+<li>Тени на лице «копной» под глазами и носом — а не по форме: следуй за поверхностью (скулы — сферы, нос — призма).</li>
+<li>Светлый рефлекс на теневой щеке сильнее света — привет из урока 4.</li>
+</ul>
+<hr>
+<h2>Урок 8. Свет на ткани и одежде</h2>
+<p>Одежда — это цилиндры и конусы, а складка — маленький цилиндр. Отсюда всё правила:</p>
+<ol>
+<li><strong>Каждый бугор складки шейдится как цилиндр</strong>: свет с одной стороны, полутон, тень с другой. Ткань — это ряд таких цилиндров, повторяющихся с вариациями.</li>
+<li><strong>Впадины между складками — самые тёмные места</strong>: туда свет не попадает вообще (контактная тень из урока 3).</li>
+<li><strong>Рукава и штанины — большие цилиндры</strong>: сначала большой тон всего цилиндра руки, потом складки внутри него. Не наоборот!</li>
+</ol>
+<p><img alt="" src="img/folds_light.svg"></p>
+<h3>Порядок работы над одеждой</h3>
+<ul>
+<li>Шаг 1: затонируй всю одежду как простые объёмы (рука-цилиндр, торс-бочка) — большой свет/тень.</li>
+<li>Шаг 2: внутри больших тонов разложи складки теми же семью зонами, но слабее контрастом — складки не должны перекричать большую форму.</li>
+<li>Шаг 3: несколько жёстких акцентов в самых глубоких впадинах.</li>
+</ul>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Рисовать каждую складку отдельно «ёлочкой» без большого света — одежда превращается в мятую газету.</li>
+<li>Одинаковые складки-зигзаги по краю — ткань мертва. У складок есть причина: натяжение (колено, локоть, плечо) или провисание (под гравитацией).</li>
+<li>Контраст складок выше контраста большой формы — хаос вместо иерархии.</li>
+</ul>
+<hr>
+<h2>Урок 9. Один источник света — одна логика</h2>
+<p>Сцена с одним источником света — самый сильный и самый простой способ освещения. Одна лампа, одно окно, один костёр — и вся картинка подчиняется единой логике:</p>
+<ul>
+<li>Свет падает из одной точки → все тени согласованы по направлению.</li>
+<li>Всё вне досягаемости света — в общей тени, и это большая часть кадра. Не бойся: тёмное большинство делает светлое меньшинство драгоценным.</li>
+<li>Внимание зрителя — там, где свет. Поэтому героя ставим на световое пятно или хотя бы на его край (светящийся контур).</li>
+</ul>
+<p><img alt="" src="img/one_light_scene.svg"></p>
+<h3>Зачем это тебе</h3>
+<p>Твои лучшие работы атмосферные — а атмосфера как раз строится одним источником: окно в подъезде, лампа в ванной, закат сзади. Мини-проект модуля — чб-иллюстрация с одним источником — прямая тренировка твоего сильного места, но теперь на чистом тоне.</p>
+<h3>Правила безопасности сцены с одним источником</h3>
+<ol>
+<li>Источник может быть вне кадра — но ты всегда знаешь, где он.</li>
+<li>Один источник не значит «плоский свет»: рефлексы от пола и стен создают мягкое вторичное свечение — но оно всегда внутри семьи тени.</li>
+<li>Тёмные участки не «выключены» — там живут силуэты и потерянные края. Полностью чёрным оставляй только маленькие акценты.</li>
+</ol>
+<hr>
+<h2>Урок 10. ЧБ-поток в Krita и Clip Studio Paint</h2>
+<p>Рабочий процесс модуля — и твоего будущего концепт-пайплайна вообще — начинается с чёрно-белого. Вот как всё настроить.</p>
+<h3>Проверка в чб — обязательный ритуал</h3>
+<p><strong>В Krita 5.3:</strong>
+1. Самый быстрый способ — верхний слой-заливка чёрным с режимом смешивания <strong>Color</strong> (цветность): он обесцвечивает всё под собой, показывая чистые тона. Включил глазок — проверил, выключил — работаешь дальше. Держи такой слой наверху всегда, зови его «ЧБ-чек».
+2. Альтернатива: мягкое доказательство (soft proofing) или фильтры — но слой в Color проще и работает во всех версиях.</p>
+<p><strong>В Clip Studio Paint 5:</strong>
+1. Слой → Новый корректирующий слой (New Correction Layer) → <strong>Hue/Saturation/Luminosity</strong> — выкрути Saturation в −100 и подними наверх. Вкл/выкл глазком.
+2. Или View → Color Profile → Preview Settings — можно настроить превью в монохром, но корректирующий слой проще.</p>
+<h3>ЧБ-first пайплайн (его используют концепт-артисты)</h3>
+<ol>
+<li><strong>Notan-пятна</strong> (урок 6): 2–3 плоских тона, крупные мазки.</li>
+<li><strong>Тональный набросок</strong>: 4–5 тонов, большие массы, свет и тень по семьям. Всё ещё ноль деталей.</li>
+<li><strong>Тональный рендер</strong>: доведи фокусные места, края, материалы — всё ещё в чб.</li>
+<li>Только потом цвет: поверх чб кладутся слои в режимах Color/Overlay (режим Color красит, не ломая тон). Это будет темой модуля 04 — а фундамент ты строишь здесь.</li>
+</ol>
+<p>Почему так: тон — несущая конструкция. Если она стоит, цвет почти невозможно испортить. Если нет — цветом ты будешь лечить тон до бесконечности и проиграешь.</p>
+<h3>Полезное в обеих программах</h3>
+<ul>
+<li>Горячая клавиша X (Krita — переключение fg/bg) и работа одним цветом с изменением только светлоты — тренирует держать семьи.</li>
+<li>В CSP удобен инструмент «Eyedropper → показывать значение» — наведи на пятно и читай его светлоту цифрой (V в HSV). Проверяй: теневые пятна должны быть ниже по V, чем любые светлые.</li>
+</ul>
+<hr>
+<h2>Типичные ошибки модуля (шпаргалка)</h2>
+<table>
+<thead>
+<tr>
+<th>Ошибка</th>
+<th>Признак</th>
+<th>Лечение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Цвет вместо тона</td>
+<td>в чб всё сливается в серую кашу</td>
+<td>проверка чб-слоем каждые полчаса</td>
+</tr>
+<tr>
+<td>Светлый рефлекс</td>
+<td>теневая сторона «светится», форма плоская</td>
+<td>рефлекс темнее любого света — всегда</td>
+</tr>
+<tr>
+<td>Тёмный полутон</td>
+<td>грязь на светлой стороне</td>
+<td>полутон принадлежит семье света</td>
+</tr>
+<tr>
+<td>Нет контактной тени</td>
+<td>предметы парят</td>
+<td>тёмный акцент в каждой точке касания</td>
+</tr>
+<tr>
+<td>Падающая тень наклеена</td>
+<td>одинаково тёмная, резкая вся</td>
+<td>у контакта темно и резко, дальше — светлее и мягче</td>
+</tr>
+<tr>
+<td>Тени в разные стороны</td>
+<td>источник света «гуляет»</td>
+<td>один источник — одно направление</td>
+</tr>
+<tr>
+<td>Все края мягкие</td>
+<td>мыло, вата</td>
+<td>жёсткий край в фокусе</td>
+</tr>
+<tr>
+<td>Все края жёсткие</td>
+<td>бумажная плоскость</td>
+<td>мягкие и потерянные края в тени и вдали</td>
+</tr>
+<tr>
+<td>Шейдинг «подушечкой»</td>
+<td>грязная вата вместо формы</td>
+<td>сначала плоские зоны системы, потом смягчение</td>
+</tr>
+<tr>
+<td>Складки без большой формы</td>
+<td>мятая газета</td>
+<td>сначала цилиндр руки/торса, потом складки</td>
+</tr>
+<tr>
+<td>Чб «для отстающих»</td>
+<td>работа разваливается в тоне, лечится цветом</td>
+<td>чб-first: пятна → тон → только потом цвет</td>
+</tr>
+</tbody>
+</table></div><div class="prevnext"><a class="prev" href="index.html"><span class="lbl">← назад</span>Тон и свет · Обзор</a><a class="next" href="praktika.html"><span class="lbl">вперёд →</span>Тон и свет · Практика</a></div>
+</div>
+</main>
+</div>
+<script>window.PAGE_TASKS={"00_index": 4, "00_analiz": 0, "00_programmy": 0, "00_raspisanie": 0, "00_praktika_start": 13, "00_razminki": 15, "00_treker": 0, "00_resursy_obshie": 0, "00_glossary": 0, "01_index": 4, "01_teoriya": 0, "01_praktika": 36, "01_resursy": 0, "02_index": 6, "02_teoriya": 0, "02_praktika": 45, "02_resursy": 0, "03_index": 6, "03_teoriya": 0, "03_praktika": 43, "03_resursy": 0, "04_index": 5, "04_teoriya": 0, "04_praktika": 42, "04_resursy": 0, "05_index": 6, "05_teoriya": 0, "05_praktika": 61, "05_resursy": 0, "06_index": 4, "06_teoriya": 0, "06_praktika": 28, "06_resursy": 0, "07_index": 6, "07_teoriya": 0, "07_praktika": 79, "07_resursy": 0, "08_index": 6, "08_teoriya": 0, "08_praktika": 48, "08_resursy": 0, "09_index": 8, "09_teoriya": 0, "09_praktika": 87, "09_resursy": 0, "10_index": 7, "10_teoriya": 0, "10_praktika": 56, "10_resursy": 0, "11_index": 8, "11_teoriya": 0, "11_praktika": 59, "11_resursy": 0, "12_index": 7, "12_teoriya": 0, "12_praktika": 79, "12_resursy": 0};</script>
+<script>
+const LSKEY='kurs_progress_v1';
+function loadProg(){try{return JSON.parse(localStorage.getItem(LSKEY)||'{}')}catch(e){return{}}}
+function saveProg(p){localStorage.setItem(LSKEY,JSON.stringify(p))}
+function pageId(){return document.body.dataset.page}
+function initTasks(){
+  const pid=pageId(),prog=loadProg(),mine=prog[pid]||{};
+  document.querySelectorAll('li.task input[type=checkbox]').forEach(cb=>{
+    const id=cb.dataset.id;
+    if(mine[id]){cb.checked=true;cb.closest('li').classList.add('done')}
+    cb.addEventListener('change',()=>{
+      const p=loadProg();p[pid]=p[pid]||{};
+      if(cb.checked){p[pid][id]=1}else{delete p[pid][id]}
+      saveProg(p);
+      cb.closest('li').classList.toggle('done',cb.checked);
+      updateBars();
+    });
+  });
+  updateBars();
+}
+function updateBars(){
+  // прогресс текущей страницы
+  const boxes=[...document.querySelectorAll('li.task input[type=checkbox]')];
+  const pl=document.querySelector('.progressline');
+  if(pl&&boxes.length){
+    const done=boxes.filter(b=>b.checked).length;
+    pl.querySelector('i').style.width=(done/boxes.length*100)+'%';
+    pl.querySelector('.cnt').textContent=done+' / '+boxes.length;
+  }
+  // прогресс модулей в сайдбаре
+  const prog=loadProg();
+  const totals=window.PAGE_TASKS||{};
+  document.querySelectorAll('.mod').forEach(m=>{
+    const pages=(m.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=m.querySelector('.mod-bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+  // прогресс карточек на главной
+  document.querySelectorAll('.mcard').forEach(c=>{
+    const pages=(c.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=c.querySelector('.bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+}
+function toggleMod(el){el.closest('.mod').classList.toggle('open')}
+function burger(){
+  document.querySelector('.sidebar').classList.toggle('show');
+  document.querySelector('.overlay').classList.toggle('show');
+}
+document.addEventListener('DOMContentLoaded',initTasks);
+</script>
+</body>
+</html>

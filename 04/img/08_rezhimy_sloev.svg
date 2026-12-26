@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="760" height="500" font-family="Arial, sans-serif">
+  <defs>
+    <linearGradient id="gm" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#2A1F4A"/>
+      <stop offset="0.5" stop-color="#B0507A"/>
+      <stop offset="1" stop-color="#FFD9A0"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="500" fill="#FAFAF7"/>
+  <text x="380" y="30" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">Стопка слоёв для покраски персонажа (снизу вверх)</text>
+
+  <g font-size="13" fill="#222">
+    <!-- 7 Gradient Map -->
+    <rect x="30" y="52" width="250" height="50" rx="4" fill="url(#gm)" stroke="#333"/>
+    <text x="40" y="82" fill="#FFF" font-weight="bold">7. Gradient Map 10–30%</text>
+    <text x="300" y="70" font-weight="bold">Gradient Map (карта градиента)</text>
+    <text x="300" y="88" font-size="11">Тёмные места красит в цвет слева, светлые — справа. Связывает всю</text>
+    <text x="300" y="104" font-size="11">картинку одной гаммой. Krita: слой-фильтр; CSP: слой коррекции.</text>
+
+    <!-- 6 Color -->
+    <rect x="30" y="112" width="250" height="50" rx="4" fill="#5C6BC0" stroke="#333"/>
+    <text x="40" y="142" fill="#FFF" font-weight="bold">6. Color (Цвет) 10–25%</text>
+    <text x="300" y="130" font-weight="bold">Color / Цвет</text>
+    <text x="300" y="148" font-size="11">Меняет оттенок и насыщенность, тон оставляет. Тонировка: «всё стало</text>
+    <text x="300" y="164" font-size="11">чуть лунным». В Krita выбирай Color HSY (просто «Color»).</text>
+
+    <!-- 5 Lineart -->
+    <rect x="30" y="172" width="250" height="40" rx="4" fill="#FFFFFF" stroke="#333"/>
+    <text x="40" y="197" font-weight="bold">5. Лайн (Normal или Multiply)</text>
+    <text x="300" y="190" font-size="11">Совет: покрась лайн в цвет — в тени в тёмно-фиолетовый, у света в тёплый</text>
+    <text x="300" y="206" font-size="11">коричнево-красный (включи блокировку прозрачности слоя).</text>
+
+    <!-- 4 Overlay -->
+    <rect x="30" y="222" width="250" height="50" rx="4" fill="#FFC870" stroke="#333"/>
+    <text x="40" y="252" font-weight="bold">4. Overlay / Add — свет</text>
+    <text x="300" y="240" font-weight="bold">Overlay (Перекрытие) / Add (Glow dodge в CSP)</text>
+    <text x="300" y="258" font-size="11">Overlay: светлое светлее, тёмное темнее, цвет сочнее. Add/Linear Dodge —</text>
+    <text x="300" y="274" font-size="11">для яркого света, свечения, неона. Только цветом света, не белым!</text>
+
+    <!-- 3 Multiply -->
+    <rect x="30" y="282" width="250" height="50" rx="4" fill="#8E7CC3" stroke="#333"/>
+    <text x="40" y="312" fill="#FFF" font-weight="bold">3. Multiply — тени (обтравка)</text>
+    <text x="300" y="300" font-weight="bold">Multiply (Умножение)</text>
+    <text x="300" y="318" font-size="11">Всегда темнит, как цветное стекло. Тень = цвет окружения (сиреневый,</text>
+    <text x="300" y="334" font-size="11">синеватый), НЕ серый и НЕ чёрный. Слой обтравлен (clipping) по базе.</text>
+
+    <!-- 2 Ambient -->
+    <rect x="30" y="342" width="250" height="40" rx="4" fill="#B9C7D9" stroke="#333"/>
+    <text x="40" y="367" font-weight="bold">2. Окружение (Multiply 15–30%)</text>
+    <text x="300" y="360" font-size="11">Лёгкая общая тонировка цветом неба/комнаты — персонаж «встаёт» в сцену.</text>
+    <text x="300" y="376" font-size="11">Можно градиентом: снизу цвет пола (рефлекс), сверху — цвет неба.</text>
+
+    <!-- 1 Base -->
+    <rect x="30" y="392" width="250" height="50" rx="4" fill="#F2C6A8" stroke="#333"/>
+    <text x="40" y="422" font-weight="bold">1. Плоские цвета (Normal)</text>
+    <text x="300" y="410" font-weight="bold">Локальный цвет (local color)</text>
+    <text x="300" y="428" font-size="11">Цвет предмета «сам по себе», без света. Каждая зона — свой слой или</text>
+    <text x="300" y="444" font-size="11">одна заливка + выделение по цвету. Сначала проверь в ч/б!</text>
+  </g>
+  <line x1="18" y1="440" x2="18" y2="60" stroke="#222" stroke-width="2"/>
+  <polygon points="18,52 12,64 24,64" fill="#222"/>
+  <rect x="30" y="452" width="700" height="42" rx="6" fill="#FFFFFF" stroke="#999"/>
+  <text x="44" y="469" font-size="12" fill="#333">Режимы — ускорители, а не волшебство. В конце сделай сведённую копию и дорисуй поверх обычной кистью:</text>
+  <text x="44" y="486" font-size="12" fill="#333">Krita: Слой → «Новый слой из видимого» (New Layer From Visible); CSP: Слой → «Объединить видимые в новый слой».</text>
+</svg>

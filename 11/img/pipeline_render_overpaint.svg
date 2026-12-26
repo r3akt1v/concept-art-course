@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" font-family="Arial, sans-serif">
+  <rect width="900" height="600" fill="#f7f5f2"/>
+  <text x="450" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Пайплайн концептера: thumbnail → блокинг → рендер → оверпейнт</text>
+
+  <!-- поток из 5 шагов -->
+  <g font-size="13" fill="#222">
+    <!-- 1 thumbnail -->
+    <rect x="40" y="80" width="150" height="118" rx="9" fill="#fff" stroke="#c9c2b8" stroke-width="2"/>
+    <rect x="58" y="98" width="52" height="30" fill="#3a3f47"/>
+    <rect x="58" y="98" width="52" height="12" fill="#8f9aa6"/>
+    <rect x="118" y="98" width="52" height="30" fill="#5a6470"/>
+    <rect x="118" y="98" width="52" height="12" fill="#b9c6d4"/>
+    <text x="115" y="152" text-anchor="middle" font-weight="bold">1. Thumbnail</text>
+    <text x="115" y="170" text-anchor="middle" font-size="11.5" fill="#444">решает: композиция,</text>
+    <text x="115" y="184" text-anchor="middle" font-size="11.5" fill="#444">пятна, замысел света</text>
+
+    <line x1="190" y1="135" x2="212" y2="135" stroke="#555" stroke-width="2.5"/>
+    <polygon points="212,128 228,135 212,142" fill="#555"/>
+
+    <!-- 2 блокинг -->
+    <rect x="228" y="80" width="150" height="118" rx="9" fill="#fff" stroke="#c9c2b8" stroke-width="2"/>
+    <polygon points="246,120 276,112 276,140 246,148" fill="#8a9099" stroke="#555"/>
+    <polygon points="246,120 262,102 292,96 276,112" fill="#a7adb5" stroke="#555"/>
+    <polygon points="300,118 330,110 330,138 300,146" fill="#757b84" stroke="#555"/>
+    <text x="303" y="162" text-anchor="middle" font-weight="bold">2. Блокинг в Blender</text>
+    <text x="303" y="180" text-anchor="middle" font-size="11.5" fill="#444">решает: перспектива,</text>
+    <text x="303" y="193" text-anchor="middle" font-size="11.5" fill="#444">пропорции, масштаб</text>
+
+    <line x1="378" y1="135" x2="400" y2="135" stroke="#555" stroke-width="2.5"/>
+    <polygon points="400,128 416,135 400,142" fill="#555"/>
+
+    <!-- 3 камера и свет -->
+    <rect x="416" y="80" width="150" height="118" rx="9" fill="#fff" stroke="#c9c2b8" stroke-width="2"/>
+    <circle cx="455" cy="118" r="14" fill="#ffd98a" stroke="#c9a04e"/>
+    <line x1="455" y1="96" x2="455" y2="88" stroke="#c9a04e" stroke-width="2"/>
+    <line x1="477" y1="118" x2="485" y2="118" stroke="#c9a04e" stroke-width="2"/>
+    <rect x="498" y="104" width="36" height="24" rx="3" fill="#4a4e55" stroke="#222"/>
+    <polygon points="534,110 552,116 534,122" fill="#4a4e55"/>
+    <text x="491" y="162" text-anchor="middle" font-weight="bold">3. Камера и свет</text>
+    <text x="491" y="180" text-anchor="middle" font-size="11.5" fill="#444">решает: ракурс,</text>
+    <text x="491" y="193" text-anchor="middle" font-size="11.5" fill="#444">время суток, тени</text>
+
+    <line x1="566" y1="135" x2="588" y2="135" stroke="#555" stroke-width="2.5"/>
+    <polygon points="588,128 604,135 588,142" fill="#555"/>
+
+    <!-- 4 рендер -->
+    <rect x="600" y="80" width="136" height="118" rx="9" fill="#fff" stroke="#c9c2b8" stroke-width="2"/>
+    <rect x="626" y="96" width="84" height="48" fill="#3d4459" stroke="#222"/>
+    <polygon points="626,144 664,116 694,144" fill="#59617a"/>
+    <rect x="664" y="100" width="10" height="10" fill="#ffd98a"/>
+    <text x="668" y="162" text-anchor="middle" font-weight="bold">4. Рендер Eevee</text>
+    <text x="668" y="180" text-anchor="middle" font-size="11.5" fill="#444">честный свет, тени —</text>
+    <text x="668" y="193" text-anchor="middle" font-size="11.5" fill="#444">но мёртво, «пластик»</text>
+
+    <line x1="736" y1="135" x2="748" y2="135" stroke="#555" stroke-width="2.5"/>
+    <polygon points="748,130 757,135 748,140" fill="#555"/>
+
+    <!-- 5 оверпейнт -->
+    <rect x="757" y="80" width="136" height="118" rx="9" fill="#fff" stroke="#b06a6a" stroke-width="2.5"/>
+    <rect x="781" y="96" width="88" height="48" fill="#4a3f5e" stroke="#222"/>
+    <polygon points="781,144 815,114 845,144" fill="#6e5f8f"/>
+    <rect x="815" y="100" width="10" height="10" fill="#ffc46b"/>
+    <circle cx="839" cy="106" r="4" fill="#ffd98a"/>
+    <text x="825" y="162" text-anchor="middle" font-weight="bold">5. Оверпейнт</text>
+    <text x="825" y="180" text-anchor="middle" font-size="11.5" fill="#444">материалы, история,</text>
+    <text x="825" y="193" text-anchor="middle" font-size="11.5" fill="#444">настроение, жизнь</text>
+  </g>
+
+  <!-- большая сравнительная картинка -->
+  <text x="60" y="240" font-size="16" font-weight="bold" fill="#222">Что даёт оверпейнт — на примере:</text>
+
+  <!-- до -->
+  <rect x="60" y="258" width="360" height="200" fill="#454b58" stroke="#222" stroke-width="2"/>
+  <rect x="60" y="258" width="360" height="200" fill="none" stroke="#222"/>
+  <polygon points="60,458 200,330 420,330 420,458" fill="#5a6172"/>
+  <rect x="240" y="300" width="90" height="90" fill="#6a7285"/>
+  <rect x="120" y="350" width="80" height="60" fill="#525a6b"/>
+  <text x="240" y="478" text-anchor="middle" font-size="14" fill="#222">рендер: правильно, но стерильно, «пластик»</text>
+
+  <!-- после -->
+  <rect x="480" y="258" width="360" height="200" fill="#3d3652" stroke="#b06a6a" stroke-width="2.5"/>
+  <polygon points="480,458 620,330 840,330 840,458" fill="#565a78"/>
+  <rect x="660" y="300" width="90" height="90" fill="#5f6a52"/>
+  <rect x="540" y="350" width="80" height="60" fill="#4d5270"/>
+  <circle cx="700" cy="285" r="10" fill="#ffd98a"/>
+  <ellipse cx="700" cy="330" rx="60" ry="18" fill="#ffd98a" opacity="0.25"/>
+  <text x="660" y="478" text-anchor="middle" font-size="14" fill="#222">оверпейнт: свет лампы, износ, цвет, настроение</text>
+
+  <!-- итоговая полоса -->
+  <rect x="60" y="500" width="780" height="62" rx="10" fill="#eef4e9" stroke="#7ba05f" stroke-width="2"/>
+  <text x="450" y="527" text-anchor="middle" font-size="14.5" fill="#2e5223" font-weight="bold">Кто что решает: thumbnail — композицию, 3D — геометрию и свет, кисть — всё человеческое.</text>
+  <text x="450" y="549" text-anchor="middle" font-size="13" fill="#444">Суммарное время на подъезд уровня 14.jpg: thumbnails 1 ч + блокинг 1 ч + свет/рендер 30 мин + оверпейнт 2–3 ч.</text>
+</svg>

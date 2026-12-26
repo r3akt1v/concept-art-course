@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="Arial, sans-serif">
+  <rect width="960" height="600" fill="#f7f5f2"/>
+  <text x="480" y="34" text-anchor="middle" font-size="26" font-weight="bold" fill="#222">Макет листа пропсов (prop sheet)</text>
+  <text x="480" y="58" text-anchor="middle" font-size="14" fill="#555">Холст 3500×2200 px или 4000×2500 px. Всё важное должно читаться без зума</text>
+
+  <!-- рамка -->
+  <rect x="20" y="72" width="920" height="515" rx="8" fill="#fff" stroke="#333" stroke-width="2"/>
+
+  <!-- заголовок -->
+  <rect x="35" y="85" width="290" height="62" rx="6" fill="#fde9ef" stroke="#e6a3b8" stroke-width="2"/>
+  <text x="50" y="112" font-size="18" font-weight="bold" fill="#b5476b">НАБОР ПРОПСОВ ГЕРОИНИ</text>
+  <text x="50" y="133" font-size="12" fill="#555">1 строка: кто владелец и в каком мире</text>
+
+  <!-- главный пропс -->
+  <rect x="35" y="160" width="290" height="245" rx="6" fill="#eef3fa" stroke="#9fb5d6" stroke-width="2"/>
+  <text x="180" y="184" text-anchor="middle" font-size="16" font-weight="bold" fill="#355d92">1. ГЛАВНЫЙ ПРОПС</text>
+  <text x="180" y="202" text-anchor="middle" font-size="12" fill="#355d92">тесак в «красивом» виде</text>
+  <g transform="translate(70,225)" opacity="0.45" fill="#355d92">
+    <polygon points="70,30 210,25 210,125 68,132"/>
+    <rect x="15" y="65" width="55" height="30" rx="10"/>
+  </g>
+  <text x="180" y="385" text-anchor="middle" font-size="12" fill="#355d92">цвет/материал можно показать чуть живописнее</text>
+
+  <!-- орто -->
+  <rect x="340" y="85" width="585" height="165" rx="6" fill="#eef7f0" stroke="#93c9a0" stroke-width="2"/>
+  <text x="632" y="110" text-anchor="middle" font-size="16" font-weight="bold" fill="#2f7d45">2. ОРТОГРАФИЧЕСКИЕ ВИДЫ ГЛАВНОГО ПРОПСА</text>
+  <g fill="#2f7d45" opacity="0.35">
+    <polygon points="390,140 530,135 530,205 388,210"/>
+    <rect x="580" y="145" width="22" height="55"/>
+    <rect x="680" y="140" width="150" height="24"/>
+    <rect x="855" y="130" width="45" height="85" rx="5"/>
+  </g>
+  <text x="632" y="232" text-anchor="middle" font-size="12" fill="#2f7d45">плоскость · ребро/сечение · сверху · сечение рукояти</text>
+
+  <!-- набор мелких -->
+  <rect x="340" y="265" width="330" height="310" rx="6" fill="#fff4d6" stroke="#e0b84a" stroke-width="2"/>
+  <text x="505" y="290" text-anchor="middle" font-size="16" font-weight="bold" fill="#7a5a00">3. ОСТАЛЬНЫЕ ПРЕДМЕТЫ</text>
+  <text x="505" y="308" text-anchor="middle" font-size="12" fill="#7a5a00">каждый маленький, но с узнаваемым силуэтом</text>
+  <g opacity="0.35" fill="#7a5a00">
+    <rect x="365" y="330" width="90" height="70" rx="8"/>
+    <circle cx="520" cy="365" r="38"/>
+    <rect x="585" y="330" width="55" height="80" rx="8"/>
+    <ellipse cx="410" cy="485" rx="45" ry="35"/>
+    <polygon points="500,450 570,450 590,520 480,520"/>
+    <rect x="600" y="460" width="35" height="65" rx="8"/>
+  </g>
+  <g font-size="11" fill="#7a5a00" text-anchor="middle">
+    <text x="410" y="420">рюкзак</text>
+    <text x="520" y="420">лягушка</text>
+    <text x="612" y="430">бутылка</text>
+    <text x="410" y="545">печенье/еда</text>
+    <text x="535" y="545">свёрток</text>
+    <text x="620" y="545">пластырь</text>
+  </g>
+
+  <!-- выноски -->
+  <rect x="685" y="265" width="240" height="155" rx="6" fill="#fdecec" stroke="#e0a0a0" stroke-width="2"/>
+  <text x="805" y="290" text-anchor="middle" font-size="16" font-weight="bold" fill="#b33a3a">4. ВЫНОСКИ</text>
+  <g stroke="#b33a3a" stroke-width="1.5" fill="none">
+    <polyline points="725,325 770,310 810,310"/>
+    <polyline points="725,355 770,345 810,345"/>
+    <polyline points="725,385 770,380 810,380"/>
+  </g>
+  <circle cx="725" cy="325" r="4" fill="#b33a3a"/><circle cx="725" cy="355" r="4" fill="#b33a3a"/><circle cx="725" cy="385" r="4" fill="#b33a3a"/>
+  <text x="815" y="314" font-size="11" fill="#333">сколы на кромке</text>
+  <text x="815" y="349" font-size="11" fill="#333">изолента: сама чинила</text>
+  <text x="815" y="384" font-size="11" fill="#333">брелок — подарок</text>
+
+  <!-- материалы -->
+  <rect x="685" y="435" width="240" height="140" rx="6" fill="#f3f3f3" stroke="#aaa" stroke-width="2"/>
+  <text x="805" y="460" text-anchor="middle" font-size="16" font-weight="bold" fill="#333">5. МАТЕРИАЛЫ И ЦВЕТ</text>
+  <rect x="705" y="480" width="42" height="42" fill="#9ca1a8" stroke="#333"/><rect x="752" y="480" width="42" height="42" fill="#6f4428" stroke="#333"/><rect x="799" y="480" width="42" height="42" fill="#e7d24a" stroke="#333"/><rect x="846" y="480" width="42" height="42" fill="#7fc97f" stroke="#333"/>
+  <text x="805" y="545" text-anchor="middle" font-size="12" fill="#555">металл · дерево · изолента · резина</text>
+  <text x="805" y="563" text-anchor="middle" font-size="11" fill="#555">можно добавить HEX-коды</text>
+
+  <!-- масштаб -->
+  <rect x="35" y="420" width="290" height="155" rx="6" fill="#efe9f8" stroke="#b3a0d6" stroke-width="2"/>
+  <text x="180" y="445" text-anchor="middle" font-size="16" font-weight="bold" fill="#5b3f92">6. МАСШТАБ</text>
+  <rect x="55" y="470" width="20" height="80" fill="#5b3f92" opacity="0.35"/>
+  <polygon points="110,500 245,495 245,535 108,540" fill="#5b3f92" opacity="0.35"/>
+  <rect x="88" y="515" width="25" height="12" fill="#5b3f92" opacity="0.35"/>
+  <text x="180" y="565" text-anchor="middle" font-size="12" fill="#5b3f92">рука/фигура или линейка в сантиметрах</text>
+</svg>

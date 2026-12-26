@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="Arial, sans-serif">
+  <rect width="960" height="620" fill="#f7f5f2"/>
+  <text x="480" y="36" text-anchor="middle" font-size="26" font-weight="bold" fill="#222">Ортографические виды и сечения для 3D-моделлера</text>
+  <text x="480" y="62" text-anchor="middle" font-size="15" fill="#555">Без перспективы, в одном масштабе, на общих направляющих. Это чертёж, а не «красивый ракурс»</text>
+
+  <!-- направляющие -->
+  <g stroke="#7aa6d6" stroke-width="1.5" stroke-dasharray="7 5">
+    <line x1="70" y1="120" x2="910" y2="120"/>
+    <line x1="70" y1="300" x2="910" y2="300"/>
+    <line x1="70" y1="410" x2="910" y2="410"/>
+  </g>
+  <line x1="70" y1="430" x2="910" y2="430" stroke="#333" stroke-width="2"/>
+
+  <!-- вид спереди -->
+  <text x="220" y="105" text-anchor="middle" font-size="18" font-weight="bold" fill="#355d92">ПЛОСКОСТЬ КЛИНКА</text>
+  <g transform="translate(90,150)">
+    <path d="M55 25 L260 20 L260 150 L53 158 Z" fill="#c9ccd1" stroke="#2c2c2c" stroke-width="3"/>
+    <rect x="55" y="20" width="205" height="14" fill="#9ca1a8" stroke="#2c2c2c" stroke-width="2"/>
+    <path d="M53 158 L260 150" stroke="#f2f2f2" stroke-width="5"/>
+    <path d="M53 158 L260 150" stroke="#2c2c2c" stroke-width="2"/>
+    <circle cx="238" cy="42" r="8" fill="#f7f5f2" stroke="#2c2c2c" stroke-width="2"/>
+    <rect x="0" y="75" width="55" height="34" rx="11" fill="#6f4428" stroke="#2c2c2c" stroke-width="3"/>
+    <circle cx="18" cy="92" r="4" fill="#d7d9dc" stroke="#2c2c2c"/>
+    <circle cx="39" cy="92" r="4" fill="#d7d9dc" stroke="#2c2c2c"/>
+  </g>
+  <text x="220" y="360" text-anchor="middle" font-size="13" fill="#333">форма клинка и расположение деталей</text>
+
+  <!-- вид ребра -->
+  <text x="505" y="105" text-anchor="middle" font-size="18" font-weight="bold" fill="#2f7d45">СЕЧЕНИЕ / ТОЛЩИНА</text>
+  <g transform="translate(450,150)">
+    <!-- поперечное сечение клинка -->
+    <rect x="76" y="20" width="18" height="132" fill="#9ca1a8" stroke="#2c2c2c" stroke-width="3"/>
+    <path d="M76 152 L94 152 L89 158 L81 158 Z" fill="#e6e6e6" stroke="#2c2c2c" stroke-width="2"/>
+    <!-- поперечное сечение рукояти и скрытый хвостовик -->
+    <rect x="22" y="76" width="50" height="34" rx="17" fill="#6f4428" stroke="#2c2c2c" stroke-width="3"/>
+    <rect x="42" y="85" width="23" height="16" rx="4" fill="#777d85" stroke="#2c2c2c" stroke-width="2"/>
+    <line x1="85" y1="20" x2="85" y2="158" stroke="#d8232a" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="22" y1="93" x2="94" y2="93" stroke="#d8232a" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.65"/>
+  </g>
+  <text x="505" y="360" text-anchor="middle" font-size="13" fill="#333">толщина клинка и форма рукояти</text>
+  <text x="505" y="380" text-anchor="middle" font-size="12" fill="#555">красные оси помогают совместить виды между собой</text>
+
+  <!-- вид сверху -->
+  <text x="790" y="105" text-anchor="middle" font-size="18" font-weight="bold" fill="#b5476b">СВЕРХУ</text>
+  <g transform="translate(670,150)">
+    <rect x="55" y="28" width="205" height="18" fill="#b6bcc4" stroke="#2c2c2c" stroke-width="3"/>
+    <rect x="55" y="28" width="205" height="6" fill="#8f959d"/>
+    <line x1="55" y1="41" x2="260" y2="41" stroke="#e6e6e6" stroke-width="2"/>
+    <rect x="0" y="12" width="55" height="50" rx="14" fill="#6f4428" stroke="#2c2c2c" stroke-width="3"/>
+    <rect x="6" y="29" width="58" height="16" rx="5" fill="none" stroke="#4e5964" stroke-width="2" stroke-dasharray="5 4" opacity="0.8"/>
+  </g>
+  <text x="790" y="360" text-anchor="middle" font-size="13" fill="#333">длина и толщина деталей</text>
+
+  <!-- измерения -->
+  <g stroke="#333" stroke-width="1.5" fill="none">
+    <line x1="90" y1="455" x2="350" y2="455"/>
+    <line x1="90" y1="448" x2="90" y2="462"/>
+    <line x1="350" y1="448" x2="350" y2="462"/>
+    <line x1="375" y1="170" x2="375" y2="308"/>
+    <line x1="368" y1="170" x2="382" y2="170"/>
+    <line x1="368" y1="308" x2="382" y2="308"/>
+    <line x1="670" y1="455" x2="930" y2="455"/>
+    <line x1="670" y1="448" x2="670" y2="462"/>
+    <line x1="930" y1="448" x2="930" y2="462"/>
+  </g>
+  <text x="220" y="480" text-anchor="middle" font-size="13" fill="#333">общая длина</text>
+  <text x="375" y="328" text-anchor="middle" font-size="13" fill="#333">высота</text>
+  <text x="800" y="480" text-anchor="middle" font-size="13" fill="#333">можно указать реальный размер в см</text>
+
+  <!-- правила -->
+  <rect x="90" y="510" width="780" height="82" rx="10" fill="#eef3e8" stroke="#8aa87f" stroke-width="2"/>
+  <text x="480" y="536" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e22">Проверка перед передачей в 3D:</text>
+  <text x="480" y="560" text-anchor="middle" font-size="14" fill="#2c3e22">длина совпадает в плоскости и сверху · высота — в плоскости и сечении · толщина — в сечении и сверху</text>
+  <text x="480" y="581" text-anchor="middle" font-size="13" fill="#2c3e22">Если виды противоречат друг другу, моделлеру придётся гадать — значит, лист не готов.</text>
+</svg>

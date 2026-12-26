@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" width="760" height="490" font-family="Arial, sans-serif">
+  <rect width="760" height="490" fill="#f7f5f2"/>
+  <text x="380" y="30" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">Thumbnails: серия из миниатюр перед большой работой</text>
+  <text x="380" y="50" font-size="11.5" text-anchor="middle" fill="#555">Один сюжет — «девушка ждёт ночью на лестнице» — и что меняется от миниатюры к миниатюре</text>
+
+  <!-- сетка 4x2 thumbnails -->
+  <!-- 1: штамп -->
+  <g transform="translate(45,70)">
+    <rect width="150" height="95" fill="#dcd5c6" stroke="#333" stroke-width="1.5"/>
+    <ellipse cx="75" cy="38" rx="9" ry="11" fill="#4a3550"/>
+    <path d="M67,50 C64,68 66,82 71,88 L79,88 C84,82 86,68 83,50 Z" fill="#4a3550"/>
+    <text x="75" y="110" font-size="9.5" text-anchor="middle" fill="#c0392b">1. первый штамп: центр, фронтально</text>
+  </g>
+  <!-- 2: штамп 2 -->
+  <g transform="translate(215,70)">
+    <rect width="150" height="95" fill="#dcd5c6" stroke="#333" stroke-width="1.5"/>
+    <ellipse cx="75" cy="34" rx="9" ry="11" fill="#4a3550"/>
+    <path d="M67,46 C64,64 66,78 71,84 L79,84 C84,78 86,64 83,46 Z" fill="#4a3550"/>
+    <line x1="10" y1="88" x2="140" y2="88" stroke="#8a7355" stroke-width="2"/>
+    <text x="75" y="110" font-size="9.5" text-anchor="middle" fill="#c0392b">2. тот же штамп + линия пола. ещё не идея</text>
+  </g>
+  <!-- 3: треть -->
+  <g transform="translate(385,70)">
+    <rect width="150" height="95" fill="#dcd5c6" stroke="#333" stroke-width="1.5"/>
+    <ellipse cx="48" cy="48" rx="9" ry="11" fill="#4a3550"/>
+    <path d="M40,60 C37,76 39,86 44,90 L52,90 C57,86 59,76 56,60 Z" fill="#4a3550"/>
+    <polygon points="150,0 150,95 100,95" fill="#8a8a8a" opacity="0.55"/>
+    <text x="75" y="110" font-size="9.5" text-anchor="middle" fill="#333">3. смещение в треть + стена справа</text>
+  </g>
+  <!-- 4: ракурс сверху -->
+  <g transform="translate(555,70)">
+    <rect width="150" height="95" fill="#dcd5c6" stroke="#333" stroke-width="1.5"/>
+    <g stroke="#8a7355" stroke-width="2">
+      <line x1="0" y1="70" x2="150" y2="55"/><line x1="0" y1="84" x2="150" y2="69"/><line x1="0" y1="95" x2="150" y2="84"/>
+    </g>
+    <circle cx="70" cy="55" r="10" fill="#4a3550"/>
+    <text x="75" y="110" font-size="9.5" text-anchor="middle" fill="#333">4. вид сверху — ступени уходят вниз</text>
+  </g>
+  <!-- 5: крупный план -->
+  <g transform="translate(45,195)">
+    <rect width="150" height="95" fill="#4a4540" stroke="#333" stroke-width="1.5"/>
+    <ellipse cx="60" cy="50" rx="24" ry="30" fill="#e8cdb4"/>
+    <ellipse cx="60" cy="28" rx="26" ry="12" fill="#26211e"/>
+    <polygon points="95,20 150,0 150,95 118,95" fill="#26211e" opacity="0.8"/>
+    <text x="75" y="110" font-size="9.5" text-anchor="middle" fill="#333">5. крупно: лицо + тьма лестницы за спиной</text>
+  </g>
+  <!-- 6: далеко, маленькая -->
+  <g transform="translate(215,195)">
+    <rect width="150" height="95" fill="#3d3a45" stroke="#333" stroke-width="1.5"/>
+    <polygon points="0,95 60,40 90,40 150,95" fill="#2a2733"/>
+    <polygon points="86,10 108,10 96,60 76,60" fill="#f2ead0" opacity="0.7"/>
+    <ellipse cx="84" cy="66" rx="6" ry="7" fill="#c9b6d9"/>
+    <path d="M79,74 C77,84 78,90 81,93 L87,93 C90,90 91,84 89,74 Z" fill="#c9b6d9"/>
+    <text x="75" y="110" font-size="9.5" text-anchor="middle" fill="#333">6. издалека: она точка в луче света</text>
+  </g>
+  <!-- 7: диагональ -->
+  <g transform="translate(385,195)">
+    <rect width="150" height="95" fill="#dcd5c6" stroke="#333" stroke-width="1.5"/>
+    <line x1="0" y1="95" x2="150" y2="20" stroke="#8a7355" stroke-width="5" opacity="0.6"/>
+    <line x1="0" y1="80" x2="150" y2="5" stroke="#8a7355" stroke-width="2"/>
+    <ellipse cx="60" cy="55" rx="8" ry="10" fill="#4a3550"/>
+    <path d="M53,66 C50,78 52,87 56,91 L63,91 C67,87 69,78 67,66 Z" fill="#4a3550"/>
+    <text x="75" y="110" font-size="9.5" text-anchor="middle" fill="#333">7. диагональ перил несёт взгляд к ней</text>
+  </g>
+  <!-- 8: передний план -->
+  <g transform="translate(555,195)">
+    <rect width="150" height="95" fill="#c5ccd4" stroke="#333" stroke-width="1.5"/>
+    <ellipse cx="95" cy="50" rx="8" ry="10" fill="#4a3550"/>
+    <path d="M88,61 C85,73 87,83 91,88 L99,88 C103,83 105,73 102,61 Z" fill="#4a3550"/>
+    <path d="M0,0 L45,0 C38,30 38,65 45,95 L0,95 Z" fill="#26211e"/>
+    <text x="75" y="110" font-size="9.5" text-anchor="middle" fill="#333">8. передний план: подглядываем из-за стены</text>
+  </g>
+
+  <!-- аннотации процесса -->
+  <g transform="translate(45,330)">
+    <rect width="660" height="96" rx="6" fill="#fff" stroke="#999"/>
+    <text x="16" y="24" font-size="13" font-weight="bold" fill="#222">Что происходит в серии:</text>
+    <g font-size="12" fill="#333">
+      <text x="16" y="46">№1–2 — штампы из головы. Это нормально: их надо выписать, они у всех одинаковые.</text>
+      <text x="16" y="66">№3–4 — начинаешь менять переменные: положение, ракурс. Появляются первые находки.</text>
+      <text x="16" y="86">№5–8 — крупность, масштаб, диагонали, передний план. Здесь рождаются варианты, которых в голове не было.</text>
+    </g>
+  </g>
+
+  <rect x="45" y="440" width="660" height="38" rx="6" fill="#eef3e8" stroke="#8aa87f"/>
+  <text x="375" y="457" text-anchor="middle" font-size="12.5" fill="#2c3e22">Правила: размер с марку, 2–10 минут, без стирания, 10–20 штук на сюжет.</text>
+  <text x="375" y="473" text-anchor="middle" font-size="12.5" fill="#2c3e22">Из 20 выбираются 3, из 3 — одна. Ошибка стоила 5 минут, а не 5 часов рендера.</text>
+</svg>

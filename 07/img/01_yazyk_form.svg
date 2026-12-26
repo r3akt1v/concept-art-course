@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Arial, sans-serif">
+  <rect x="0" y="0" width="960" height="520" fill="#fbfaf7"/>
+  <text x="480" y="38" text-anchor="middle" font-size="26" font-weight="bold" fill="#222">Язык форм (shape language)</text>
+  <text x="480" y="64" text-anchor="middle" font-size="15" fill="#555">Одна и та же «болванка», собранная из разных фигур, рассказывает о разном характере</text>
+
+  <!-- Колонка 1: круг -->
+  <rect x="30" y="85" width="280" height="420" rx="16" fill="#fde9ef" stroke="#e6a3b8" stroke-width="2"/>
+  <text x="170" y="118" text-anchor="middle" font-size="22" font-weight="bold" fill="#b5476b">КРУГ</text>
+  <g fill="#f4a6bf" stroke="#8a2f4f" stroke-width="3">
+    <circle cx="170" cy="175" r="40"/>
+    <ellipse cx="170" cy="275" rx="62" ry="62"/>
+    <circle cx="105" cy="270" r="18"/>
+    <circle cx="235" cy="270" r="18"/>
+    <ellipse cx="145" cy="345" rx="20" ry="16"/>
+    <ellipse cx="195" cy="345" rx="20" ry="16"/>
+  </g>
+  <circle cx="157" cy="172" r="5" fill="#222"/>
+  <circle cx="183" cy="172" r="5" fill="#222"/>
+  <path d="M158 190 Q170 200 182 190" fill="none" stroke="#222" stroke-width="3"/>
+  <text x="170" y="392" text-anchor="middle" font-size="16" font-weight="bold" fill="#333">мягкий, добрый, милый,</text>
+  <text x="170" y="412" text-anchor="middle" font-size="16" font-weight="bold" fill="#333">безопасный, детский</text>
+  <text x="170" y="442" text-anchor="middle" font-size="13" fill="#555">компаньоны, маскоты, «булочки»:</text>
+  <text x="170" y="460" text-anchor="middle" font-size="13" fill="#555">Bangboo (ZZZ), Эскье (Clair Obscur),</text>
+  <text x="170" y="478" text-anchor="middle" font-size="13" fill="#555">Юми (LoL), брелок-лягушка</text>
+
+  <!-- Колонка 2: квадрат -->
+  <rect x="340" y="85" width="280" height="420" rx="16" fill="#e7eef8" stroke="#9fb5d6" stroke-width="2"/>
+  <text x="480" y="118" text-anchor="middle" font-size="22" font-weight="bold" fill="#355d92">КВАДРАТ</text>
+  <g fill="#a9c1e3" stroke="#22406b" stroke-width="3">
+    <rect x="445" y="135" width="70" height="66" rx="4"/>
+    <rect x="405" y="210" width="150" height="120" rx="4"/>
+    <rect x="370" y="215" width="32" height="95" rx="3"/>
+    <rect x="558" y="215" width="32" height="95" rx="3"/>
+    <rect x="420" y="333" width="48" height="30" rx="2"/>
+    <rect x="492" y="333" width="48" height="30" rx="2"/>
+  </g>
+  <rect x="460" y="160" width="12" height="8" fill="#222"/>
+  <rect x="488" y="160" width="12" height="8" fill="#222"/>
+  <line x1="462" y1="185" x2="498" y2="185" stroke="#222" stroke-width="3"/>
+  <text x="480" y="392" text-anchor="middle" font-size="16" font-weight="bold" fill="#333">надёжный, сильный, упрямый,</text>
+  <text x="480" y="412" text-anchor="middle" font-size="16" font-weight="bold" fill="#333">стабильный, «стена»</text>
+  <text x="480" y="442" text-anchor="middle" font-size="13" fill="#555">танки, защитники, работяги:</text>
+  <text x="480" y="460" text-anchor="middle" font-size="13" fill="#555">Вай (Arcane), Райнхардт (Overwatch),</text>
+  <text x="480" y="478" text-anchor="middle" font-size="13" fill="#555">Бен Биггер (ZZZ)</text>
+
+  <!-- Колонка 3: треугольник -->
+  <rect x="650" y="85" width="280" height="420" rx="16" fill="#efe9f8" stroke="#b3a0d6" stroke-width="2"/>
+  <text x="790" y="118" text-anchor="middle" font-size="22" font-weight="bold" fill="#5b3f92">ТРЕУГОЛЬНИК</text>
+  <g fill="#c6b2ea" stroke="#3a2466" stroke-width="3">
+    <polygon points="750,138 830,138 790,212"/>
+    <polygon points="700,220 880,220 790,330"/>
+    <polygon points="700,222 690,320 712,320"/>
+    <polygon points="880,222 890,320 868,320"/>
+    <polygon points="772,330 786,330 770,372"/>
+    <polygon points="794,330 808,330 812,372"/>
+  </g>
+  <polygon points="768,158 784,164 768,166" fill="#222"/>
+  <polygon points="812,158 796,164 812,166" fill="#222"/>
+  <text x="790" y="392" text-anchor="middle" font-size="16" font-weight="bold" fill="#333">опасный, быстрый, острый,</text>
+  <text x="790" y="412" text-anchor="middle" font-size="16" font-weight="bold" fill="#333">хитрый, динамичный</text>
+  <text x="790" y="442" text-anchor="middle" font-size="13" fill="#555">злодеи, ассасины, бунтари:</text>
+  <text x="790" y="460" text-anchor="middle" font-size="13" fill="#555">Джинкс (Arcane), Эллен Джо (ZZZ),</text>
+  <text x="790" y="478" text-anchor="middle" font-size="13" fill="#555">шипы, когти, лезвия, тесак</text>
+</svg>

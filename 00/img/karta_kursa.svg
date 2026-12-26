@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Arial, sans-serif">
+  <rect width="900" height="560" fill="#f7f5f2"/>
+  <text x="450" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Карта курса: от формы к портфолио</text>
+
+  <!-- блок 1: скелет -->
+  <g>
+    <rect x="60" y="70" width="250" height="130" rx="12" fill="#e8eef7" stroke="#7f97b8" stroke-width="2"/>
+    <text x="185" y="96" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e5a">СКЕЛЕТ · недели 1–6</text>
+    <text x="185" y="122" text-anchor="middle" font-size="13" fill="#2c3e5a">01 Конструкция и формы</text>
+    <text x="185" y="143" text-anchor="middle" font-size="13" fill="#2c3e5a">02 Перспектива</text>
+    <text x="185" y="164" text-anchor="middle" font-size="13" fill="#2c3e5a">03 Тон и свет</text>
+    <text x="185" y="188" text-anchor="middle" font-size="11.5" fill="#5a6a85">объём, пространство, свет — база всего</text>
+  </g>
+  <!-- блок 2: мясо -->
+  <g>
+    <rect x="350" y="70" width="250" height="130" rx="12" fill="#f3ece0" stroke="#c0a06a" stroke-width="2"/>
+    <text x="475" y="96" text-anchor="middle" font-size="15" font-weight="bold" fill="#5a4a2c">МЯСО · недели 7–12</text>
+    <text x="475" y="122" text-anchor="middle" font-size="13" fill="#5a4a2c">04 Цвет</text>
+    <text x="475" y="143" text-anchor="middle" font-size="13" fill="#5a4a2c">05 Анатомия и фигура</text>
+    <text x="475" y="164" text-anchor="middle" font-size="13" fill="#5a4a2c">06 Композиция</text>
+    <text x="475" y="188" text-anchor="middle" font-size="11.5" fill="#85754f">цвет, тело, кадр</text>
+  </g>
+  <!-- стрелка -->
+  <line x1="312" y1="135" x2="348" y2="135" stroke="#888" stroke-width="2.5"/>
+  <polygon points="348,135 338,130 338,140" fill="#888"/>
+
+  <!-- блок 3: концепт -->
+  <g>
+    <rect x="60" y="240" width="540" height="120" rx="12" fill="#eee8f4" stroke="#9d84ba" stroke-width="2"/>
+    <text x="330" y="266" text-anchor="middle" font-size="15" font-weight="bold" fill="#46335e">КОНЦЕПТ-АРТ · недели 13–20</text>
+    <text x="200" y="294" text-anchor="middle" font-size="13" fill="#46335e">07 Дизайн персонажей (3 нед)</text>
+    <text x="460" y="294" text-anchor="middle" font-size="13" fill="#46335e">08 Пропсы и оружие</text>
+    <text x="200" y="318" text-anchor="middle" font-size="13" fill="#46335e">09 Окружение (3 нед)</text>
+    <text x="460" y="318" text-anchor="middle" font-size="13" fill="#46335e">10 Существа</text>
+    <text x="330" y="344" text-anchor="middle" font-size="11.5" fill="#6e5a8c">здесь всё предыдущее работает вместе</text>
+  </g>
+  <!-- стрелка вниз -->
+  <line x1="330" y1="202" x2="330" y2="238" stroke="#888" stroke-width="2.5"/>
+  <polygon points="330,238 325,228 335,228" fill="#888"/>
+
+  <!-- блок 4: профи -->
+  <g>
+    <rect x="60" y="400" width="540" height="110" rx="12" fill="#e5f0e8" stroke="#7fa888" stroke-width="2"/>
+    <text x="330" y="426" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c4a35">ПРОФЕССИЯ · недели 21–26</text>
+    <text x="330" y="452" text-anchor="middle" font-size="13" fill="#2c4a35">11 Пайплайн: Blender, фотобаш, скорость</text>
+    <text x="330" y="474" text-anchor="middle" font-size="13" fill="#2c4a35">12 Портфолио и финальный проект: свой мини-мир</text>
+    <text x="330" y="497" text-anchor="middle" font-size="11.5" fill="#52735e">итог: ArtStation + 12 законченных работ</text>
+  </g>
+  <line x1="330" y1="362" x2="330" y2="398" stroke="#888" stroke-width="2.5"/>
+  <polygon points="330,398 325,388 335,388" fill="#888"/>
+
+  <!-- легенда справа -->
+  <g>
+    <rect x="640" y="70" width="220" height="440" rx="12" fill="#fff" stroke="#bbb"/>
+    <text x="750" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#333">Правила</text>
+    <text x="660" y="130" font-size="12.5" fill="#444">1. 80% практики,</text>
+    <text x="672" y="148" font-size="12.5" fill="#444">20% теории</text>
+    <text x="660" y="178" font-size="12.5" fill="#444">2. Каждый модуль =</text>
+    <text x="672" y="196" font-size="12.5" fill="#444">1 законченная работа</text>
+    <text x="660" y="226" font-size="12.5" fill="#444">3. Много быстрых</text>
+    <text x="672" y="244" font-size="12.5" fill="#444">вариантов &gt; одна</text>
+    <text x="672" y="262" font-size="12.5" fill="#444">идеальная картинка</text>
+    <text x="660" y="292" font-size="12.5" fill="#444">4. 1 день отдыха</text>
+    <text x="672" y="310" font-size="12.5" fill="#444">в неделю — обязательно</text>
+    <text x="660" y="350" font-size="12.5" fill="#444">Разминка 10–15 мин</text>
+    <text x="660" y="370" font-size="12.5" fill="#444">каждый день</text>
+    <text x="660" y="410" font-size="12.5" fill="#444">Раз в месяц —</text>
+    <text x="660" y="428" font-size="12.5" fill="#444">сравнение с работами «ДО»</text>
+    <text x="660" y="470" font-size="12.5" fill="#c0392b" font-weight="bold">Не получается —</text>
+    <text x="660" y="488" font-size="12.5" fill="#c0392b" font-weight="bold">это часть плана,</text>
+    <text x="660" y="506" font-size="12.5" fill="#c0392b" font-weight="bold">а не провал</text>
+  </g>
+</svg>

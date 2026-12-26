@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="Arial, sans-serif">
+  <rect width="960" height="620" fill="#f7f5f2"/>
+  <text x="480" y="36" text-anchor="middle" font-size="26" font-weight="bold" fill="#222">Лист существа: что нужно показать</text>
+  <text x="480" y="62" text-anchor="middle" font-size="15" fill="#555">Creature sheet = дизайн + биологическая логика + масштаб + поведение</text>
+
+  <!-- main canvas mockup -->
+  <rect x="45" y="85" width="870" height="490" rx="14" fill="#fff" stroke="#b9afa6" stroke-width="2"/>
+
+  <!-- header -->
+  <rect x="70" y="110" width="820" height="48" rx="8" fill="#222"/>
+  <text x="90" y="141" font-size="20" font-weight="bold" fill="#fff">НАЗВАНИЕ / РОЛЬ / ОДНА ФРАЗА О ПОВЕДЕНИИ</text>
+
+  <!-- main creature -->
+  <rect x="70" y="180" width="390" height="260" rx="10" fill="#eaf6ef" stroke="#88be92" stroke-width="2"/>
+  <text x="90" y="207" font-size="15" font-weight="bold" fill="#2e7d45">ГЛАВНЫЙ ВИД 3/4</text>
+  <g transform="translate(105,230) scale(0.85)">
+    <ellipse cx="130" cy="105" rx="98" ry="55" fill="#777b85"/>
+    <circle cx="42" cy="70" r="34" fill="#777b85"/>
+    <circle cx="32" cy="63" r="6" fill="#ffd66b"/>
+    <circle cx="54" cy="62" r="6" fill="#ffd66b"/>
+    <path d="M210 86 Q270 40 285 5" stroke="#777b85" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <path d="M85 145 L65 205 M165 145 L190 205" stroke="#555964" stroke-width="12" stroke-linecap="round"/>
+    <path d="M65 205 H35 M190 205 H220" stroke="#555964" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- anatomy/movement -->
+  <rect x="480" y="180" width="410" height="125" rx="10" fill="#eff2fa" stroke="#9aa8d8" stroke-width="2"/>
+  <text x="500" y="207" font-size="15" font-weight="bold" fill="#445f9f">КОНСТРУКЦИЯ / ДВИЖЕНИЕ</text>
+  <g stroke="#333" stroke-width="4" fill="none" stroke-linecap="round">
+    <ellipse cx="610" cy="255" rx="55" ry="20"/>
+    <circle cx="550" cy="244" r="16"/>
+    <path d="M655 250 C695 245 710 225 725 205"/>
+    <path d="M585 268 L570 292 M635 268 L650 292"/>
+  </g>
+  <text x="735" y="260" font-size="12" fill="#555">покажи скелет линиями</text>
+  <text x="735" y="278" font-size="12" fill="#555">и 1–2 фазы походки</text>
+
+  <!-- behavior -->
+  <rect x="480" y="320" width="410" height="120" rx="10" fill="#fff4d6" stroke="#e0b84a" stroke-width="2"/>
+  <text x="500" y="347" font-size="15" font-weight="bold" fill="#7a5a00">ПОВЕДЕНИЕ / ОТНОШЕНИЕ К ГЕРОИНЕ</text>
+  <circle cx="530" cy="388" r="18" fill="#777b85"/><circle cx="525" cy="384" r="3" fill="#ffd66b"/><circle cx="536" cy="384" r="3" fill="#ffd66b"/>
+  <text x="560" y="383" font-size="12" fill="#555">спокойное</text>
+  <circle cx="530" cy="420" r="18" fill="#4c4f58"/><circle cx="525" cy="416" r="4" fill="#ffd66b"/><circle cx="536" cy="416" r="4" fill="#ffd66b"/>
+  <path d="M518 425 L542 425" stroke="#e6dfc8" stroke-width="3"/>
+  <text x="560" y="425" font-size="12" fill="#555">защищает / злится</text>
+
+  <!-- scale -->
+  <rect x="70" y="460" width="390" height="90" rx="10" fill="#eef3fa" stroke="#9fb5d6" stroke-width="2"/>
+  <text x="90" y="487" font-size="15" font-weight="bold" fill="#355d92">МАСШТАБ РЯДОМ С ЧЕЛОВЕКОМ</text>
+  <g fill="#222">
+    <circle cx="112" cy="505" r="7"/><path d="M112 512 L112 535 M107 535 L105 548 M117 535 L119 548" stroke="#222" stroke-width="4"/>
+    <ellipse cx="195" cy="525" rx="48" ry="22" fill="#777b85"/>
+    <circle cx="150" cy="510" r="15" fill="#777b85"/>
+  </g>
+  <text x="290" y="532" font-size="12" fill="#555">силуэт или цифры в метрах</text>
+
+  <!-- palette and materials -->
+  <rect x="480" y="460" width="410" height="90" rx="10" fill="#f7edf1" stroke="#c99ab0" stroke-width="2"/>
+  <text x="500" y="487" font-size="15" font-weight="bold" fill="#8a3e5e">ПАЛИТРА / КОЖА / МЕХ / ЧЕШУЯ</text>
+  <circle cx="535" cy="520" r="14" fill="#59624c"/>
+  <circle cx="575" cy="520" r="14" fill="#777b85"/>
+  <circle cx="615" cy="520" r="14" fill="#d8d2a6"/>
+  <circle cx="655" cy="520" r="14" fill="#3a4456"/>
+  <text x="690" y="525" font-size="12" fill="#555">3–6 цветов, не радуга</text>
+
+  <!-- аккуратные выноски на главном виде -->
+  <g stroke="#d8232a" stroke-width="1.8" fill="none">
+    <path d="M340 238 C285 245 210 260 153 286"/>
+    <path d="M340 314 C300 315 260 316 224 319"/>
+    <path d="M340 378 C325 388 308 397 292 404"/>
+  </g>
+  <g fill="#d8232a">
+    <circle cx="153" cy="286" r="3"/>
+    <circle cx="224" cy="319" r="3"/>
+    <circle cx="292" cy="404" r="3"/>
+  </g>
+  <g font-size="10.5" fill="#a61c22">
+    <rect x="340" y="225" width="110" height="26" rx="13" fill="#fff" stroke="#e38a8e" stroke-width="1.5"/>
+    <text x="395" y="242" text-anchor="middle" font-weight="bold">глаза/выражение</text>
+    <rect x="340" y="295" width="110" height="38" rx="10" fill="#fff" stroke="#e38a8e" stroke-width="1.5"/>
+    <text x="395" y="312" text-anchor="middle" font-weight="bold">как дышит</text>
+    <text x="395" y="327" text-anchor="middle">и охотится</text>
+    <rect x="340" y="365" width="110" height="26" rx="13" fill="#fff" stroke="#e38a8e" stroke-width="1.5"/>
+    <text x="395" y="382" text-anchor="middle" font-weight="bold">когти/след</text>
+  </g>
+</svg>

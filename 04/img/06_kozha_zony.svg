@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" font-family="Arial, sans-serif">
+  <defs>
+    <linearGradient id="zones" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#F2CFA0"/>
+      <stop offset="0.30" stop-color="#F0C59C"/>
+      <stop offset="0.42" stop-color="#F1AE98"/>
+      <stop offset="0.62" stop-color="#EFA393"/>
+      <stop offset="0.74" stop-color="#E2B4A8"/>
+      <stop offset="1" stop-color="#D6B2AC"/>
+    </linearGradient>
+    <clipPath id="egg"><ellipse cx="190" cy="235" rx="110" ry="150"/></clipPath>
+  </defs>
+  <rect width="760" height="460" fill="#FAFAF7"/>
+  <text x="380" y="30" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">Живая кожа: три цветовые зоны лица и чистые тени</text>
+
+  <ellipse cx="190" cy="235" rx="110" ry="150" fill="url(#zones)" stroke="#333" stroke-width="1.5"/>
+  <g clip-path="url(#egg)" stroke="#555" stroke-dasharray="5,4" stroke-width="1.2">
+    <line x1="60" y1="175" x2="320" y2="175"/>
+    <line x1="60" y1="290" x2="320" y2="290"/>
+  </g>
+  <!-- намёк на лицо -->
+  <g fill="none" stroke="#7A4E4E" stroke-width="2">
+    <path d="M135,205 q20,-10 40,0"/><path d="M205,205 q20,-10 40,0"/>
+    <path d="M190,215 l-6,40 h12"/>
+    <path d="M168,305 q22,12 44,0"/>
+  </g>
+  <ellipse cx="140" cy="250" rx="22" ry="12" fill="#E88A86" opacity="0.45"/>
+  <ellipse cx="240" cy="250" rx="22" ry="12" fill="#E88A86" opacity="0.45"/>
+
+  <g font-size="13" fill="#222">
+    <line x1="300" y1="130" x2="330" y2="110" stroke="#222"/>
+    <text x="334" y="106" font-weight="bold">Лоб — желтоватый</text>
+    <text x="334" y="122" font-size="12">(охра: кость близко к коже)</text>
+    <line x1="300" y1="235" x2="330" y2="225" stroke="#222"/>
+    <text x="334" y="222" font-weight="bold">Щёки, нос, уши — красные</text>
+    <text x="334" y="238" font-size="12">(много сосудов, кожа тонкая)</text>
+    <line x1="290" y1="330" x2="330" y2="340" stroke="#222"/>
+    <text x="334" y="338" font-weight="bold">Подбородок/челюсть — холоднее</text>
+    <text x="334" y="354" font-size="12">(чуть сиреневее или оливковее)</text>
+  </g>
+
+  <text x="334" y="392" font-size="14" font-weight="bold" fill="#222">Тень кожи: «грязно» и «живо» при одном тоне</text>
+  <g stroke="#333">
+    <rect x="334" y="402" width="60" height="22" fill="#E8B89A"/>
+    <rect x="394" y="402" width="60" height="22" fill="#A88A7A"/>
+    <rect x="454" y="402" width="60" height="22" fill="#6B5E58"/>
+    <rect x="334" y="428" width="60" height="22" fill="#F4C3A0"/>
+    <rect x="394" y="428" width="30" height="22" fill="#E0725A"/>
+    <rect x="424" y="428" width="30" height="22" fill="#B86A72"/>
+    <rect x="454" y="428" width="60" height="22" fill="#7A4A62"/>
+  </g>
+  <g font-size="12" fill="#333">
+    <text x="522" y="418">✗ свет + серый/чёрный = «грязь»</text>
+    <text x="522" y="444">✓ сдвиг H к красному/фиолету, S держим</text>
+  </g>
+  <text x="40" y="420" font-size="12" fill="#555">Приём Марко Буччи (Marco Bucci):</text>
+  <text x="40" y="436" font-size="12" fill="#555">одна база + лёгкие сдвиги</text>
+  <text x="40" y="452" font-size="12" fill="#555">оттенка по зонам.</text>
+</svg>

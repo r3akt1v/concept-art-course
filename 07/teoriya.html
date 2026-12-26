@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дизайн персонажей — Теория — Курс концепт-арта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf5f8; --card:#ffffff; --ink:#3a2a33; --ink2:#8d6f7e;
+  --teal:#e0578a; --violet:#a75fc0; --line:#f3dce5; --soft:#fae9f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+/* сайдбар */
+.sidebar{width:290px;flex-shrink:0;background:var(--card);border-right:1px solid var(--line);
+  height:100vh;position:sticky;top:0;overflow-y:auto;padding:18px 14px}
+.sidebar h1{font-size:17px;margin:4px 8px 14px;line-height:1.3}
+.sidebar h1 small{display:block;font-size:12px;color:var(--ink2);font-weight:400}
+.mod{margin-bottom:4px}
+.mod-head{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;
+  cursor:pointer;user-select:none;font-weight:600;font-size:14px}
+.mod-head:hover{background:var(--soft)}
+.mod-num{width:26px;height:26px;flex-shrink:0;border-radius:8px;background:var(--soft);
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2)}
+.mod.open .mod-num{background:var(--teal);color:#fff}
+.mod-bar{height:4px;border-radius:2px;background:var(--soft);margin:3px 8px 6px 42px;overflow:hidden}
+.mod-bar i{display:block;height:100%;width:0%;background:var(--teal);border-radius:2px;transition:width .3s}
+.mod-links{display:none;padding:0 0 6px 42px}
+.mod.open .mod-links{display:block}
+.mod-links a{display:block;padding:4px 8px;font-size:13.5px;color:var(--ink2);border-radius:8px}
+.mod-links a:hover{color:var(--ink);background:var(--soft);text-decoration:none}
+.mod-links a.active{color:var(--violet);font-weight:600;background:#f5e6f8}
+.home-link{display:block;padding:7px 8px;margin-bottom:8px;font-weight:700;font-size:14px;border-radius:10px;color:var(--ink)}
+.home-link:hover{background:var(--soft);text-decoration:none}
+/* контент */
+.content{flex:1;min-width:0;padding:28px 20px 80px}
+.page{max-width:780px;margin:0 auto}
+.crumb{font-size:13px;color:var(--ink2);margin-bottom:10px}
+.crumb a{color:var(--ink2)}
+h1.pagetitle{font-size:28px;line-height:1.25;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 30px;
+  box-shadow:0 1px 4px rgba(60,50,30,.05)}
+/* типографика контента */
+.card h1{font-size:24px;margin:26px 0 12px;line-height:1.3}
+.card h2{font-size:20px;margin:30px 0 10px;line-height:1.35;padding-bottom:6px;border-bottom:2px solid var(--soft)}
+.card h3{font-size:17px;margin:22px 0 8px}
+.card h4{font-size:15px;margin:18px 0 6px}
+.card p{margin:10px 0}
+.card img{max-width:100%;height:auto;border-radius:12px;margin:8px 0;background:#fff}
+.card blockquote{margin:14px 0;padding:12px 16px;border-left:4px solid var(--teal);
+  background:#eef7f5;border-radius:0 12px 12px 0;color:#8a3a5c}
+.card blockquote p{margin:4px 0}
+.card code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px;
+  font-family:'JetBrains Mono',Consolas,monospace}
+.card pre{background:#2e2a35;color:#e8e4f0;padding:14px 16px;border-radius:12px;overflow-x:auto}
+.card pre code{background:none;color:inherit;padding:0}
+.card table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+.card table thead{display:table-header-group}
+.card table.tablefix{display:table}
+.card th,.card td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.card th{background:var(--soft);font-weight:600}
+.card tr:nth-child(even) td{background:#fdf8fa}
+.card hr{border:none;border-top:2px solid var(--soft);margin:26px 0}
+.card ul,.card ol{padding-left:24px}
+.card li{margin:5px 0}
+/* чекбоксы */
+li.task{list-style:none;margin-left:-20px}
+li.task input[type=checkbox]{appearance:none;width:19px;height:19px;border:2px solid #dfb8c9;
+  border-radius:6px;vertical-align:-4px;margin-right:9px;cursor:pointer;position:relative;background:#fff;transition:all .15s}
+li.task input[type=checkbox]:checked{background:var(--teal);border-color:var(--teal)}
+li.task input[type=checkbox]:checked::after{content:'';position:absolute;left:5px;top:1.5px;
+  width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+li.task.done{color:var(--ink2)}
+li.task.done .tasktext{text-decoration:line-through;text-decoration-color:#d0a4b8}
+.progressline{display:flex;align-items:center;gap:10px;margin:14px 0;padding:10px 14px;
+  background:var(--soft);border-radius:12px;font-size:13.5px;color:var(--ink2)}
+.progressline .cnt{white-space:nowrap;min-width:44px}
+.progressline .bar{flex:1;height:6px;border-radius:3px;background:#f0d8e2;overflow:hidden}
+.progressline .bar i{display:block;height:100%;background:var(--teal);width:0%;transition:width .3s}
+/* навигация пред/след */
+.prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.prevnext a{flex:1;max-width:48%;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;font-size:14px;color:var(--ink)}
+.prevnext a:hover{border-color:var(--teal);text-decoration:none}
+.prevnext .lbl{font-size:12px;color:var(--ink2);display:block}
+.prevnext a.next{text-align:right}
+/* главная */
+.hero{background:linear-gradient(135deg,#c05fc5 0%,#e0578a 55%,#f082a8 100%);border-radius:20px;color:#fff;
+  padding:34px 30px;margin-bottom:24px}
+.hero h1{margin:0 0 8px;font-size:27px}
+.hero p{margin:4px 0;opacity:.92;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stats span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:99px;font-size:13px}
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:8px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+  display:flex;flex-direction:column;gap:6px;transition:all .15s;color:var(--ink)}
+.mcard:hover{border-color:var(--teal);box-shadow:0 3px 12px rgba(224,87,138,.15);text-decoration:none;transform:translateY(-2px)}
+.mcard .num{font-size:12px;color:var(--violet);font-weight:700}
+.mcard .ttl{font-weight:700;font-size:15.5px;line-height:1.3}
+.mcard .dsc{font-size:13px;color:var(--ink2);flex:1}
+.mcard .wks{font-size:12px;color:var(--teal);font-weight:600}
+.mcard .bar{height:5px;border-radius:3px;background:var(--soft);overflow:hidden}
+.mcard .bar i{display:block;height:100%;width:0%;background:var(--teal)}
+/* работы Шу в разборе */
+.workrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px}
+.worklink{display:block;flex:1 1 200px;max-width:340px}
+.workimg{width:100%;border-radius:12px;border:1px solid var(--line);display:block;
+  transition:transform .15s, box-shadow .15s}
+.worklink:hover .workimg{transform:scale(1.015);box-shadow:0 4px 14px rgba(60,50,30,.14)}
+/* гамбургер */
+.burger{display:none;position:fixed;top:12px;left:12px;z-index:60;width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;line-height:1;padding:9px}
+.overlay{display:none}
+@media (max-width:900px){
+  .burger{display:block}
+  .sidebar{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);transition:transform .25s;width:300px}
+  .sidebar.show{transform:none}
+  .overlay.show{display:block;position:fixed;inset:0;background:rgba(40,35,50,.35);z-index:40}
+  .content{padding:66px 14px 60px}
+  .card{padding:20px 18px}
+  h1.pagetitle{font-size:23px}
+  .card h1{font-size:21px}
+}
+@media print{.sidebar,.burger,.prevnext,.progressline{display:none}.content{padding:0}}
+</style>
+</head>
+<body data-page="07_teoriya">
+<button class="burger" onclick="burger()" aria-label="меню">☰</button>
+<div class="overlay" onclick="burger()"></div>
+<div class="layout">
+<nav class="sidebar">
+  <h1>Курс концепт-арта<small>от нуля до портфолио · 26 недель</small></h1>
+  <a class="home-link" href="../index.html">⌂ Главная</a>
+<div class="mod" data-pages="00_index 00_analiz 00_programmy 00_raspisanie 00_praktika_start 00_razminki 00_treker 00_resursy_obshie 00_glossary"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">00</span><span>Старт</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../00/index.html">★ Обзор</a><a href="../00/analiz.html">Разбор твоих работ</a><a href="../00/programmy.html">Программы</a><a href="../00/raspisanie.html">Расписание</a><a href="../00/praktika_start.html">Практика старта</a><a href="../00/razminki.html">Разминки</a><a href="../00/treker.html">Трекер прогресса</a><a href="../00/resursy_obshie.html">Ресурсы общие</a><a href="../00/glossary.html">Словарик</a></div></div>
+<div class="mod" data-pages="01_index 01_teoriya 01_praktika 01_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">01</span><span>Конструкция и формы</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../01/index.html">★ Обзор</a><a href="../01/teoriya.html">Теория</a><a href="../01/praktika.html">Практика</a><a href="../01/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="02_index 02_teoriya 02_praktika 02_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">02</span><span>Перспектива</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../02/index.html">★ Обзор</a><a href="../02/teoriya.html">Теория</a><a href="../02/praktika.html">Практика</a><a href="../02/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="03_index 03_teoriya 03_praktika 03_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">03</span><span>Тон и свет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../03/index.html">★ Обзор</a><a href="../03/teoriya.html">Теория</a><a href="../03/praktika.html">Практика</a><a href="../03/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="04_index 04_teoriya 04_praktika 04_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">04</span><span>Цвет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../04/index.html">★ Обзор</a><a href="../04/teoriya.html">Теория</a><a href="../04/praktika.html">Практика</a><a href="../04/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="05_index 05_teoriya 05_praktika 05_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">05</span><span>Анатомия и фигура</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../05/index.html">★ Обзор</a><a href="../05/teoriya.html">Теория</a><a href="../05/praktika.html">Практика</a><a href="../05/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="06_index 06_teoriya 06_praktika 06_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">06</span><span>Композиция</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../06/index.html">★ Обзор</a><a href="../06/teoriya.html">Теория</a><a href="../06/praktika.html">Практика</a><a href="../06/resursy.html">Ресурсы</a></div></div>
+<div class="mod open" data-pages="07_index 07_teoriya 07_praktika 07_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">07</span><span>Дизайн персонажей</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="index.html">★ Обзор</a><a class="active" href="teoriya.html">Теория</a><a href="praktika.html">Практика</a><a href="resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="08_index 08_teoriya 08_praktika 08_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">08</span><span>Пропсы и оружие</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../08/index.html">★ Обзор</a><a href="../08/teoriya.html">Теория</a><a href="../08/praktika.html">Практика</a><a href="../08/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="09_index 09_teoriya 09_praktika 09_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">09</span><span>Окружение</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../09/index.html">★ Обзор</a><a href="../09/teoriya.html">Теория</a><a href="../09/praktika.html">Практика</a><a href="../09/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="10_index 10_teoriya 10_praktika 10_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">10</span><span>Существа</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../10/index.html">★ Обзор</a><a href="../10/teoriya.html">Теория</a><a href="../10/praktika.html">Практика</a><a href="../10/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="11_index 11_teoriya 11_praktika 11_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">11</span><span>Пайплайн и инструменты</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../11/index.html">★ Обзор</a><a href="../11/teoriya.html">Теория</a><a href="../11/praktika.html">Практика</a><a href="../11/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="12_index 12_teoriya 12_praktika 12_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">12</span><span>Портфолио и финальный проект</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../12/index.html">★ Обзор</a><a href="../12/teoriya.html">Теория</a><a href="../12/praktika.html">Практика</a><a href="../12/resursy.html">Ресурсы</a></div></div>
+</nav>
+<main class="content">
+<div class="page">
+<div class="crumb"><a href="../index.html">Главная</a> · Дизайн персонажей · недели 13–15</div><h1 class="pagetitle">Дизайн персонажей — Теория</h1><div class="card"><h1>Модуль 07. Дизайн персонажей — теория</h1>
+<blockquote>
+<p>Один урок = один день. Не читай всё подряд как роман: прочитала урок → сразу иди в <a href="praktika.html">практика.md</a>. Здесь главный навык не «красиво нарисовать девочку», а <strong>придумать её как систему</strong>: силуэт, характер, одежда, вещи, цвет, виды со всех сторон.</p>
+</blockquote>
+<hr>
+<h2>Урок 1. Чем концепт персонажа отличается от иллюстрации</h2>
+<h3>Иллюстрация — ответ, концепт — чертёж</h3>
+<p>Когда ты рисуешь <code>киса2.jpg</code>, это иллюстрация: один ракурс, одно настроение, одна картинка. Мы видим девушку в коралловом шлеме-свинке, с недовольным лицом и тесаком. Это классно. Но если завтра её нужно сделать в 3D или анимировать, возникнут вопросы:</p>
+<ul>
+<li>что у неё сзади — капюшон? шлем? хвост? застёжки?</li>
+<li>какая длина рукавов?</li>
+<li>где швы, карманы, резинки, подкладка?</li>
+<li>как выглядит тесак сбоку?</li>
+<li>какие у неё пропорции без ракурса?</li>
+<li>как она сидит, бежит, злится, спит?</li>
+</ul>
+<p>Концепт-арт отвечает на эти вопросы <strong>до того</strong>, как персонажа отдали дальше по производству. Поэтому концепт — это не одна красивая картинка, а набор решений.</p>
+<table>
+<thead>
+<tr>
+<th>Иллюстрация</th>
+<th>Концепт персонажа</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«Смотри, какая атмосфера»</td>
+<td>«Вот как устроен персонаж»</td>
+</tr>
+<tr>
+<td>один ракурс</td>
+<td>несколько видов и крупные планы</td>
+</tr>
+<tr>
+<td>можно спрятать сложное</td>
+<td>сложное нужно объяснить</td>
+</tr>
+<tr>
+<td>важны настроение и кадр</td>
+<td>важны читаемость, функция, повторяемость</td>
+</tr>
+<tr>
+<td>часто финальная картинка</td>
+<td>часто рабочий документ</td>
+</tr>
+</tbody>
+</table>
+<p>Хорошая новость: твои иллюстрации уже содержат дизайн-зародыши. Шлем-свинка, тесак, брелок-лягушка, тыква у ведьмочки в <code>fdgdgdggdggdg.jpg</code>, пёс в <code>8967еепа.jpeg</code> — это не просто милые детали. Это <strong>визуальные крючки</strong> (visual hooks) — элементы, за которые зритель цепляется и запоминает персонажа.</p>
+<h3>Что такое бриф</h3>
+<p><strong>Бриф</strong> (brief) — задание от клиента или студии. В реальной работе тебе не говорят «нарисуй что хочешь». Говорят примерно так:</p>
+<blockquote>
+<p>«Нужна девушка 16–18 лет, охотница на мелких монстров в постсоветском спальном районе. Милый, но мрачный вайб. Важны узнаваемый силуэт, крупное оружие, личный талисман. Нужны 3 варианта направления и потом полный лист.»</p>
+</blockquote>
+<p>В хорошем брифе обычно есть:
+1. <strong>Кто</strong> — возраст, роль, характер.
+2. <strong>Где</strong> — мир, эпоха, культура.
+3. <strong>Что делает</strong> — работа, функция, образ жизни.
+4. <strong>Ограничения</strong> — стиль, игра/анимация, размеры листа, количество вариантов.
+5. <strong>Критерий успеха</strong> — что должно быть понятно зрителю.</p>
+<p>Сначала бриф, потом рисунок. Не наоборот.</p>
+<h3>Твоя главная ловушка</h3>
+<p>Ты часто начинаешь сразу с «финального» лица и деталей. Это понятно — лица у тебя сильные. Но в концепте ранняя красота опасна: ты влюбляешься в первый вариант и перестаёшь искать. Поэтому правило модуля:</p>
+<pre><code>сначала много плохих/странных/быстрых вариантов → потом один хороший
+</code></pre>
+<p>Так работают в студиях. Даже у опытных художников первые 10–20 силуэтов часто обычные. Они нужны, чтобы выбросить очевидное и дойти до интересного.</p>
+<hr>
+<h2>Урок 2. Исследование и мудборд в PureRef</h2>
+<h3>Почему нельзя рисовать «из головы»</h3>
+<p>Мозг хранит не картинки, а очень грубые символы: «куртка», «нож», «кроссовки». Если рисовать без референсов, куртка станет условной курткой из аниме, нож — условным ножом, ботинки — овалами. Зритель почувствует: «как-то пусто».</p>
+<p><strong>Референс</strong> (reference) — фото, рисунок или объект, на который ты смотришь, чтобы взять реальную информацию. Это не жульничество. Это топливо.</p>
+<p>Для персонажа нужны 5 типов референсов:
+- <strong>Люди и тела</strong>: позы, пропорции, руки, ноги.
+- <strong>Одежда</strong>: крой, воротники, швы, карманы, ткани.
+- <strong>Материалы</strong>: кожа, деним, металл, резина, вязка, пластик.
+- <strong>История/культура</strong>: город, эпоха, профессия, быт.
+- <strong>Вайб</strong>: цвет, свет, настроение, похожие персонажи.</p>
+<h3>Мудборд</h3>
+<p><strong>Мудборд</strong> (mood board) — доска настроения. Это не свалка «красивых картинок», а рабочая панель, где видно направление проекта.</p>
+<p>Хороший мудборд для твоей героини-свинки может содержать:
+- фото розовых/коралловых шлемов и капюшонов;
+- фото настоящих мясницких тесаков;
+- фото постсоветских дворов, подвалов, гаражей;
+- вязаные шапки с ушками, детские рюкзаки, значки;
+- тяжёлые ботинки, перчатки, фартуки;
+- скриншоты из ZZZ/Genshin — как аниме-стиль упрощает детали;
+- 2–3 фото живых свиней и лягушек (да, для формы и вайба!).</p>
+<h3>Как собрать в PureRef</h3>
+<ol>
+<li>Открой PureRef и перетаскивай картинки прямо из браузера или папки.</li>
+<li>Сразу группируй: <code>тело/позы</code>, <code>костюм</code>, <code>оружие</code>, <code>материалы</code>, <code>настроение</code>.</li>
+<li>Не собирай 300 картинок. Лучше 30–50, но нужных.</li>
+<li>Отмечай текстом прямо на доске: «нравится форма уха», «взять износ ботинок», «не брать цвет».</li>
+<li>Когда рисуешь, ставь PureRef поверх вторым окном или рядом.</li>
+</ol>
+<p>Важно: референс — не для обводки. Ты смотришь, понимаешь конструкцию и <strong>пересобираешь</strong> под своего персонажа.</p>
+<hr>
+<h2>Урок 3. Язык форм: характер до деталей</h2>
+<p><strong>Язык форм</strong> (shape language) — это когда характер персонажа читается через простые фигуры ещё до лица, цвета и одежды.</p>
+<p><img alt="" src="img/01_yazyk_form.svg"></p>
+<h3>Три базовых сигнала</h3>
+<ul>
+<li><strong>Круг</strong> — мягкость, безопасность, детскость, доброта. Круглые щёки, округлый рюкзак, плюшевый компаньон. Твой брелок-лягушка — круглая форма: она смягчает мрачность героини.</li>
+<li><strong>Квадрат</strong> — надёжность, сила, упрямство, тяжесть. Квадратные плечи, тяжёлые ботинки, массивный рюкзак. Персонаж-«стена».</li>
+<li><strong>Треугольник</strong> — опасность, скорость, острый ум, агрессия. Лезвия, острые плечи, клинки, зубчатые края. Твой тесак сам по себе уже треугольный/клиновой сигнал.</li>
+</ul>
+<p>Самое интересное начинается, когда формы смешиваются. Твоя героиня из <code>киса2.jpg</code> — это как раз конфликт:
+- круглая/мягкая свинка = милая;
+- большой острый тесак = опасная;
+- уставшее лицо и синяки = жизнь не сахар;
+- крупный шлем и одежда = защита, желание спрятаться.</p>
+<p>Это сильнее, чем просто «милая девочка» или просто «мрачная убийца». Контраст — твоя фишка.</p>
+<h3>Как применять</h3>
+<p>Перед дизайном напиши 3 слова о персонаже. Например: <strong>уставшая, упрямая, милая</strong>. Теперь переведи в формы:
+- уставшая → мешковатая одежда, опущенные линии;
+- упрямая → квадратные ботинки, широкий корпус, тяжёлый низ;
+- милая → округлый шлем, пятачок, маленький брелок.</p>
+<p>Теперь формы не случайные. Они работают на характер.</p>
+<h3>Типичная ошибка</h3>
+<p>Делать персонажа «из всего понемногу» без главного сигнала. Тогда получается каша: немного крутого, немного милого, немного сексуального, немного военного. Выбирай <strong>одну ведущую форму</strong> и одну контрастную.</p>
+<hr>
+<h2>Урок 4. Силуэты: быстрый поиск дизайна</h2>
+<h3>Почему силуэт важнее деталей</h3>
+<p><strong>Силуэт</strong> (silhouette) — контур персонажа, залитый одним цветом. Если в силуэте персонаж неузнаваем, никакие реснички и пряжки не спасут.</p>
+<p>Зритель читает персонажа в таком порядке:
+1. общий контур и пропорции;
+2. поза/осанка;
+3. крупные части костюма и оружие;
+4. лицо, цвет, мелкие детали.</p>
+<p>Ты часто начинаешь с пункта 4. Концепт начинается с пункта 1.</p>
+<p><img alt="" src="img/02_siluety_ploho_horosho.svg"></p>
+<h3>Метод лассо + заливка</h3>
+<p>Самый быстрый способ искать силуэты:
+1. Новый слой.
+2. Инструмент «свободное выделение» (lasso) — рисуешь контур персонажа как пятно.
+3. Заливаешь чёрным или тёмно-серым.
+4. На новом слое ластиком вычитаешь руки, разрезы, уши, оружие.
+5. Ctrl+T — меняешь пропорции: вытягиваешь ноги, расширяешь плечи, увеличиваешь голову.</p>
+<p>Не рисуй линиями. Именно пятном. Линия провоцирует делать лицо и детали. Пятно заставляет думать массой.</p>
+<h3>Вычитание ластиком</h3>
+<p>Это второй важный приём: сначала большое тёмное пятно, потом <strong>вырезаешь</strong> из него воздух:
+- просвет между рукой и корпусом;
+- разрез плаща;
+- пространство между ногами;
+- выемка у талии;
+- отверстие/рукоять оружия.</p>
+<p>Эти «дырки» называются <strong>негативное пространство</strong> (negative space). Они делают силуэт живым. Если персонаж стоит столбиком и руки прилипли к телу, негативного пространства почти нет — и силуэт скучный.</p>
+<h3>Серии по 20–30</h3>
+<p>Профессиональный приём — не искать один идеальный силуэт, а делать серию. Первые 5 будут очевидными. С 6 по 15 начнутся странные. С 16 по 25 иногда появляется золото.</p>
+<p>Правила серии:
+- 2–5 минут на силуэт;
+- без лица;
+- без чистого контура;
+- каждый следующий отличается одной большой идеей: длинный плащ, огромные рукава, шлем, рюкзак, юбка, тяжёлые ботинки, оружие за спиной;
+- не удалять «неудачные» — это карта поиска.</p>
+<h3>Как в Krita и CSP</h3>
+<p><strong>Krita 5.3:</strong>
+- Freehand Selection Tool — лассо.
+- Fill Tool → Tool Options → Fill Mode: Current Selection — заливка выделения.
+- Ctrl+T — трансформация слоя/выделения.
+- M — отзеркалить холст для проверки (не сам слой, а просмотр).
+- Horizontal/Vertical Mirror Tool на панели инструментов — если хочешь рисовать симметричные силуэты.</p>
+<p><strong>Clip Studio Paint 5:</strong>
+- Selection area → Lasso — лассо.
+- Alt+Delete — залить выделение основным цветом.
+- Ctrl+T — Scale/Rotate.
+- Ctrl+Shift+T — Free Transform.
+- Можно включить симметричную линейку (symmetrical ruler), но для поиска силуэтов не злоупотребляй: слишком симметрично = скучно.</p>
+<hr>
+<h2>Урок 5. Читаемость и иерархия форм</h2>
+<h3>Большие, средние, мелкие</h3>
+<p><strong>Иерархия форм</strong> — порядок, в котором глаз считывает части персонажа. Хороший дизайн обычно делится так:
+- 60–70% — большие простые массы;
+- 20–30% — средние элементы;
+- 10% — мелкие детали.</p>
+<p><img alt="" src="img/03_ierarhiya_form.svg"></p>
+<p>Если все элементы одинакового размера, дизайн скучный. Если мелких деталей слишком много, дизайн превращается в шум. Глазу нужны <strong>зоны отдыха</strong> — места, где почти ничего не происходит.</p>
+<p>Пример на твоей героине:
+- большая масса — оверсайз худи/куртка и шлем;
+- средние элементы — тесак, ботинки, рюкзак;
+- мелкие — брелок, пластырь, значки, шнурки, заплатки.</p>
+<p>Если весь костюм покрыт значками, ремнями, разрезами, строчками и цепями, то брелок-лягушка потеряется. А ведь именно она может быть самой «твоей» фишкой.</p>
+<h3>Правило фокуса</h3>
+<p>Спроси: «Куда зритель должен смотреть первым?» Обычно это лицо. Значит:
+- самый сильный контраст — у лица;
+- детали собираются вокруг головы/груди;
+- оружие может быть вторым фокусом;
+- низ тела часто проще и чище.</p>
+<p>В <code>Блонди2.jpg</code> видно, что ты уже интуитивно собирала лист: крупный портрет справа, маленькая фигура, фрагменты. Это правильное направление! Но дальше нужна система: лицо не должно конкурировать с сотней одинаково ярких деталей.</p>
+<hr>
+<h2>Урок 6. Костюм как история</h2>
+<h3>Три вопроса дизайнера</h3>
+<p>Каждая деталь костюма должна отвечать на вопросы:
+1. <strong>Кто она?</strong> — возраст, характер, привычки.
+2. <strong>Откуда она?</strong> — культура, климат, уровень жизни.
+3. <strong>Чем занимается?</strong> — работа, битвы, быт.</p>
+<p>Если на персонаже просто «красивая кофточка», это не дизайн, а магазинная витрина. Если на ней растянутый свитер с зашитым локтем, потому что она бедная и сама чинит одежду — уже история.</p>
+<p><img alt="" src="img/08_kostyum_istoriya_vynoski.svg"></p>
+<h3>Что может рассказать одежда</h3>
+<ul>
+<li><strong>Износ</strong>: стёртые носы ботинок — много ходит; потёртости на рукавах — работает руками; заплатки — чинит сама.</li>
+<li><strong>Слои</strong>: майка + худи + жилет — холодно или хочется спрятаться.</li>
+<li><strong>Размер</strong>: оверсайз — защита/детскость; слишком короткая форма — персонаж вырос из неё.</li>
+<li><strong>Пропсы на теле</strong>: ремни, подсумки, пластыри, брелоки, верёвки, бейджи, бутылка воды.</li>
+<li><strong>Ремонт</strong>: изолента, стяжки, грубые швы — нет денег/времени, но персонаж практичный.</li>
+</ul>
+<p>Твоя героиня-свинка может носить:
+- шлем/капюшон с ушками — хочет выглядеть милой и закрыться;
+- перчатки — не любит пачкать руки или часто держит тесак;
+- тяжёлые ботинки — ходит по подвалам/стройкам;
+- брелок-лягушку — подарок или талисман, единственная нежность;
+- пластыри — дерётся/падает, но не жалуется.</p>
+<p>Вот это уже персонаж, а не просто «девушка в розовом».</p>
+<h3>Костюм должен работать</h3>
+<p>Даже фэнтезийная одежда нуждается в логике:
+- как она застёгивается?
+- где швы?
+- что мешает движению?
+- где носит оружие?
+- что происходит с капюшоном сзади?</p>
+<p>Не нужно инженерной точности как у портного, но базовая правдоподобность важна. Если зритель думает «она в этом не сможет даже сесть», иллюзия ломается.</p>
+<hr>
+<h2>Урок 7. Материалы в одежде</h2>
+<p><strong>Материал</strong> — это то, из чего сделана вещь: хлопок, кожа, деним, металл, резина, мех. Материал влияет на форму складок, блики и поведение.</p>
+<p>Коротко:
+- <strong>Хлопок/флис</strong> — мягкие округлые складки, почти без блеска. Худи, футболки.
+- <strong>Деним</strong> — плотный, держит форму, складки более ломаные, швы заметные.
+- <strong>Кожа</strong> — гладкая, блики чёткие, складки крупные и острые на сгибах.
+- <strong>Резина</strong> — глянцевая, отражает яркие пятна, почти не мелко мнётся.
+- <strong>Мех</strong> — ломает силуэт мелкими зубцами, но внутри всё равно есть большая форма.
+- <strong>Металл</strong> — самый контрастный: яркие блики, тёмные отражения, жёсткие грани.</p>
+<p>Тебе не нужно сейчас идеально рендерить всё. Важно <strong>различать характер</strong>: ткань мягкая, металл жёсткий, кожа блестящая. В концепте материал часто показывают не полноценным рендером, а парой точных признаков.</p>
+<hr>
+<h2>Урок 8. Цвет персонажа: 60/30/10</h2>
+<p>Цвет — это не «выбрать любимые цвета». Цвет управляет вниманием.</p>
+<p><strong>Правило 60/30/10</strong>:
+- 60% — основной цвет;
+- 30% — вторичный;
+- 10% — акцент.</p>
+<p><img alt="" src="img/05_pravilo_60_30_10.svg"></p>
+<p>Для твоей героини может работать так:
+- 60% — кораллово-розовый шлем/худи: милый основной сигнал;
+- 30% — тёмно-серый/графитовый/чёрный: мрачность, волосы, шорты, ботинки;
+- 10% — красный: кровь, бант, глаза, маленький акцент на оружии.</p>
+<p>Почему это хорошо? Потому что красный не размазан по всему персонажу. Он как укол: зритель сразу замечает.</p>
+<h3>Проверки цвета</h3>
+<ol>
+<li>Уменьши персонажа до иконки. Виден ли главный цвет?</li>
+<li>Переведи в чёрно-белое. Различаются ли массы по светлоте?</li>
+<li>Акцентов не больше 2–3 мест, иначе это уже не акцент.</li>
+<li>Цвет должен помогать характеру, а не спорить с ним.</li>
+</ol>
+<p>В <code>fdgdgdggdggdg.jpg</code> жёлто-чёрная ведьмочка уже читается отлично: жёлтый — главный, чёрный — контраст, зелёные глаза — акцент. Это почти готовое 60/30/10. Видишь, у тебя уже есть чувство цвета — теперь делаем его осознанным.</p>
+<hr>
+<h2>Урок 9. Вариации и итерации</h2>
+<p><strong>Итерация</strong> (iteration) — новая версия одной идеи. Не «другой персонаж», а вариант того же решения: длиннее плащ, другой воротник, другой тип ботинок.</p>
+<p><img alt="" src="img/06_list_variaciy.svg"></p>
+<h3>Почему нельзя останавливаться на первом варианте</h3>
+<p>Первый вариант почти всегда самый очевидный: мозг выдаёт то, что уже видел. Второй и третий — чуть лучше. Настоящий дизайн часто начинается, когда ты берёшь две несовместимые идеи и заставляешь их работать вместе.</p>
+<p>Например:
+- милый шлем-свинка + мясницкий тесак;
+- детский брелок + кровь;
+- мягкий худи + тяжёлые ботинки;
+- уставшее лицо + яркая карамельная палитра.</p>
+<p>Это уже не просто «аниме-девочка», а персонаж с внутренним конфликтом.</p>
+<h3>Как делать лист вариаций</h3>
+<ol>
+<li>Выбери один силуэт из серии.</li>
+<li>Сделай 6–12 вариантов, меняя только большие/средние элементы.</li>
+<li>Не рендерь. Маленькие серые фигурки, каждая 5–10 минут.</li>
+<li>Подпиши под каждой, что менялось.</li>
+<li>Выбери 2–3 лучших и смешай.</li>
+</ol>
+<p>В студии такой лист может показать арт-директору: «Вот направления. Какое ближе к брифу?» Это ускоряет работу и защищает от бесконечного «а сделайте ещё что-нибудь».</p>
+<hr>
+<h2>Урок 10. Turnaround: персонаж со всех сторон</h2>
+<p><strong>Turnaround</strong> (разворот) — виды персонажа спереди, сбоку и сзади в одной нейтральной позе. Нужен, чтобы 3D-моделлер, аниматор или ты сама могли понять конструкцию без гаданий.</p>
+<p><img alt="" src="img/04_turnaround_shablon.svg"></p>
+<h3>Правила turnaround</h3>
+<ul>
+<li>Поза нейтральная: стоит ровно, руки слегка отведены (A-pose) или в T-pose.</li>
+<li>Без перспективы и «красивого ракурса». Это чертёж, не иллюстрация.</li>
+<li>Все виды стоят на одной линии пола.</li>
+<li>Макушка, подбородок, плечи, талия, пах, колени и щиколотки совпадают по горизонтальным линиям.</li>
+<li>Руки/ноги одинаковой длины во всех видах.</li>
+<li>Детали не «переезжают»: если брелок висит спереди справа, на виде сзади он либо скрыт, либо виден по логике.</li>
+</ul>
+<h3>Как построить</h3>
+<ol>
+<li>Нарисуй вид спереди.</li>
+<li>Проведи горизонтальные линии уровня через ключевые точки.</li>
+<li>Скопируй фигуру для вида сзади и убери/замени детали: лицо → затылок, застёжки → спинка, карманы → их задняя часть.</li>
+<li>Вид сбоку построй по тем же линиям, но думай глубиной: грудь вперёд, лопатки назад, стопа вперёд/пятка назад.</li>
+<li>Отзеркаль холст (в Krita — M) и проверь, не «плывёт» ли симметрия.</li>
+</ol>
+<p>Это сложно поначалу, особенно профиль. Но именно здесь исправляется твоя слабость «нет видов сбоку/сзади». Не жди красоты — жди ясности.</p>
+<hr>
+<h2>Урок 11. Лист персонажа</h2>
+<p><strong>Character sheet</strong> (лист персонажа) — собранный документ, где персонаж показан как продукт дизайна. Он может быть для 3D, для анимации, для комикса или для портфолио.</p>
+<p><img alt="" src="img/07_character_sheet_maket.svg"></p>
+<p>Минимальный хороший лист содержит:
+1. <strong>Главный рисунок</strong> — характерная поза, в цвете, самый «продающий».
+2. <strong>Turnaround</strong> — спереди/сбоку/сзади.
+3. <strong>Эмоции</strong> — 4–6 голов: злость, скука, улыбка, страх, усталость.
+4. <strong>Позы/действия</strong> — как персонаж двигается.
+5. <strong>Пропсы</strong> — оружие, сумка, брелок, еда, телефон.
+6. <strong>Выноски</strong> (callouts) — короткие подписи к деталям.
+7. <strong>Палитра</strong> — основные цвета, желательно с HEX-кодами.
+8. <strong>Крупные планы</strong> — обувь, застёжка, шов, принт, рука.</p>
+<h3>Выноски</h3>
+<p>Выноска — это не сочинение. Формат простой:</p>
+<pre><code>что это + материал + зачем/история
+</code></pre>
+<p>Пример: «Брелок-лягушка — резина, подарок младшей сестры; не снимает даже на охоте».</p>
+<h3>Компоновка</h3>
+<p>Зритель должен понять лист за 5 секунд:
+- слева крупный главный рисунок;
+- центр — turnaround;
+- справа/снизу — эмоции и детали;
+- фон нейтральный;
+- подписи не перекрывают рисунок.</p>
+<p><code>Блонди2.jpg</code> — уже почти попытка такого листа: есть крупный портрет, маленькая фигурка и варианты головы. Чего не хватает до production sheet: видов сбоку/сзади, пропорций, пропсов, палитры с кодами и объяснения костюма.</p>
+<hr>
+<h2>Урок 12. Эмоции, позы и характер в движении</h2>
+<p>Персонаж — это не манекен. Один и тот же костюм на разных людях выглядит по-разному, потому что важна осанка.</p>
+<p>Спроси:
+- она сутулится или стоит прямо?
+- прячет руки в рукава?
+- держит тесак как рабочий инструмент или как любимую вещь?
+- злится открыто или сжимает зубы?
+- устаёт телом, но глаза остаются живыми?</p>
+<p>В <code>76867uhhhg_layers.png</code> поза вверх ногами уже намного интереснее статичного анфаса: есть риск, движение, странность. Такую энергию надо сохранять, но подкреплять конструкцией.</p>
+<h3>Лист эмоций</h3>
+<p>Не рисуй 6 одинаковых лиц с разными ртами. Меняй:
+- брови;
+- веки;
+- угол рта;
+- наклон головы;
+- напряжение шеи;
+- иногда руки.</p>
+<p>Твоя сильная сторона — лицо и эмоции. Поэтому на листе они обязательно должны быть заметны. Но помни: эмоции тоже работают на персонажа. Если героиня обычно уставшая, её улыбка может быть не широкой голливудской, а кривой и недоверчивой.</p>
+<hr>
+<h2>Урок 13. Как это делают в индустрии</h2>
+<h3>Riot Games: Gwen и сила итераций</h3>
+<p>В статье Riot «Champion Insights: Gwen» видно, что персонаж не появился сразу. Команда начала с цели: нужен «peppy skirmisher» — бодрый, радостный, но боевой персонаж. Концепт-художник Paul “Zeronis” Kwon сделал серию персонажей, которые по-разному выражают радость жизни. Среди ранних направлений были и «вампир-лолита», и зомби, и марионетка. Только потом выбрали куклу с огромными ножницами.</p>
+<p>Что важно для тебя:
+- начали не с костюма, а с <strong>эмоциональной цели</strong>;
+- сделали много вариантов;
+- силуэт и оружие стали главным крючком;
+- детали связывают персонажа с культурой мира (Камавор, викторианские элементы, швейная тема).</p>
+<p>То есть Riot не сказали: «Нарисуй милую девочку в платье». Они искали, <strong>как выразить радость, куклу и опасность одновременно</strong>. Твоя героиня-свинка строится похоже: милота + опасность + усталость.</p>
+<h3>Overwatch: reference kits как идеальная структура</h3>
+<p>Blizzard выпускали для персонажей Overwatch reference kits — PDF для косплееров и художников. Там были:
+- персонаж с нескольких сторон;
+- крупные планы оружия и элементов брони;
+- позы;
+- точные цвета с HEX-кодами.</p>
+<p>Это почти эталон того, как надо думать: не «одна красивая картинка», а полный набор, по которому можно повторить персонажа. Если откроешь, например, reference kit D.Va или Reinhardt, обрати внимание: мелких деталей много, но главный силуэт считывается мгновенно. D.Va — пилот в облегающем костюме + огромный мех; Reinhardt — огромный квадратный рыцарь с молотом.</p>
+<h3>Arcane / Fortiche: характер через износ и несовершенство</h3>
+<p>В Arcane персонажи не просто красивые. Вай читается как квадратная, упрямая, ударная сила: широкие плечи, перчатки, короткие резкие движения. Джинкс — треугольная, худощавая, нервная, острая. Даже без цвета их можно отличить по массе и ритму тела.</p>
+<p>У Fortiche важны несовершенства: шрамы, усталость, грязь, торчащие волосы, неровная одежда. Это делает персонажей живыми. Тебе это близко — синяки под глазами, кровь, растрёпанность. Только важно не превращать «грязь» в шум: один-два сильных признака лучше десяти случайных царапин.</p>
+<h3>HoYoverse: Genshin и Zenless Zone Zero</h3>
+<p>У тебя установлены Genshin Impact и Zenless Zone Zero — это бесплатная учебная библиотека.</p>
+<p>В ZZZ посмотри:
+- <strong>Bangboo</strong> — почти чистые круги: мягкие, безопасные, маскотные;
+- <strong>Ben Bigger</strong> — квадратная тяжёлая масса, надёжность;
+- <strong>Ellen Joe</strong> — треугольные острые сигналы акулы: хвост, зубы, сервисная униформа + опасность;
+- <strong>Nicole</strong> — округлость и «кокетливость», но с ярким акцентом цвета.</p>
+<p>В Genshin обрати внимание, как у персонажей есть культурный код и повторяющиеся мотивы: Hu Tao — тёмная одежда, шляпа, цветы и контраст похоронной темы с игривым характером; Xiangling + Guoba — повар + милый компаньон, круглые формы еды и безопасности.</p>
+<p>Открой игру, сделай скриншоты в анфас/профиль/спину, если позволяет камера. Разбери: где большие формы, где мелкие, какие элементы повторяются. Только не копируй — учись принципу.</p>
+<hr>
+<h2>Типичные ошибки модуля</h2>
+<table>
+<thead>
+<tr>
+<th>Ошибка</th>
+<th>Признак</th>
+<th>Лечение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Сразу «финал»</td>
+<td>первое лицо уже чистое, а силуэта нет</td>
+<td>20–30 чёрных силуэтов до деталей</td>
+</tr>
+<tr>
+<td>Симметричный столбик</td>
+<td>персонаж стоит ровно, руки прилипли</td>
+<td>поза, наклон, негативное пространство</td>
+</tr>
+<tr>
+<td>Детали везде</td>
+<td>пряжки, цепи, ремни по всей фигуре</td>
+<td>большие/средние/мелкие, зоны отдыха</td>
+</tr>
+<tr>
+<td>Костюм без истории</td>
+<td>просто модная одежда</td>
+<td>ответить: кто, откуда, чем занимается</td>
+</tr>
+<tr>
+<td>Нет вида сзади</td>
+<td>персонаж существует только анфасом</td>
+<td>turnaround с линиями уровня</td>
+</tr>
+<tr>
+<td>Цвет-попугай</td>
+<td>5–7 цветов поровну</td>
+<td>60/30/10, один акцент</td>
+</tr>
+<tr>
+<td>Один вариант</td>
+<td>«мне сразу понравилось»</td>
+<td>минимум 6–12 итераций</td>
+</tr>
+<tr>
+<td>Референс = обводка</td>
+<td>костюм скопирован с фото</td>
+<td>взять конструкцию и пересобрать</td>
+</tr>
+<tr>
+<td>Слишком симметрично</td>
+<td>обе стороны одинаковые</td>
+<td>асимметрия в пропсах, волосах, ремнях</td>
+</tr>
+<tr>
+<td>Нет главного крючка</td>
+<td>персонаж «просто девушка»</td>
+<td>1 сильная узнаваемая черта: шлем, тесак, лягушка</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Главная мысль модуля</h2>
+<p>Хороший персонаж — это не «много деталей». Это <strong>одна сильная идея, рассказанная формой, костюмом, цветом и движением</strong>. У тебя такая идея уже есть: мрачно-милая девушка-свинка с тесаком. Теперь задача — не зарисовать её до смерти, а <strong>спроектировать так, чтобы её можно было узнать, повернуть, анимировать и полюбить</strong>.</p></div><div class="prevnext"><a class="prev" href="index.html"><span class="lbl">← назад</span>Дизайн персонажей · Обзор</a><a class="next" href="praktika.html"><span class="lbl">вперёд →</span>Дизайн персонажей · Практика</a></div>
+</div>
+</main>
+</div>
+<script>window.PAGE_TASKS={"00_index": 4, "00_analiz": 0, "00_programmy": 0, "00_raspisanie": 0, "00_praktika_start": 13, "00_razminki": 15, "00_treker": 0, "00_resursy_obshie": 0, "00_glossary": 0, "01_index": 4, "01_teoriya": 0, "01_praktika": 36, "01_resursy": 0, "02_index": 6, "02_teoriya": 0, "02_praktika": 45, "02_resursy": 0, "03_index": 6, "03_teoriya": 0, "03_praktika": 43, "03_resursy": 0, "04_index": 5, "04_teoriya": 0, "04_praktika": 42, "04_resursy": 0, "05_index": 6, "05_teoriya": 0, "05_praktika": 61, "05_resursy": 0, "06_index": 4, "06_teoriya": 0, "06_praktika": 28, "06_resursy": 0, "07_index": 6, "07_teoriya": 0, "07_praktika": 79, "07_resursy": 0, "08_index": 6, "08_teoriya": 0, "08_praktika": 48, "08_resursy": 0, "09_index": 8, "09_teoriya": 0, "09_praktika": 87, "09_resursy": 0, "10_index": 7, "10_teoriya": 0, "10_praktika": 56, "10_resursy": 0, "11_index": 8, "11_teoriya": 0, "11_praktika": 59, "11_resursy": 0, "12_index": 7, "12_teoriya": 0, "12_praktika": 79, "12_resursy": 0};</script>
+<script>
+const LSKEY='kurs_progress_v1';
+function loadProg(){try{return JSON.parse(localStorage.getItem(LSKEY)||'{}')}catch(e){return{}}}
+function saveProg(p){localStorage.setItem(LSKEY,JSON.stringify(p))}
+function pageId(){return document.body.dataset.page}
+function initTasks(){
+  const pid=pageId(),prog=loadProg(),mine=prog[pid]||{};
+  document.querySelectorAll('li.task input[type=checkbox]').forEach(cb=>{
+    const id=cb.dataset.id;
+    if(mine[id]){cb.checked=true;cb.closest('li').classList.add('done')}
+    cb.addEventListener('change',()=>{
+      const p=loadProg();p[pid]=p[pid]||{};
+      if(cb.checked){p[pid][id]=1}else{delete p[pid][id]}
+      saveProg(p);
+      cb.closest('li').classList.toggle('done',cb.checked);
+      updateBars();
+    });
+  });
+  updateBars();
+}
+function updateBars(){
+  // прогресс текущей страницы
+  const boxes=[...document.querySelectorAll('li.task input[type=checkbox]')];
+  const pl=document.querySelector('.progressline');
+  if(pl&&boxes.length){
+    const done=boxes.filter(b=>b.checked).length;
+    pl.querySelector('i').style.width=(done/boxes.length*100)+'%';
+    pl.querySelector('.cnt').textContent=done+' / '+boxes.length;
+  }
+  // прогресс модулей в сайдбаре
+  const prog=loadProg();
+  const totals=window.PAGE_TASKS||{};
+  document.querySelectorAll('.mod').forEach(m=>{
+    const pages=(m.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=m.querySelector('.mod-bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+  // прогресс карточек на главной
+  document.querySelectorAll('.mcard').forEach(c=>{
+    const pages=(c.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=c.querySelector('.bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+}
+function toggleMod(el){el.closest('.mod').classList.toggle('open')}
+function burger(){
+  document.querySelector('.sidebar').classList.toggle('show');
+  document.querySelector('.overlay').classList.toggle('show');
+}
+document.addEventListener('DOMContentLoaded',initTasks);
+</script>
+</body>
+</html>

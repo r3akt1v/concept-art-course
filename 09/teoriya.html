@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Окружение — Теория — Курс концепт-арта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf5f8; --card:#ffffff; --ink:#3a2a33; --ink2:#8d6f7e;
+  --teal:#e0578a; --violet:#a75fc0; --line:#f3dce5; --soft:#fae9f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+/* сайдбар */
+.sidebar{width:290px;flex-shrink:0;background:var(--card);border-right:1px solid var(--line);
+  height:100vh;position:sticky;top:0;overflow-y:auto;padding:18px 14px}
+.sidebar h1{font-size:17px;margin:4px 8px 14px;line-height:1.3}
+.sidebar h1 small{display:block;font-size:12px;color:var(--ink2);font-weight:400}
+.mod{margin-bottom:4px}
+.mod-head{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;
+  cursor:pointer;user-select:none;font-weight:600;font-size:14px}
+.mod-head:hover{background:var(--soft)}
+.mod-num{width:26px;height:26px;flex-shrink:0;border-radius:8px;background:var(--soft);
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2)}
+.mod.open .mod-num{background:var(--teal);color:#fff}
+.mod-bar{height:4px;border-radius:2px;background:var(--soft);margin:3px 8px 6px 42px;overflow:hidden}
+.mod-bar i{display:block;height:100%;width:0%;background:var(--teal);border-radius:2px;transition:width .3s}
+.mod-links{display:none;padding:0 0 6px 42px}
+.mod.open .mod-links{display:block}
+.mod-links a{display:block;padding:4px 8px;font-size:13.5px;color:var(--ink2);border-radius:8px}
+.mod-links a:hover{color:var(--ink);background:var(--soft);text-decoration:none}
+.mod-links a.active{color:var(--violet);font-weight:600;background:#f5e6f8}
+.home-link{display:block;padding:7px 8px;margin-bottom:8px;font-weight:700;font-size:14px;border-radius:10px;color:var(--ink)}
+.home-link:hover{background:var(--soft);text-decoration:none}
+/* контент */
+.content{flex:1;min-width:0;padding:28px 20px 80px}
+.page{max-width:780px;margin:0 auto}
+.crumb{font-size:13px;color:var(--ink2);margin-bottom:10px}
+.crumb a{color:var(--ink2)}
+h1.pagetitle{font-size:28px;line-height:1.25;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 30px;
+  box-shadow:0 1px 4px rgba(60,50,30,.05)}
+/* типографика контента */
+.card h1{font-size:24px;margin:26px 0 12px;line-height:1.3}
+.card h2{font-size:20px;margin:30px 0 10px;line-height:1.35;padding-bottom:6px;border-bottom:2px solid var(--soft)}
+.card h3{font-size:17px;margin:22px 0 8px}
+.card h4{font-size:15px;margin:18px 0 6px}
+.card p{margin:10px 0}
+.card img{max-width:100%;height:auto;border-radius:12px;margin:8px 0;background:#fff}
+.card blockquote{margin:14px 0;padding:12px 16px;border-left:4px solid var(--teal);
+  background:#eef7f5;border-radius:0 12px 12px 0;color:#8a3a5c}
+.card blockquote p{margin:4px 0}
+.card code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px;
+  font-family:'JetBrains Mono',Consolas,monospace}
+.card pre{background:#2e2a35;color:#e8e4f0;padding:14px 16px;border-radius:12px;overflow-x:auto}
+.card pre code{background:none;color:inherit;padding:0}
+.card table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+.card table thead{display:table-header-group}
+.card table.tablefix{display:table}
+.card th,.card td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.card th{background:var(--soft);font-weight:600}
+.card tr:nth-child(even) td{background:#fdf8fa}
+.card hr{border:none;border-top:2px solid var(--soft);margin:26px 0}
+.card ul,.card ol{padding-left:24px}
+.card li{margin:5px 0}
+/* чекбоксы */
+li.task{list-style:none;margin-left:-20px}
+li.task input[type=checkbox]{appearance:none;width:19px;height:19px;border:2px solid #dfb8c9;
+  border-radius:6px;vertical-align:-4px;margin-right:9px;cursor:pointer;position:relative;background:#fff;transition:all .15s}
+li.task input[type=checkbox]:checked{background:var(--teal);border-color:var(--teal)}
+li.task input[type=checkbox]:checked::after{content:'';position:absolute;left:5px;top:1.5px;
+  width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+li.task.done{color:var(--ink2)}
+li.task.done .tasktext{text-decoration:line-through;text-decoration-color:#d0a4b8}
+.progressline{display:flex;align-items:center;gap:10px;margin:14px 0;padding:10px 14px;
+  background:var(--soft);border-radius:12px;font-size:13.5px;color:var(--ink2)}
+.progressline .cnt{white-space:nowrap;min-width:44px}
+.progressline .bar{flex:1;height:6px;border-radius:3px;background:#f0d8e2;overflow:hidden}
+.progressline .bar i{display:block;height:100%;background:var(--teal);width:0%;transition:width .3s}
+/* навигация пред/след */
+.prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.prevnext a{flex:1;max-width:48%;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;font-size:14px;color:var(--ink)}
+.prevnext a:hover{border-color:var(--teal);text-decoration:none}
+.prevnext .lbl{font-size:12px;color:var(--ink2);display:block}
+.prevnext a.next{text-align:right}
+/* главная */
+.hero{background:linear-gradient(135deg,#c05fc5 0%,#e0578a 55%,#f082a8 100%);border-radius:20px;color:#fff;
+  padding:34px 30px;margin-bottom:24px}
+.hero h1{margin:0 0 8px;font-size:27px}
+.hero p{margin:4px 0;opacity:.92;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stats span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:99px;font-size:13px}
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:8px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+  display:flex;flex-direction:column;gap:6px;transition:all .15s;color:var(--ink)}
+.mcard:hover{border-color:var(--teal);box-shadow:0 3px 12px rgba(224,87,138,.15);text-decoration:none;transform:translateY(-2px)}
+.mcard .num{font-size:12px;color:var(--violet);font-weight:700}
+.mcard .ttl{font-weight:700;font-size:15.5px;line-height:1.3}
+.mcard .dsc{font-size:13px;color:var(--ink2);flex:1}
+.mcard .wks{font-size:12px;color:var(--teal);font-weight:600}
+.mcard .bar{height:5px;border-radius:3px;background:var(--soft);overflow:hidden}
+.mcard .bar i{display:block;height:100%;width:0%;background:var(--teal)}
+/* работы Шу в разборе */
+.workrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px}
+.worklink{display:block;flex:1 1 200px;max-width:340px}
+.workimg{width:100%;border-radius:12px;border:1px solid var(--line);display:block;
+  transition:transform .15s, box-shadow .15s}
+.worklink:hover .workimg{transform:scale(1.015);box-shadow:0 4px 14px rgba(60,50,30,.14)}
+/* гамбургер */
+.burger{display:none;position:fixed;top:12px;left:12px;z-index:60;width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;line-height:1;padding:9px}
+.overlay{display:none}
+@media (max-width:900px){
+  .burger{display:block}
+  .sidebar{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);transition:transform .25s;width:300px}
+  .sidebar.show{transform:none}
+  .overlay.show{display:block;position:fixed;inset:0;background:rgba(40,35,50,.35);z-index:40}
+  .content{padding:66px 14px 60px}
+  .card{padding:20px 18px}
+  h1.pagetitle{font-size:23px}
+  .card h1{font-size:21px}
+}
+@media print{.sidebar,.burger,.prevnext,.progressline{display:none}.content{padding:0}}
+</style>
+</head>
+<body data-page="09_teoriya">
+<button class="burger" onclick="burger()" aria-label="меню">☰</button>
+<div class="overlay" onclick="burger()"></div>
+<div class="layout">
+<nav class="sidebar">
+  <h1>Курс концепт-арта<small>от нуля до портфолио · 26 недель</small></h1>
+  <a class="home-link" href="../index.html">⌂ Главная</a>
+<div class="mod" data-pages="00_index 00_analiz 00_programmy 00_raspisanie 00_praktika_start 00_razminki 00_treker 00_resursy_obshie 00_glossary"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">00</span><span>Старт</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../00/index.html">★ Обзор</a><a href="../00/analiz.html">Разбор твоих работ</a><a href="../00/programmy.html">Программы</a><a href="../00/raspisanie.html">Расписание</a><a href="../00/praktika_start.html">Практика старта</a><a href="../00/razminki.html">Разминки</a><a href="../00/treker.html">Трекер прогресса</a><a href="../00/resursy_obshie.html">Ресурсы общие</a><a href="../00/glossary.html">Словарик</a></div></div>
+<div class="mod" data-pages="01_index 01_teoriya 01_praktika 01_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">01</span><span>Конструкция и формы</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../01/index.html">★ Обзор</a><a href="../01/teoriya.html">Теория</a><a href="../01/praktika.html">Практика</a><a href="../01/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="02_index 02_teoriya 02_praktika 02_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">02</span><span>Перспектива</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../02/index.html">★ Обзор</a><a href="../02/teoriya.html">Теория</a><a href="../02/praktika.html">Практика</a><a href="../02/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="03_index 03_teoriya 03_praktika 03_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">03</span><span>Тон и свет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../03/index.html">★ Обзор</a><a href="../03/teoriya.html">Теория</a><a href="../03/praktika.html">Практика</a><a href="../03/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="04_index 04_teoriya 04_praktika 04_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">04</span><span>Цвет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../04/index.html">★ Обзор</a><a href="../04/teoriya.html">Теория</a><a href="../04/praktika.html">Практика</a><a href="../04/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="05_index 05_teoriya 05_praktika 05_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">05</span><span>Анатомия и фигура</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../05/index.html">★ Обзор</a><a href="../05/teoriya.html">Теория</a><a href="../05/praktika.html">Практика</a><a href="../05/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="06_index 06_teoriya 06_praktika 06_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">06</span><span>Композиция</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../06/index.html">★ Обзор</a><a href="../06/teoriya.html">Теория</a><a href="../06/praktika.html">Практика</a><a href="../06/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="07_index 07_teoriya 07_praktika 07_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">07</span><span>Дизайн персонажей</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../07/index.html">★ Обзор</a><a href="../07/teoriya.html">Теория</a><a href="../07/praktika.html">Практика</a><a href="../07/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="08_index 08_teoriya 08_praktika 08_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">08</span><span>Пропсы и оружие</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../08/index.html">★ Обзор</a><a href="../08/teoriya.html">Теория</a><a href="../08/praktika.html">Практика</a><a href="../08/resursy.html">Ресурсы</a></div></div>
+<div class="mod open" data-pages="09_index 09_teoriya 09_praktika 09_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">09</span><span>Окружение</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="index.html">★ Обзор</a><a class="active" href="teoriya.html">Теория</a><a href="praktika.html">Практика</a><a href="resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="10_index 10_teoriya 10_praktika 10_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">10</span><span>Существа</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../10/index.html">★ Обзор</a><a href="../10/teoriya.html">Теория</a><a href="../10/praktika.html">Практика</a><a href="../10/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="11_index 11_teoriya 11_praktika 11_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">11</span><span>Пайплайн и инструменты</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../11/index.html">★ Обзор</a><a href="../11/teoriya.html">Теория</a><a href="../11/praktika.html">Практика</a><a href="../11/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="12_index 12_teoriya 12_praktika 12_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">12</span><span>Портфолио и финальный проект</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../12/index.html">★ Обзор</a><a href="../12/teoriya.html">Теория</a><a href="../12/praktika.html">Практика</a><a href="../12/resursy.html">Ресурсы</a></div></div>
+</nav>
+<main class="content">
+<div class="page">
+<div class="crumb"><a href="../index.html">Главная</a> · Окружение · недели 17–19</div><h1 class="pagetitle">Окружение — Теория</h1><div class="card"><h1>Модуль 09. Окружение — теория</h1>
+<blockquote>
+<p>Как читать: один урок = один день (см. план в <a href="index.html">README.md</a>). Сначала прочитай урок, посмотри схему, потом сразу иди в <a href="praktika.html">практика.md</a>. Термины на английском даны в скобках — их полезно знать, потому что на ArtStation, YouTube и в вакансиях говорят именно так.</p>
+</blockquote>
+<hr>
+<h2>Урок 1. Концепт окружения vs иллюстрация</h2>
+<h3>Просто о главном</h3>
+<p><strong>Концепт окружения</strong> (environment concept) — это рисунок, который нужен команде, чтобы <em>построить</em> место: 3D-художнику, левел-дизайнеру, художнику по свету, режиссёру. Его задача — <strong>ответить на вопросы</strong>: какое это место, из чего оно сделано, какого размера, как туда падает свет, что здесь происходит.</p>
+<p><strong>Иллюстрация</strong> (illustration) — это картинка, которую <em>смотрят</em>: обложка, постер, арт для соцсетей. Её задача — <strong>вызвать эмоцию</strong> и красиво выглядеть.</p>
+<p>На практике граница размыта. Есть промежуточный тип — <strong>keyframe</strong> (ключевой кадр) или <strong>mood-painting</strong> (картина настроения): это концепт, который показывает <em>атмосферу</em> важного момента игры или фильма. Вот он ближе всего к тому, что ты уже любишь делать.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Концепт окружения</th>
+<th>Keyframe / mood</th>
+<th>Иллюстрация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Для кого</td>
+<td>команда</td>
+<td>команда и арт-директор</td>
+<td>зритель</td>
+</tr>
+<tr>
+<td>Главное</td>
+<td>понятность, дизайн, материалы</td>
+<td>свет, настроение, момент</td>
+<td>красота, эмоция</td>
+</tr>
+<tr>
+<td>Отделка</td>
+<td>можно грубо</td>
+<td>средняя</td>
+<td>максимальная</td>
+</tr>
+<tr>
+<td>Сколько</td>
+<td>много вариантов</td>
+<td>1–3 сильных кадра</td>
+<td>1 картинка</td>
+</tr>
+<tr>
+<td>Пример</td>
+<td>лист «подъезд: 3 варианта планировки + материалы»</td>
+<td>«героиня спускается по лестнице под мерцающей лампой»</td>
+<td>обложка с той же героиней</td>
+</tr>
+</tbody>
+</table>
+<h3>Примеры из индустрии</h3>
+<ul>
+<li><strong>The Last of Us</strong> (Naughty Dog): ранние концепты зданий — это грубые, быстрые картины про свет и разрушение, а финальная иллюстрация для обложки — совсем другое по задаче.</li>
+<li><strong>Arcane</strong> (студия Fortiche): фоны нарисованы как живопись поверх простых 3D-форм — это пример keyframe-подхода. Марко Буччи разбирает похожий процесс в своём видео (см. <a href="resursy.html">ресурсы.md</a>).</li>
+<li>Фоны <strong>Макото Синкая</strong> («Твоё имя») — это одновременно и «бэкграунд для анимации», и самостоятельные иллюстрации. Один из художников этих фонов, Матеуш Урбанович, ведёт сайт с процессом.</li>
+</ul>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Рисовать окружение «как обои» за персонажем, без глубины.</li>
+<li>Сразу начинать с деталей (кафель, надписи), не решив, где свет и где горизонт.</li>
+<li>Делать одну картинку 20 часов вместо 20 эскизов по 5 минут. Для концепта <strong>количество вариантов важнее</strong>.</li>
+</ul>
+<hr>
+<h2>Урок 2. Интерьеры и экстерьеры</h2>
+<p><strong>Интерьер</strong> (interior) — пространство внутри: ванная, подъезд, кухня, лаборатория. <strong>Экстерьер</strong> (exterior) — снаружи: улица, двор, лес, город.</p>
+<h3>Интерьер: как думать</h3>
+<ol>
+<li><strong>Это коробка.</strong> Любая комната — это куб, у которого ты видишь 3–5 стен изнутри. Начни с коробки в перспективе (1 или 2 точки схода).</li>
+<li><strong>Окна и двери — источники света и истории.</strong> Окно = главный свет днём. Дверь = «куда можно уйти», это интригует.</li>
+<li><strong>Потолок важен.</strong> Новички часто его не рисуют, и комната превращается в сцену театра. Низкий потолок — давит (подъезд, подвал), высокий — величие (храм, вокзал).</li>
+<li><strong>Мебель по ростy человека.</strong> Стол ~75 см, раковина ~85 см, ванна ~55–60 см высотой, ступень ~15–17 см, перила ~90 см. Если не помнишь — поставь рядом человечка (урок 4).</li>
+</ol>
+<h3>Экстерьер: как думать</h3>
+<ol>
+<li><strong>Сначала небо и земля.</strong> Небо — главный источник света и цвета; оно задаёт настроение.</li>
+<li><strong>Горизонт.</strong> Где глаза зрителя? Низкий горизонт — здания величественные, высокий — смотрим сверху, видно «карту» места.</li>
+<li><strong>Силуэт.</strong> Снаружи здания часто читаются как силуэт на фоне неба. Сделай силуэт интересным: трубы, антенны, кривые балконы, провода.</li>
+</ol>
+<h3>Для тебя</h3>
+<p>Твои места — постсоветские интерьеры (подъезд, ванная). Это огромный плюс: это <strong>узнаваемый и модный</strong> визуальный язык (вспомни игры <em>Atomic Heart</em>, <em>Pathologic / Мор</em>, хорроры про хрущёвки). Добавь экстерьеры: двор с гаражами, остановка ночью, детская площадка в тумане, — и у тебя уже основа для своего мира в модуле 12.</p>
+<hr>
+<h2>Урок 3. Рассказ через окружение (environmental storytelling)</h2>
+<p><img alt="" src="img/rasskaz_cherez_okruzhenie.svg"></p>
+<h3>Что это</h3>
+<p><strong>Environmental storytelling</strong> — когда место само рассказывает историю, без слов и без персонажа. Термин популяризировали геймдизайнеры Харви Смит и Маттиас Ворч в докладе GDC 2010 «What Happened Here?» («Что здесь произошло?»). Их определение: окружение «устроено так, что его детали можно прочитать как цельный смысл, продвигающий историю».</p>
+<p>Ты <strong>уже</strong> это делаешь. В 14.jpg подъезд с фиолетово-бирюзовым светом говорит «ночь, тревога, что-то странное». В bath.jpg кровь на зелёной плитке говорит «здесь что-то случилось», даже если бы девушки не было.</p>
+<h3>Три уровня деталей</h3>
+<ol>
+<li><strong>Крупно — что за место.</strong> Подъезд хрущёвки, ванная, школьный коридор.</li>
+<li><strong>Средне — кто здесь бывает.</strong> Почтовые ящики, коврик у двери, детская коляска, кошачья миска.</li>
+<li><strong>Мелко — что произошло.</strong> Пятно, разбитая лампа, брошенный тапок, свежая надпись на стене.</li>
+</ol>
+<h3>Вопросы-подсказки</h3>
+<p>Перед рисованием ответь себе (письменно, 5 строк):
+- Кто здесь живёт / жил?
+- Что случилось 5 минут назад? А год назад?
+- Что сейчас произойдёт?
+- Какое время суток и какая погода?
+- Какое ОДНО слово описывает настроение? (тревожно, уютно, абсурдно, одиноко…)</p>
+<h3>Примеры из индустрии</h3>
+<ul>
+<li><strong>BioShock</strong>, <strong>Dishonored</strong> (Харви Смит — один из авторов), <strong>Fallout</strong>: скелеты, записки, расставленные предметы рассказывают истории погибших жильцов.</li>
+<li><strong>Little Nightmares</strong> (Tarsier Studios) — мрачно-милое и абсурдное окружение, очень близко к твоей эстетике: огромная мебель делает героиню крошечной и беззащитной.</li>
+<li><strong>Inside</strong> (Playdead) — почти без цвета, всю историю несут пространство, свет и масштаб.</li>
+</ul>
+<h3>Типичные ошибки</h3>
+<ul>
+<li><strong>Переизбыток.</strong> 40 мелких предметов = шум. Лучше 5 точных деталей.</li>
+<li><strong>Детали без логики.</strong> Пятно крови «просто для красоты» — откуда оно? Куда ведут следы? Продумай причину.</li>
+<li><strong>Деталь не в фокусе.</strong> Самая важная деталь должна быть рядом с главной точкой контраста (урок 4–6).</li>
+</ul>
+<hr>
+<h2>Урок 4. Масштаб и планы</h2>
+<p><img alt="" src="img/plany.svg"></p>
+<h3>Три плана</h3>
+<ul>
+<li><strong>Передний план</strong> (foreground, FG) — то, что ближе всего к «камере»: край стены, перила, ветка, дверной косяк. Обычно <strong>тёмный</strong> и <strong>крупный</strong>, почти без деталей. Работает как рамка и даёт глубину.</li>
+<li><strong>Средний план</strong> (midground, MG) — здесь происходит история: персонаж, главный объект, фокус. Самый контрастный и детальный.</li>
+<li><strong>Задний план</strong> (background, BG) — даль: окно, конец коридора, горы, город. <strong>Светлее</strong>, <strong>мягче</strong>, <strong>меньше контраста</strong>.</li>
+</ul>
+<p><strong>Золотое правило:</strong> каждый план — своя <strong>тоновая группа</strong> (value group). Если прищуриться, картинка должна распадаться на 3–4 пятна. Проверь это фильтром ЧБ (инструкция ниже).</p>
+<h3>Масштаб</h3>
+<p><img alt="" src="img/masshtab_i_personazh.svg"></p>
+<p>Масштаб — это то, насколько большим кажется место. Его создают:
+1. <strong>Знакомые предметы.</strong> Дверь (~2 м), ступени, розетки, машины, деревья.
+2. <strong>Человечек.</strong> Маленькая фигурка сразу делает пространство огромным.
+3. <strong>Линия горизонта.</strong> Если зритель стоит, головы всех стоящих людей на ровной земле — на линии горизонта, независимо от расстояния. Это самый простой способ правильно расставить людей.
+4. <strong>Атмосфера.</strong> Чем дальше, тем больше «воздуха» (урок 5).</p>
+<h3>Как проверить тон в Krita 5.3 (фильтр ЧБ)</h3>
+<ol>
+<li>В меню <strong>Слой (Layer) → Новый (New) → Добавить слой-фильтр (Add Filter Layer)</strong>.</li>
+<li>В окне выбери <strong>Настройка (Adjust) → Обесцвечивание (Desaturate)</strong> → OK.</li>
+<li>Слой-фильтр поставь <strong>на самый верх</strong> стека слоёв. Глазик слоя включает/выключает проверку.</li>
+<li>Рисуешь под ним — видишь ЧБ. Выключил — видишь цвет.</li>
+</ol>
+<h3>В Clip Studio Paint 5</h3>
+<ol>
+<li><strong>Слой (Layer) → Новый корректирующий слой (New Correction Layer) → Цветовой тон/Насыщенность/Светлота (Hue/Saturation/Luminosity)</strong>.</li>
+<li>Насыщенность (Saturation) сдвинь в −100. Слой — на самый верх.</li>
+</ol>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Все три плана одинаковые по тону — картинка плоская (это часто происходит с фонами на «полностью отрендеренных» работах).</li>
+<li>Передний план слишком детальный и отвлекает от героини.</li>
+<li>Люди разного роста на одном горизонте — «великаны и лилипуты».</li>
+</ul>
+<hr>
+<h2>Урок 5. Атмосферная перспектива</h2>
+<p><img alt="" src="img/atmosfernaya_perspektiva.svg"></p>
+<h3>Что это</h3>
+<p><strong>Атмосферная (воздушная) перспектива</strong> (atmospheric perspective) — между глазом и далёким объектом много воздуха, пыли, влаги. Поэтому далёкие объекты:
+1. <strong>светлее</strong> (тёмное «разбавляется» цветом неба);
+2. <strong>менее контрастны</strong>;
+3. <strong>холоднее и серее</strong> (днём — уходят в синеву; на закате — в цвет неба, например, в розовый);
+4. <strong>с мягкими краями и без деталей</strong>.</p>
+<p>Леонардо да Винчи описывал это ещё в XV веке — это один из старейших «приёмов глубины».</p>
+<h3>Работает и в интерьере!</h3>
+<p>В длинном коридоре, подъезде, ванной с паром тоже есть «воздух»: дым, пар, пыль, полумрак. Дальний конец коридора делай чуть светлее/мягче или наоборот уводи в темноту (если там нет света) — главное, <strong>меньше контраста</strong>.</p>
+<h3>Как сделать в Krita</h3>
+<ol>
+<li>Нарисуй каждый план на <strong>отдельном слое</strong> (FG, MG, BG, небо).</li>
+<li>Над слоем BG создай новый слой, включи <strong>обтравочную маску</strong>: правый клик по слою → <strong>Обтравочная маска</strong> (или горячая клавиша <strong>Ctrl+Shift+G</strong> в Krita — «Clipping group»… если не сработает, используй замочек «Наследовать альфа-канал» (Inherit Alpha) — иконка α справа от слоя).</li>
+<li>Возьми цвет неба, мягкой большой кистью (Airbrush) закрась BG на 30–60% непрозрачности.</li>
+<li>Для MG повтори на 10–20%. FG не трогай.</li>
+</ol>
+<blockquote>
+<p>«Наследовать альфа-канал» (Inherit Alpha) в Krita — это то же самое, что «обтравочная маска» (clipping mask) в Photoshop и «Обрезать по слою ниже» (Clip to layer below) в CSP: ты рисуешь только там, где есть пиксели нижнего слоя.</p>
+</blockquote>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Далёкие горы <strong>темнее</strong> близких — глаз сразу «ломается».</li>
+<li>Добавить туман белым поверх всего — получается молоко. Туман цвета неба/освещения и <strong>градиентом</strong>: сильнее вдали, слабее вблизи.</li>
+<li>Детали вдали (окна, кирпичики) прорисованы так же, как вблизи.</li>
+</ul>
+<hr>
+<h2>Урок 6. Свет в окружении: время суток, источник, отскок</h2>
+<p><img alt="" src="img/svet_vremya_sutok.svg"></p>
+<h3>Время суток = настроение</h3>
+<ul>
+<li><strong>Утро:</strong> низкое тёплое солнце, длинные тени, лёгкий туман. Надежда, тишина.</li>
+<li><strong>Полдень:</strong> свет сверху, короткие тени, ярко, меньше драмы. Обыденность (может быть жутко, если в обыденности что-то не так!).</li>
+<li><strong>Закат / «золотой час»:</strong> боковой тёплый свет и фиолетовые/синие тени. Ностальгия, романтика.</li>
+<li><strong>Сумерки / «синий час»:</strong> всё синее, зажигаются окна. Меланхолия.</li>
+<li><strong>Ночь:</strong> холодный слабый общий свет (луна, небо) + тёплые искусственные пятна (лампы, окна, экраны). Тайна, страх, уют.</li>
+</ul>
+<p>Твоя 14.jpg — ночь с искусственным фиолетово-бирюзовым светом. Это сильный выбор: искусственный свет почти всегда звучит «странно» и «киношно».</p>
+<h3>Источник → отскок → тень</h3>
+<p><img alt="" src="img/istochnik_i_otskok.svg"></p>
+<ol>
+<li><strong>Ключевой источник</strong> (key light) — самый сильный свет: солнце, окно, главная лампа. Решает, <strong>куда падают тени</strong>. Он должен быть один главный!</li>
+<li><strong>Вторичный источник</strong> (fill / secondary light) — слабее и обычно другой температуры. Например: холодное окно + тёплая лампа.</li>
+<li><strong>Отскок</strong> (bounce light, reflected light) — свет отражается от поверхностей и <strong>несёт их цвет</strong>. Зелёная плитка → зеленоватые тени на коже и белой ванне. Красный ковёр → тёплые тени снизу. Это то, что делает картинку <strong>цельной</strong>.</li>
+<li><strong>Падающая тень</strong> (cast shadow) — от предмета в сторону, противоположную источнику. Тень «приклеивает» персонажа к полу.</li>
+<li><strong>Ambient occlusion</strong> (затенение в щелях) — в узких местах (угол комнаты, под ванной, где ступня касается пола) всегда темнее всего, потому что туда почти не попадает отражённый свет. Отлично объясняется в видео Марко Буччи «Ambient Occlusion for Painters» (см. ресурсы).</li>
+</ol>
+<h3>Правило температур</h3>
+<p>Если свет тёплый — тени кажутся холоднее, и наоборот. Не обязательно, но почти всегда работает и выглядит красиво.</p>
+<h3>Как ставить свет цифровыми слоями (Krita / CSP)</h3>
+<ol>
+<li>Нарисуй всю сцену в <strong>тени</strong> — «как будто света нет», локальными цветами, чуть темнее.</li>
+<li>Новый слой, режим наложения <strong>Умножение (Multiply)</strong> — им докрути глубокие тени и затенения в углах.</li>
+<li>Новый слой, режим <strong>Осветление/Добавление (Add / Linear Dodge)</strong> в Krita называется <strong>«Addition»</strong>, в CSP — <strong>«Добавление (свечение)» (Add (Glow))</strong>. Цветом источника нарисуй пятна света (луч из окна, пятно лампы).</li>
+<li>Ещё слой <strong>Normal</strong> с низкой непрозрачностью — цвет отскока в тенях снизу.</li>
+<li>Проверь фильтром ЧБ (урок 4): пятно света должно быть самым светлым рядом с фокусом.</li>
+</ol>
+<h3>Типичные ошибки</h3>
+<ul>
+<li><strong>Плоский свет</strong> — всё освещено одинаково (это твоя отмеченная слабая сторона). Лекарство: реши, где ОДИН главный источник, и сделай противоположную сторону комнаты заметно темнее.</li>
+<li>Тени в разные стороны.</li>
+<li>Отскок забыт — персонаж «не в этой комнате».</li>
+<li>Источник света есть на картинке (лампа), а комната им не освещена.</li>
+</ul>
+<hr>
+<h2>Урок 7. Материалы: плитка, бетон, дерево, металл, стекло</h2>
+<p><img alt="" src="img/materialy.svg"></p>
+<h3>Формула материала</h3>
+<p><strong>Материал = локальный цвет + блеск (матовый / глянец) + узор (паттерн) + износ.</strong></p>
+<ul>
+<li><strong>Локальный цвет</strong> (local color) — «настоящий» цвет предмета без света.</li>
+<li><strong>Блеск</strong> (specular) — насколько резкий и яркий блик. Матовые — мягкий слабый блик или его нет; глянцевые — маленький резкий.</li>
+<li><strong>Узор</strong> — швы, волокна, поры, кирпичная кладка.</li>
+<li><strong>Износ</strong> (wear) — сколы, ржавчина, грязь, подтёки. Это и есть история (урок 3)!</li>
+</ul>
+<h3>Плитка</h3>
+<ul>
+<li>Это <strong>сетка швов в перспективе</strong>. Швы подчиняются точкам схода!</li>
+<li>Каждая плитка слегка глянцевая: на каждой — <strong>одинаковый</strong> маленький блик от одного источника (у тех, что ближе к источнику, ярче).</li>
+<li>Швы на свету светлее/темнее плитки, в тени сливаются.</li>
+<li>В углах и у пола — грязь в швах, сколы, отвалившиеся плитки.</li>
+<li>Пол и стена — <strong>разные плоскости</strong>, пол обычно светлее (на него падает свет сверху) или отражает предметы.</li>
+</ul>
+<p><img alt="" src="img/plitka_v_perspektive.svg"></p>
+<p><strong>Разбор bath.jpg.</strong> Атмосфера отличная, но плитка нарисована как ровная сетка-«обои»: стена, угол и пол не отличаются, сетка не сходится к точке схода. Исправление — схема выше: 3 плоскости + 1 точка схода + разный тон плоскостей + общий блик.</p>
+<h3>Бетон</h3>
+<ul>
+<li>Матовый, почти без блика.</li>
+<li>Мелкие поры, трещины, швы опалубки, <strong>подтёки</strong> сверху вниз (от дождя), грязь внизу.</li>
+<li>Хорошо делается <strong>текстурной кистью</strong> или фотобашем (модуль 11).</li>
+</ul>
+<h3>Дерево</h3>
+<ul>
+<li>Волокна <strong>вдоль</strong> доски. На торце — кольца.</li>
+<li>Тёплый цвет, мягкий блик (лак — резче).</li>
+<li>Износ: потёртости на ступенях и ручках светлее, тёмные щели.</li>
+</ul>
+<h3>Металл</h3>
+<ul>
+<li><strong>Отражает окружение</strong> — его цвет это в основном цвет того, что вокруг.</li>
+<li>Очень резкий контраст: тёмное рядом с почти белым бликом.</li>
+<li>Окрашенный металл (перила в подъезде!) — ведёт себя как глянцевая краска: свой цвет + блики, а на сколах — ржавчина и голый металл.</li>
+</ul>
+<h3>Стекло</h3>
+<ul>
+<li>Сквозь него видно то, что <strong>за</strong> ним (чуть темнее и окрашено).</li>
+<li>Блики — <strong>диагональные полосы</strong> и отражение источника света.</li>
+<li>Края и рама — чёткие. Ночью окно из комнаты работает как <strong>зеркало</strong>: видно отражение комнаты.</li>
+</ul>
+<h3>Пошагово в Krita: плитка за 10 минут</h3>
+<ol>
+<li>Выбери <strong>Инструмент «Помощник рисования» (Assistant Tool)</strong> на панели инструментов (иконка с линейкой и циркулем).</li>
+<li>В <strong>Параметрах инструмента (Tool Options)</strong> выбери тип <strong>«Точка схода» (Vanishing Point)</strong>, кликни на холсте, где хочешь точку схода.</li>
+<li>Возьми кисть (клавиша <strong>B</strong>), в Tool Options включи <strong>«Привязка к помощникам» (Snap to Assistants)</strong>.</li>
+<li>Рисуй швы от точки схода — линии сами «прилипнут».</li>
+<li>Поперечные швы: выключи привязку и держи <strong>Shift</strong> — рисуются строго горизонтальные линии. Расстояние между ними <strong>уменьшается</strong> к точке схода.</li>
+<li>Залей плитку цветом, на новом слое нарисуй один блик, скопируй его (<strong>Ctrl+J</strong> — дублировать слой) и раскидай по плиткам инструментом <strong>Перемещение (M</strong> — нет! в Krita M — зеркало; перемещение — <strong>T</strong>).</li>
+</ol>
+<blockquote>
+<p>Запомни горячие клавиши Krita: <strong>B</strong> — кисть, <strong>E</strong> — ластик-режим, <strong>T</strong> — перемещение, <strong>Ctrl+T</strong> — трансформация, <strong>M</strong> — отразить холст (зеркало), <strong>Ctrl+J</strong> — дублировать слой.</p>
+</blockquote>
+<h3>В Clip Studio Paint</h3>
+<ol>
+<li><strong>Слой (Layer) → Линейка/Рамка (Ruler/Frame) → Создать линейку перспективы (Create perspective ruler)</strong> → выбери «1-точечная» → OK.</li>
+<li>Двигай точку схода инструментом <strong>Объект (Object)</strong>.</li>
+<li>Рисуй любой кистью — линии сами идут в перспективу. Значок линейки у слоя можно выключить, когда она мешает.</li>
+</ol>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Рисовать каждую плитку целиком по всей картинке — долго и шумно. Детально — у фокуса, дальше — намёк.</li>
+<li>Блики на материалах в разных местах, без связи с источником.</li>
+<li>Все материалы одинаково «мягкие». Сравни: бетон — мягко, металл — резко.</li>
+</ul>
+<hr>
+<h2>Урок 8. Персонаж в окружении</h2>
+<p>Твоя сила — персонажи. Задача урока — чтобы героиня <strong>жила</strong> в пространстве.</p>
+<h3>5 проверок «наклейки»</h3>
+<ol>
+<li><strong>Общий горизонт и точка схода.</strong> Глаза/камера и пол комнаты на одном горизонте. Если смотрим сверху на лестницу — на героиню тоже сверху (видна макушка, укороченные ноги).</li>
+<li><strong>Общий свет.</strong> С той же стороны, того же цвета. Если в подъезде бирюзовая лампа сверху — на волосах и плечах бирюзовые блики.</li>
+<li><strong>Отскок от окружения.</strong> Зелёная плитка → зелёный рефлекс на коже снизу/сбоку.</li>
+<li><strong>Контактная тень.</strong> Самое тёмное место — там, где ступня/попа касается пола (ambient occlusion) + падающая тень.</li>
+<li><strong>Атмосфера.</strong> Если героиня в глубине, на неё тоже ложится «воздух» (урок 5).</li>
+</ol>
+<h3>Композиция персонаж + место</h3>
+<ul>
+<li>Персонаж — в зоне <strong>наибольшего контраста</strong> (самое тёмное рядом с самым светлым).</li>
+<li>Ведущие линии окружения (перила, швы плитки, двери) <strong>указывают</strong> на героиню.</li>
+<li>Не ставь голову ровно на линию стыка стен или перила — получится «касание», кажется, что предмет растёт из головы.</li>
+</ul>
+<h3>Пример из твоих работ</h3>
+<ul>
+<li><strong>14.jpg:</strong> героиня с рожками на лестнице. Перспектива перил и ступеней «плывёт» — точки схода не совпадают. В модуле 11 ты сделаешь блокинг этой лестницы в Blender и перерисуешь поверх. А пока: проведи на отдельном слое линии перил и ступеней — сойдутся ли они в одну-две точки на одном горизонте?</li>
+<li><strong>киса2.jpg</strong> (худи-свинка с тесаком) и <strong>7787tughjb4444.png</strong> (кудрявая с тесаком и палитрой) — отличные кандидаты, чтобы «поселить» их в новую сцену: кухня-мастерская, мясная лавка, подсобка.</li>
+</ul>
+<h3>В CSP — бонус</h3>
+<p>Для позы в комнате можно взять <strong>3D-манекен</strong> (3D drawing figure) из палитры <strong>Материалы (Material) → 3D → Тело (Body shape)</strong>: перетащи на холст, крутя камеру, поставь его в ту же перспективу, что и линейку перспективы. Подробно — в модуле 11.</p>
+<hr>
+<h2>Урок 9. Архитектура из простых форм</h2>
+<p><img alt="" src="img/arhitektura_iz_prostyh_form.svg"></p>
+<h3>Принцип</h3>
+<p>Любое здание — это <strong>коробки, призмы и цилиндры</strong>. Сложное = много простого.</p>
+<ol>
+<li><strong>Коробка</strong> — общая масса. Проверь пропорции: высокий узкий дом и низкий широкий рассказывают разное.</li>
+<li><strong>Добавление/вычитание</strong> — крыша-призма, пристройка, балкон (добавили коробку), арка, ниша, подъезд (вычли).</li>
+<li><strong>Проёмы</strong> — окна и двери, строго по перспективе, с толщиной стены (откос!). Толщина стены — то, что делает окно «настоящим».</li>
+<li><strong>Детали и история</strong> — трубы, провода, кондиционеры, плющ, вывески, грязь, свет в окнах.</li>
+</ol>
+<h3>Ритм и вариативность</h3>
+<p>Архитектура держится на <strong>ритме</strong>: одинаковые окна, этажи, колонны. А интерес создаётся <strong>сбоем ритма</strong>: одно окно горит, один балкон застеклён по-другому, один кондиционер, сломанная плитка. Это и есть приём «панелька, но живая».</p>
+<h3>Форма следует функции</h3>
+<p>Фэн Чжу (FZD School) повторяет: начинай с <strong>реальной</strong> культуры, эпохи и функции, ~90% бери из реальности, 10% — своё. Например: «советская хрущёвка» + «1970-е» + «здесь живут ведьмы» → обычный подъезд, но с сушёными травами на перилах и меловыми знаками у дверей.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Окна без толщины стены («наклейки»).</li>
+<li>Разные этажи разной высоты без причины.</li>
+<li>Нет вертикалей: в 2-точечной перспективе вертикали должны быть строго вертикальны (используй Shift или ассистент).</li>
+</ul>
+<hr>
+<h2>Урок 10. Растительность и природа упрощённо</h2>
+<h3>Деревья</h3>
+<ul>
+<li>Дерево = <strong>ствол + 3–5 больших масс листвы</strong>, а не тысяча листиков.</li>
+<li>Каждая масса — как шар/облако: светлая сторона, тёмная сторона, тень внизу.</li>
+<li>Сквозь крону — «дырки» (sky holes), через которые видно небо, они мельче к краю.</li>
+<li>Ствол <strong>сужается</strong> вверх и ветвится, как буква «Y», снова и снова.</li>
+</ul>
+<h3>Кусты, трава</h3>
+<ul>
+<li>Кусты — те же массы, ниже и плотнее.</li>
+<li>Траву рисуй <strong>пятном</strong> + несколько травинок на краю пятна (там, где край на фоне светлого).</li>
+</ul>
+<h3>Камни</h3>
+<ul>
+<li>Камень = <strong>коробка с отбитыми углами</strong>. Чётко раздели плоскости: верх (свет), бок (полутень), низ (тень).</li>
+<li>Крупный, средний, мелкий — группируй по три.</li>
+</ul>
+<h3>Облака</h3>
+<ul>
+<li>Облако — тоже объём: светлый верх к солнцу, тёмный низ, мягкие края.</li>
+<li>Облака подчиняются перспективе: к горизонту они меньше и плотнее.</li>
+</ul>
+<h3>Кисти</h3>
+<p>В Krita для листвы удобна любая «пятнистая» кисть: в стандартном наборе посмотри кисти с тегом <strong>Texture</strong> или скачай бесплатный набор Дэвида Ревоя (CC0, ссылка в ресурсах). В CSP — <strong>Деко (Decoration) → Растения (Plants)</strong> или скачай бесплатные кисти листвы в Clip Studio Assets.</p>
+<blockquote>
+<p>Главная хитрость: работай <strong>силуэтом</strong> и <strong>4 тонами</strong>. Детали листьев — только на краях и у фокуса.</p>
+</blockquote>
+<h3>Примеры</h3>
+<ul>
+<li>Фоны <strong>Кадзуо Оги</strong> (Studio Ghibli: «Мой сосед Тоторо») — эталон «упрощённой, но живой» природы.</li>
+<li><strong>Андреас Роча</strong> (ArtStation) — леса и руины, очень понятные массы.</li>
+</ul>
+<hr>
+<h2>Урок 11. Thumbnails окружения: 20–30 штук</h2>
+<p><img alt="" src="img/thumbnails_setka.svg"></p>
+<h3>Что это</h3>
+<p><strong>Thumbnail</strong> (тамбнейл, «ноготок») — крошечный эскиз (примерно 200×110 px на экране или 5×3 см на бумаге), 3–5 минут на штуку. Цель — найти <strong>лучшую композицию и свет</strong>, пока ничего не жалко.</p>
+<p>Фэн Чжу в эпизоде Design Cinema «Environmental Thumbnails» показывает, как профессионалы делают десятки таких эскизов перед одной картиной.</p>
+<h3>Правила</h3>
+<ol>
+<li><strong>Пропорция кадра</strong> — сразу финальная (16:9 для игр/кино).</li>
+<li><strong>Только 3–4 тона</strong>: свет, светлый средний, тёмный средний, тьма. Никаких цветов на первом этапе.</li>
+<li><strong>Никаких линий</strong>, только пятна. Большая кисть, лассо-заливки.</li>
+<li><strong>Не исправлять.</strong> Не понравилось — делай следующий.</li>
+<li><strong>Меняй одну вещь</strong> между эскизами: горизонт, источник света, время суток, точку обзора.</li>
+</ol>
+<h3>Пошагово в Krita: лист thumbnails</h3>
+<ol>
+<li><strong>Файл → Создать</strong> (Ctrl+N): 3840×2160 px, 300 dpi не нужен — достаточно 72–150.</li>
+<li>Нарисуй прямоугольники: <strong>Инструмент «Прямоугольник» (Rectangle Tool)</strong>, Shift — не нужен; сделай 12 рамок 16:9 (см. схему). Или включи сетку <strong>Вид (View) → Показать сетку (Show Grid)</strong>.</li>
+<li>Новый слой под рамками — рисуй.</li>
+<li>Быстрые пятна: <strong>инструмент «Заливка контура» (Fill tool + Lasso)</strong> — в Krita 5 есть <strong>Enclose and Fill Tool</strong> и <strong>Freehand Selection (лассо)</strong>: выдели лассо (выделение от руки) и нажми <strong>Shift+Backspace</strong> — залить основным цветом (в Krita: <strong>Backspace</strong> — заливка основным цветом, <strong>Shift+Backspace</strong> — фоновым). Проверь в своём наборе, какая из них сработала.</li>
+<li>Палитру из 4 серых сохрани в <strong>Набор цветов (Palette docker)</strong>.</li>
+</ol>
+<h3>Как выбирать лучшие</h3>
+<ul>
+<li>Отойди / уменьши до размера марки. Что читается сразу?</li>
+<li>Есть ли один ясный фокус?</li>
+<li>Есть ли глубина (минимум 2–3 плана)?</li>
+<li>Интересен ли силуэт?</li>
+<li>Отметь 3 лучших → сделай каждому 2 цветовых версии (через <strong>Gradient Map</strong> — подробно в модуле 11, или просто слой <strong>Color / Цвет</strong> поверх ЧБ).</li>
+</ul>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Делать «маленькую законченную картинку» по 30 минут.</li>
+<li>Все 25 эскизов одинаковые (горизонт посередине, вид спереди).</li>
+<li>Сразу в цвете — цвет отвлекает от композиции и тона.</li>
+</ul>
+<hr>
+<h2>Урок 12. Keyframe / mood-painting</h2>
+<h3>Что это</h3>
+<p><strong>Keyframe</strong> — ключевой кадр важного момента (вход в локацию, встреча с монстром, финал). <strong>Mood-painting</strong> — картина, задача которой передать настроение места. На практике это одна картинка 16:9 среднего уровня отделки, где свет и атмосфера доведены, а мелкие детали — намечены.</p>
+<h3>Пайплайн (последовательность шагов)</h3>
+<ol>
+<li><strong>Бриф и 5 вопросов</strong> (урок 3).</li>
+<li><strong>Референсы</strong> — 10–20 картинок: фото мест, свет, материалы, работы художников. Собери их в один файл (в модуле 11 — PureRef).</li>
+<li><strong>Thumbnails</strong> 20–30 (урок 11) → выбрать 1.</li>
+<li><strong>Перенос</strong> в 1920×1080 или 3840×2160: увеличь выбранный thumbnail (<strong>Ctrl+T</strong>) — пусть он будет подложкой.</li>
+<li><strong>Перспектива</strong>: поставь ассистенты (Krita) / линейку перспективы (CSP) по thumbnail. Уточни коробки.</li>
+<li><strong>Тон</strong>: 4 тоновые группы на отдельных слоях планов. Проверка ЧБ.</li>
+<li><strong>Цвет</strong>: слой Color или Gradient Map; затем локальные цвета.</li>
+<li><strong>Свет</strong>: Multiply-тени, Add-свет, отскок (урок 6).</li>
+<li><strong>Материалы и детали</strong> — только в фокусе.</li>
+<li><strong>Персонаж</strong> (урок 8).</li>
+<li><strong>Финальные эффекты</strong>: атмосфера, лёгкий шум, коррекция уровней. Проверка зеркалом (<strong>M</strong> в Krita).</li>
+<li><strong>Стоп.</strong> Сохрани, экспортируй и сделай лист процесса.</li>
+</ol>
+<h3>Когда остановиться (важно для тебя!)</h3>
+<p>Работа закончена, когда:
+- читается с расстояния (thumbnail-тест);
+- есть один фокус;
+- свет логичен;
+- в ЧБ видно 3–4 тоновые группы.</p>
+<p>Не когда «всё прорисовано». Поставь таймер: keyframe в этом модуле — <strong>максимум 6–8 часов</strong> за 2–3 дня. Потом — следующий. Законченная работа на 80% лучше брошенной на 95%.</p>
+<h3>Примеры из индустрии</h3>
+<ul>
+<li>Keyframes к <strong>Arcane</strong>, <strong>Spider-Man: Into the Spider-Verse</strong> — все строятся на ясных тоновых группах и одном цвете света.</li>
+<li><strong>Атей Гайлан (Atey Ghailan, snatti)</strong> — Riot Games / Valorant / League of Legends: мастер стилизованного света и простых масс; очень близко к аниме/полуреализму.</li>
+<li><strong>Ян МакКью (Ian McQue)</strong> — атмосферные индустриальные места, отличный пример «ржавчины и истории».</li>
+</ul>
+<hr>
+<h2>Шпаргалка модуля</h2>
+<table>
+<thead>
+<tr>
+<th>Вопрос</th>
+<th>Ответ-проверка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Где горизонт?</td>
+<td>Одна линия для всего — комнаты, мебели, персонажа</td>
+</tr>
+<tr>
+<td>Сколько планов?</td>
+<td>Минимум 3, каждый своим тоном</td>
+</tr>
+<tr>
+<td>Откуда свет?</td>
+<td>Один главный источник + вторичный + отскок</td>
+</tr>
+<tr>
+<td>Какого цвета отскок?</td>
+<td>Цвета самой большой поверхности рядом (пол, стена)</td>
+</tr>
+<tr>
+<td>Что за материал?</td>
+<td>Цвет + блеск + узор + износ</td>
+</tr>
+<tr>
+<td>Какая история?</td>
+<td>3 уровня деталей: место → кто → что случилось</td>
+</tr>
+<tr>
+<td>Читается ли?</td>
+<td>Уменьши до марки, проверь в ЧБ, отрази по горизонтали</td>
+</tr>
+<tr>
+<td>Закончено ли?</td>
+<td>Фокус, свет, тон — да? Тогда стоп.</td>
+</tr>
+</tbody>
+</table></div><div class="prevnext"><a class="prev" href="index.html"><span class="lbl">← назад</span>Окружение · Обзор</a><a class="next" href="praktika.html"><span class="lbl">вперёд →</span>Окружение · Практика</a></div>
+</div>
+</main>
+</div>
+<script>window.PAGE_TASKS={"00_index": 4, "00_analiz": 0, "00_programmy": 0, "00_raspisanie": 0, "00_praktika_start": 13, "00_razminki": 15, "00_treker": 0, "00_resursy_obshie": 0, "00_glossary": 0, "01_index": 4, "01_teoriya": 0, "01_praktika": 36, "01_resursy": 0, "02_index": 6, "02_teoriya": 0, "02_praktika": 45, "02_resursy": 0, "03_index": 6, "03_teoriya": 0, "03_praktika": 43, "03_resursy": 0, "04_index": 5, "04_teoriya": 0, "04_praktika": 42, "04_resursy": 0, "05_index": 6, "05_teoriya": 0, "05_praktika": 61, "05_resursy": 0, "06_index": 4, "06_teoriya": 0, "06_praktika": 28, "06_resursy": 0, "07_index": 6, "07_teoriya": 0, "07_praktika": 79, "07_resursy": 0, "08_index": 6, "08_teoriya": 0, "08_praktika": 48, "08_resursy": 0, "09_index": 8, "09_teoriya": 0, "09_praktika": 87, "09_resursy": 0, "10_index": 7, "10_teoriya": 0, "10_praktika": 56, "10_resursy": 0, "11_index": 8, "11_teoriya": 0, "11_praktika": 59, "11_resursy": 0, "12_index": 7, "12_teoriya": 0, "12_praktika": 79, "12_resursy": 0};</script>
+<script>
+const LSKEY='kurs_progress_v1';
+function loadProg(){try{return JSON.parse(localStorage.getItem(LSKEY)||'{}')}catch(e){return{}}}
+function saveProg(p){localStorage.setItem(LSKEY,JSON.stringify(p))}
+function pageId(){return document.body.dataset.page}
+function initTasks(){
+  const pid=pageId(),prog=loadProg(),mine=prog[pid]||{};
+  document.querySelectorAll('li.task input[type=checkbox]').forEach(cb=>{
+    const id=cb.dataset.id;
+    if(mine[id]){cb.checked=true;cb.closest('li').classList.add('done')}
+    cb.addEventListener('change',()=>{
+      const p=loadProg();p[pid]=p[pid]||{};
+      if(cb.checked){p[pid][id]=1}else{delete p[pid][id]}
+      saveProg(p);
+      cb.closest('li').classList.toggle('done',cb.checked);
+      updateBars();
+    });
+  });
+  updateBars();
+}
+function updateBars(){
+  // прогресс текущей страницы
+  const boxes=[...document.querySelectorAll('li.task input[type=checkbox]')];
+  const pl=document.querySelector('.progressline');
+  if(pl&&boxes.length){
+    const done=boxes.filter(b=>b.checked).length;
+    pl.querySelector('i').style.width=(done/boxes.length*100)+'%';
+    pl.querySelector('.cnt').textContent=done+' / '+boxes.length;
+  }
+  // прогресс модулей в сайдбаре
+  const prog=loadProg();
+  const totals=window.PAGE_TASKS||{};
+  document.querySelectorAll('.mod').forEach(m=>{
+    const pages=(m.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=m.querySelector('.mod-bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+  // прогресс карточек на главной
+  document.querySelectorAll('.mcard').forEach(c=>{
+    const pages=(c.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=c.querySelector('.bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+}
+function toggleMod(el){el.closest('.mod').classList.toggle('open')}
+function burger(){
+  document.querySelector('.sidebar').classList.toggle('show');
+  document.querySelector('.overlay').classList.toggle('show');
+}
+document.addEventListener('DOMContentLoaded',initTasks);
+</script>
+</body>
+</html>

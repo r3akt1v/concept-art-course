@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" font-family="Arial, sans-serif">
+  <rect width="760" height="480" fill="#f7f5f2"/>
+  <text x="380" y="30" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">«Всё в центре» против осмысленного смещения</text>
+
+  <!-- ПЛОХО -->
+  <g transform="translate(50,60)">
+    <text x="140" y="0" font-size="15" font-weight="bold" fill="#c0392b" text-anchor="middle">✗ Центр по умолчанию</text>
+    <rect y="12" width="280" height="200" fill="#e9e4da" stroke="#333" stroke-width="2"/>
+    <!-- фигура в центре фронтально -->
+    <g stroke="#444" stroke-width="2" fill="none">
+      <ellipse cx="140" cy="66" rx="14" ry="17"/>
+      <path d="M128,85 C124,110 126,132 132,142 L148,142 C154,132 156,110 152,85 Z"/>
+      <path d="M130,90 L112,120"/><path d="M150,90 L168,120"/>
+      <path d="M134,142 C132,160 132,176 134,190"/>
+      <path d="M146,142 C148,160 148,176 146,190"/>
+    </g>
+    <!-- равные поля -->
+    <g stroke="#c0392b" stroke-width="1.3">
+      <line x1="8" y1="196" x2="104" y2="196"/><line x1="176" y1="196" x2="272" y2="196"/>
+    </g>
+    <text x="56" y="192" font-size="9.5" fill="#c0392b" text-anchor="middle">90</text>
+    <text x="224" y="192" font-size="9.5" fill="#c0392b" text-anchor="middle">90</text>
+    <text x="140" y="232" font-size="11" text-anchor="middle" fill="#555">поля равные — пустота случайная,</text>
+    <text x="140" y="246" font-size="11" text-anchor="middle" fill="#555">глаз прибит к центру и не путешествует,</text>
+    <text x="140" y="260" font-size="11" text-anchor="middle" fill="#555">истории нет — «паспортный столбик»</text>
+  </g>
+
+  <!-- ХОРОШО -->
+  <g transform="translate(420,60)">
+    <text x="140" y="0" font-size="15" font-weight="bold" fill="#3a7d44" text-anchor="middle">✓ Смещение со смыслом</text>
+    <rect y="12" width="280" height="200" fill="#e9e4da" stroke="#333" stroke-width="2"/>
+    <!-- трети -->
+    <g stroke="#2e5da8" stroke-width="1" stroke-dasharray="4,3" opacity="0.65">
+      <line x1="93" y1="12" x2="93" y2="212"/>
+      <line x1="187" y1="12" x2="187" y2="212"/>
+      <line x1="0" y1="78" x2="280" y2="78"/>
+      <line x1="0" y1="145" x2="280" y2="145"/>
+    </g>
+    <!-- диагональ-лестница как направляющая -->
+    <line x1="230" y1="20" x2="100" y2="140" stroke="#b3a88f" stroke-width="8" opacity="0.5"/>
+    <line x1="230" y1="20" x2="100" y2="140" stroke="#8a7355" stroke-width="2"/>
+    <!-- фигура в точке силы -->
+    <g stroke="#444" stroke-width="2" fill="none">
+      <ellipse cx="93" cy="100" rx="13" ry="16"/>
+      <path d="M82,118 C78,140 80,158 86,168 L100,168 C106,158 108,140 104,118 Z"/>
+      <path d="M84,124 L68,148"/><path d="M102,124 L116,142"/>
+      <path d="M88,168 C86,182 86,194 88,204"/>
+      <path d="M98,168 C100,182 100,194 98,204"/>
+    </g>
+    <!-- взгляд в пустоту -->
+    <path d="M100,104 C120,100 140,98 160,98" stroke="#3a7d44" stroke-width="1.6" stroke-dasharray="5,3" fill="none"/>
+    <text x="168" y="94" font-size="9.5" fill="#3a7d44">взгляд →</text>
+    <text x="140" y="232" font-size="11" text-anchor="middle" fill="#555">фигура в левой трети, линия-диагональ ведёт к ней,</text>
+    <text x="140" y="246" font-size="11" text-anchor="middle" fill="#555">пустота справа — «куда она смотрит?» — это и есть история,</text>
+    <text x="140" y="260" font-size="11" text-anchor="middle" fill="#555">глаз зрителя путешествует: фигура → пустота → обратно</text>
+  </g>
+
+  <!-- разбор ниже -->
+  <rect x="50" y="342" width="660" height="120" rx="8" fill="#fff" stroke="#999"/>
+  <text x="66" y="366" font-size="13.5" font-weight="bold" fill="#222">Проверь себя: почти все твои работы — левый тип. Не потому что «центр плох», а потому что он НЕ ВЫБРАН.</text>
+  <g font-size="12.5" fill="#333">
+    <text x="66" y="392">• Центр = икона, мощь, постер, взгляд в камеру. Дорого, намеренно. Твоя ведьмочка — туда, и это ок.</text>
+    <text x="66" y="412">• Смещение = история, сцена, движение, мысль. Твои девушки с характером — сюда.</text>
+    <text x="66" y="432">• Спроси себя до первого мазка: «это портрет-икона или сцена-история?» — и центр перестанет быть случайным.</text>
+    <text x="66" y="452" fill="#555">Приём на каждый день: сдвинь фигуру в треть, дай воздух по взгляду, проведи одну диагональ к ней — картинка «заработает» сама.</text>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440">
+  <rect width="900" height="440" fill="#f7f5f2"/>
+  <text x="450" y="38" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#222" text-anchor="middle">Цвет без тона не работает: проверка в чёрно-белом</text>
+
+  <defs>
+    <marker id="arrW" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#888"/>
+    </marker>
+  </defs>
+
+  <!-- левая колонка: ошибка -->
+  <rect x="30" y="58" width="410" height="330" rx="10" fill="#ffffff" stroke="#d8d4cc"/>
+  <text x="235" y="84" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">✗ Цвета разные, а светлота одинаковая</text>
+  <!-- цветная версия -->
+  <rect x="70" y="100" width="330" height="100" rx="6" fill="#3d9948"/>
+  <circle cx="235" cy="150" r="38" fill="#e5484d"/>
+  <text x="235" y="216" font-family="Arial, sans-serif" font-size="11" fill="#777" text-anchor="middle">в цвете круг ещё угадывается</text>
+  <!-- стрелка -->
+  <line x1="235" y1="228" x2="235" y2="250" stroke="#888" stroke-width="1.5" marker-end="url(#arrW)"/>
+  <text x="248" y="246" font-family="Arial, sans-serif" font-size="11" fill="#888">в чб</text>
+  <!-- чб версия: всё сливается -->
+  <rect x="70" y="258" width="330" height="100" rx="6" fill="#767676"/>
+  <circle cx="235" cy="308" r="38" fill="#767676"/>
+  <circle cx="235" cy="308" r="38" fill="none" stroke="#c0392b" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+  <text x="235" y="374" font-family="Arial, sans-serif" font-size="11" fill="#777" text-anchor="middle">в чб — одно серое поле: изображения нет</text>
+
+  <!-- правая колонка: правильно -->
+  <rect x="460" y="58" width="410" height="330" rx="10" fill="#ffffff" stroke="#d8d4cc"/>
+  <text x="665" y="84" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1e7d4f" text-anchor="middle">✓ Цвета подобраны по тону</text>
+  <rect x="500" y="100" width="330" height="100" rx="6" fill="#2b3a67"/>
+  <circle cx="665" cy="150" r="38" fill="#ffd23f"/>
+  <text x="665" y="216" font-family="Arial, sans-serif" font-size="11" fill="#777" text-anchor="middle">тёмно-синий и светло-жёлтый — разные тона</text>
+  <line x1="665" y1="228" x2="665" y2="250" stroke="#888" stroke-width="1.5" marker-end="url(#arrW)"/>
+  <text x="678" y="246" font-family="Arial, sans-serif" font-size="11" fill="#888">в чб</text>
+  <rect x="500" y="258" width="330" height="100" rx="6" fill="#3a3a3a"/>
+  <circle cx="665" cy="308" r="38" fill="#cecece"/>
+  <text x="665" y="374" font-family="Arial, sans-serif" font-size="11" fill="#777" text-anchor="middle">в чб читается идеально — значит, и в цвете будет работать</text>
+
+  <rect x="30" y="400" width="840" height="30" rx="8" fill="#fdf6ec" stroke="#e8d9b8"/>
+  <text x="450" y="420" font-family="Arial, sans-serif" font-size="13" fill="#6a5423" text-anchor="middle">Зритель читает картинку тоном, а цвет — только украшение. Поэтому проверка в чб обязательна на каждом этапе.</text>
+</svg>

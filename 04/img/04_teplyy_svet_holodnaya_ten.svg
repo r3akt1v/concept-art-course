@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" font-family="Arial, sans-serif">
+  <defs>
+    <clipPath id="sA"><circle cx="190" cy="230" r="110"/></clipPath>
+    <clipPath id="sB"><circle cx="570" cy="230" r="110"/></clipPath>
+    <radialGradient id="litA" cx="0.38" cy="0.35" r="0.65">
+      <stop offset="0" stop-color="#FFF3DC"/>
+      <stop offset="0.35" stop-color="#FFD9A8"/>
+      <stop offset="1" stop-color="#E9A57E"/>
+    </radialGradient>
+    <radialGradient id="litB" cx="0.38" cy="0.35" r="0.65">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.35" stop-color="#E3E9F0"/>
+      <stop offset="1" stop-color="#C4B6B6"/>
+    </radialGradient>
+  </defs>
+  <rect width="760" height="480" fill="#FAFAF7"/>
+  <rect x="0" y="40" width="380" height="440" fill="#EFE3D0"/>
+  <rect x="380" y="40" width="380" height="440" fill="#DCE2E8"/>
+  <text x="380" y="28" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">Температура света и тени</text>
+
+  <!-- Шар A: тёплый свет, холодная тень -->
+  <text x="30" y="80" font-size="28">☀</text>
+  <line x1="60" y1="85" x2="105" y2="130" stroke="#E08A2E" stroke-width="3"/>
+  <polygon points="105,130 93,125 100,118" fill="#E08A2E"/>
+  <ellipse cx="250" cy="345" rx="120" ry="22" fill="#5A4A70" opacity="0.75"/>
+  <circle cx="190" cy="230" r="110" fill="#7A5A86"/>
+  <g clip-path="url(#sA)">
+    <circle cx="160" cy="200" r="108" fill="url(#litA)"/>
+    <circle cx="160" cy="200" r="108" fill="none" stroke="#E2553A" stroke-width="7" opacity="0.55"/>
+    <path d="M287.7,265.6 A104,104 0 0 1 208.1,332.4" fill="none" stroke="#A9727A" stroke-width="7"/>
+  </g>
+  <circle cx="190" cy="230" r="110" fill="none" stroke="#333" stroke-width="1"/>
+  <g font-size="12" fill="#222">
+    <text x="20" y="410" font-weight="bold" font-size="14">Тёплый свет → холодная тень</text>
+    <text x="20" y="430">солнце, лампа накаливания, костёр.</text>
+    <text x="20" y="448">Тень «свободна» от жёлтого света и берёт</text>
+    <text x="20" y="466">цвет неба/окружения — уходит в синеву.</text>
+  </g>
+  <!-- выноски A -->
+  <g font-size="12" fill="#222">
+    <line x1="140" y1="170" x2="60" y2="150" stroke="#222"/><text x="10" y="146">блик</text>
+    <line x1="258" y1="170" x2="300" y2="120" stroke="#222"/><text x="270" y="112">терминатор: S↑</text>
+    <line x1="255" y1="290" x2="310" y2="275" stroke="#222"/><text x="300" y="270">тень</text>
+    <line x1="250" y1="315" x2="320" y2="310" stroke="#222"/><text x="290" y="300" font-size="11">рефлекс</text>
+    <line x1="310" y1="350" x2="335" y2="380" stroke="#222"/><text x="290" y="395">падающая тень</text>
+  </g>
+
+  <!-- Шар B: холодный свет, тёплая тень -->
+  <text x="410" y="80" font-size="26" fill="#6A86B0">☁</text>
+  <line x1="440" y1="85" x2="485" y2="130" stroke="#6A86B0" stroke-width="3"/>
+  <polygon points="485,130 473,125 480,118" fill="#6A86B0"/>
+  <ellipse cx="630" cy="345" rx="120" ry="22" fill="#5A3828" opacity="0.7"/>
+  <circle cx="570" cy="230" r="110" fill="#8A5A45"/>
+  <g clip-path="url(#sB)">
+    <circle cx="540" cy="200" r="108" fill="url(#litB)"/>
+    <circle cx="540" cy="200" r="108" fill="none" stroke="#C0583A" stroke-width="7" opacity="0.5"/>
+    <path d="M667.7,265.6 A104,104 0 0 1 588.1,332.4" fill="none" stroke="#B07A5C" stroke-width="7"/>
+  </g>
+  <circle cx="570" cy="230" r="110" fill="none" stroke="#333" stroke-width="1"/>
+  <g font-size="12" fill="#222">
+    <text x="400" y="410" font-weight="bold" font-size="14">Холодный свет → тёплая тень</text>
+    <text x="400" y="430">пасмурное небо, свет из окна, луна.</text>
+    <text x="400" y="448">Свет «съедает» тёплые цвета, а в тени</text>
+    <text x="400" y="466">остаётся собственный цвет предмета.</text>
+  </g>
+  <text x="380" y="62" font-size="12" fill="#555" text-anchor="middle">Одинаковый локальный цвет (персиковый) — разное освещение</text>
+</svg>

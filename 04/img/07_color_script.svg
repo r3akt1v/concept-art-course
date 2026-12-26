@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="Arial, sans-serif">
+  <rect width="760" height="400" fill="#FAFAF7"/>
+  <text x="380" y="30" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">Color script (цветовой сценарий): история в 6 кадрах</text>
+  <text x="380" y="52" font-size="11" text-anchor="middle" fill="#555">Пример: «Ночь девушки в худи-свинке» (по мотивам киса2.jpg). Каждый кадр — 3–5 цветовых пятен, без деталей.</text>
+
+  <!-- кадр 1: утро -->
+  <g transform="translate(25,70)">
+    <rect width="110" height="72" fill="#F3E3C8"/>
+    <rect y="50" width="110" height="22" fill="#D9C2A0"/>
+    <polygon points="70,0 110,0 110,50 85,50" fill="#FFF4DA"/>
+    <rect x="40" y="26" width="14" height="26" rx="5" fill="#E9A9B4"/><circle cx="47" cy="22" r="6" fill="#E9A9B4"/>
+  </g>
+  <!-- кадр 2: улица днём -->
+  <g transform="translate(145,70)">
+    <rect width="110" height="72" fill="#C9D3D6"/>
+    <rect x="0" y="10" width="30" height="45" fill="#9AA6AC"/><rect x="80" y="4" width="30" height="51" fill="#A7B1B5"/>
+    <rect y="52" width="110" height="20" fill="#8E9396"/>
+    <rect x="50" y="28" width="12" height="24" rx="5" fill="#E9A9B4"/><circle cx="56" cy="24" r="5" fill="#E9A9B4"/>
+  </g>
+  <!-- кадр 3: подъезд -->
+  <g transform="translate(265,70)">
+    <rect width="110" height="72" fill="#3B2D5C"/>
+    <polygon points="0,72 40,40 110,40 110,72" fill="#2A2145"/>
+    <polygon points="55,0 75,0 95,72 35,72" fill="#3FC1B0" opacity="0.55"/>
+    <rect x="58" y="30" width="12" height="24" rx="5" fill="#B48ACB"/><circle cx="64" cy="26" r="5" fill="#B48ACB"/>
+  </g>
+  <!-- кадр 4: кульминация -->
+  <g transform="translate(385,70)">
+    <rect width="110" height="72" fill="#1E1420"/>
+    <polygon points="0,0 60,0 30,72 0,72" fill="#C2263A"/>
+    <rect x="52" y="22" width="16" height="32" rx="5" fill="#F0B6C0"/><circle cx="60" cy="16" r="7" fill="#F0B6C0"/>
+    <line x1="68" y1="30" x2="92" y2="12" stroke="#E8E8E8" stroke-width="4"/>
+  </g>
+  <!-- кадр 5: ночь, тишина -->
+  <g transform="translate(505,70)">
+    <rect width="110" height="72" fill="#16233F"/>
+    <circle cx="88" cy="16" r="8" fill="#DCE6F2"/>
+    <rect y="54" width="110" height="18" fill="#0E1729"/>
+    <rect x="30" y="34" width="12" height="22" rx="5" fill="#5D6F94"/><circle cx="36" cy="30" r="5" fill="#5D6F94"/>
+  </g>
+  <!-- кадр 6: рассвет -->
+  <g transform="translate(625,70)">
+    <rect width="110" height="72" fill="#F2B7A6"/>
+    <rect y="0" width="110" height="30" fill="#F7D9A8"/>
+    <rect y="54" width="110" height="18" fill="#7E5A6E"/>
+    <rect x="48" y="32" width="12" height="24" rx="5" fill="#4A3550"/><circle cx="54" cy="28" r="5" fill="#4A3550"/>
+  </g>
+
+  <g font-size="12" fill="#222" text-anchor="middle">
+    <text x="80" y="160">1. Утро</text><text x="200" y="160">2. Улица</text><text x="320" y="160">3. Подъезд</text>
+    <text x="440" y="160">4. Схватка</text><text x="560" y="160">5. Ночь</text><text x="680" y="160">6. Рассвет</text>
+  </g>
+  <g font-size="11" fill="#555" text-anchor="middle">
+    <text x="80" y="176">тепло, мягко</text><text x="200" y="176">серо, буднично</text><text x="320" y="176">фиолет+бирюза</text>
+    <text x="440" y="176">красный акцент</text><text x="560" y="176">холод, пустота</text><text x="680" y="176">розовое золото</text>
+  </g>
+
+  <!-- кривая напряжения -->
+  <text x="25" y="212" font-size="14" font-weight="bold" fill="#222">Кривая эмоций → кривая цвета</text>
+  <line x1="25" y1="330" x2="735" y2="330" stroke="#999"/>
+  <line x1="25" y1="220" x2="25" y2="330" stroke="#999"/>
+  <text x="32" y="232" font-size="11" fill="#555">напряжение, контраст, насыщенность</text>
+  <polyline points="80,300 200,292 320,255 440,228 560,285 680,305" fill="none" stroke="#C2263A" stroke-width="3"/>
+  <g fill="#C2263A"><circle cx="80" cy="300" r="4"/><circle cx="200" cy="292" r="4"/><circle cx="320" cy="255" r="4"/><circle cx="440" cy="228" r="4"/><circle cx="560" cy="285" r="4"/><circle cx="680" cy="305" r="4"/></g>
+  <text x="25" y="352" font-size="11" fill="#333">Правила: 1) на пике истории — максимальный контраст и самый насыщенный цвет; 2) рядом с ним — приглушённые кадры,</text>
+  <text x="25" y="370" font-size="11" fill="#333">чтобы пик «выстрелил»; 3) один и тот же цвет (здесь розовый худи) проходит через все кадры и меняется от света.</text>
+  <text x="25" y="390" font-size="11" fill="#777">Так делают в Pixar: color script к «Суперсемейке» рисовал Лу Романо (Lou Romano).</text>
+</svg>

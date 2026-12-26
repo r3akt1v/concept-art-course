@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Arial, sans-serif">
+  <rect width="960" height="560" fill="#f7f5f2"/>
+  <text x="480" y="36" text-anchor="middle" font-size="26" font-weight="bold" fill="#222">Функция определяет форму</text>
+  <text x="480" y="62" text-anchor="middle" font-size="15" fill="#555">Сначала спроси «что предмет должен делать?», потом уже «как он выглядит?»</text>
+
+  <!-- карточка 1 -->
+  <rect x="30" y="90" width="285" height="360" rx="14" fill="#fff" stroke="#c9c9c9" stroke-width="2"/>
+  <text x="172" y="120" text-anchor="middle" font-size="18" font-weight="bold" fill="#355d92">РУБИТЬ КОСТИ</text>
+  <path d="M110 150 L245 145 L245 285 L108 295 Z" fill="#9ca1a8" stroke="#2c2c2c" stroke-width="3"/>
+  <rect x="110" y="145" width="135" height="24" fill="#666b72" stroke="#2c2c2c" stroke-width="2"/>
+  <path d="M108 295 L245 285" stroke="#f0f0f0" stroke-width="8"/>
+  <path d="M108 295 L245 285" stroke="#2c2c2c" stroke-width="2"/>
+  <rect x="55" y="196" width="58" height="42" rx="12" fill="#6f4428" stroke="#2c2c2c" stroke-width="3"/>
+  <path d="M176 315 L176 365" stroke="#d8232a" stroke-width="4"/>
+  <polygon points="168,355 184,355 176,373" fill="#d8232a"/>
+  <text x="232" y="340" text-anchor="middle" font-size="13" fill="#d8232a" font-weight="bold">масса впереди</text>
+  <text x="172" y="405" text-anchor="middle" font-size="14" fill="#333">толстый обух</text>
+  <text x="172" y="425" text-anchor="middle" font-size="14" fill="#333">прочная, не бритвенная кромка</text>
+  <text x="172" y="445" text-anchor="middle" font-size="13" fill="#555">тяжёлый «кухонный топорик»</text>
+
+  <!-- карточка 2 -->
+  <rect x="337" y="90" width="285" height="360" rx="14" fill="#fff" stroke="#c9c9c9" stroke-width="2"/>
+  <text x="480" y="120" text-anchor="middle" font-size="18" font-weight="bold" fill="#2f7d45">РЕЗАТЬ ТОНКО</text>
+  <path d="M420 165 L555 160 L555 270 L418 278 Z" fill="#c9ccd1" stroke="#2c2c2c" stroke-width="3"/>
+  <rect x="420" y="160" width="135" height="10" fill="#aeb3ba" stroke="#2c2c2c" stroke-width="2"/>
+  <path d="M418 278 L555 270" stroke="#f0f0f0" stroke-width="5"/>
+  <path d="M418 278 L555 270" stroke="#2c2c2c" stroke-width="2"/>
+  <rect x="365" y="200" width="58" height="34" rx="12" fill="#6f4428" stroke="#2c2c2c" stroke-width="3"/>
+  <path d="M486 300 C450 335 440 350 430 380" stroke="#2f7d45" stroke-width="3" fill="none" stroke-dasharray="7 5"/>
+  <path d="M490 300 C525 335 535 350 545 380" stroke="#2f7d45" stroke-width="3" fill="none" stroke-dasharray="7 5"/>
+  <text x="480" y="405" text-anchor="middle" font-size="14" fill="#333">тонкий и лёгкий клинок</text>
+  <text x="480" y="425" text-anchor="middle" font-size="14" fill="#333">контроль кистью, аккуратный рез</text>
+  <text x="480" y="445" text-anchor="middle" font-size="13" fill="#555">китайский поварской тесак</text>
+
+  <!-- карточка 3 -->
+  <rect x="645" y="90" width="285" height="360" rx="14" fill="#fff" stroke="#c9c9c9" stroke-width="2"/>
+  <text x="792" y="120" text-anchor="middle" font-size="18" font-weight="bold" fill="#b33a3a">ВЫГЛЯДЕТЬ КРУТО?</text>
+  <path d="M725 150 L865 135 L890 180 L865 200 L895 250 L850 300 L722 292 L705 240 L735 215 Z" fill="#8b8f99" stroke="#2c2c2c" stroke-width="3"/>
+  <polygon points="850,300 895,250 900,275 860,320" fill="#666b72" stroke="#2c2c2c" stroke-width="2"/>
+  <rect x="675" y="198" width="55" height="40" rx="12" fill="#6f4428" stroke="#2c2c2c" stroke-width="3"/>
+  <path d="M760 165 L790 190 L770 210 L805 235" stroke="#f6d36b" stroke-width="4" fill="none"/>
+  <text x="792" y="338" text-anchor="middle" font-size="14" fill="#b33a3a" font-weight="bold">слишком много зубцов и «крутизны»</text>
+  <text x="792" y="365" text-anchor="middle" font-size="13" fill="#555">непонятно, как держать,</text>
+  <text x="792" y="383" text-anchor="middle" font-size="13" fill="#555">чем резать и почему это не сломается</text>
+  <text x="792" y="415" text-anchor="middle" font-size="14" fill="#333">Фэнтези тоже нужна логика:</text>
+  <text x="792" y="435" text-anchor="middle" font-size="14" fill="#333">рукоять, баланс, кромка, крепление</text>
+
+  <!-- нижняя панель -->
+  <rect x="70" y="470" width="820" height="66" rx="10" fill="#eef3e8" stroke="#8aa87f" stroke-width="2"/>
+  <text x="480" y="496" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e22">Вопросы перед дизайном предмета:</text>
+  <text x="480" y="520" text-anchor="middle" font-size="14" fill="#2c3e22">Что он делает? · Кто им пользуется? · Как держат? · Где центр масс? · Что сломается первым?</text>
+</svg>

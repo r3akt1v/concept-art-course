@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" font-family="Arial, sans-serif">
+  <rect width="760" height="460" fill="#f7f5f2"/>
+  <text x="380" y="30" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">Правило третей: сетка и точки силы</text>
+
+  <!-- большой кадр с сеткой -->
+  <g transform="translate(60,55)">
+    <rect width="420" height="260" fill="#e9e4da" stroke="#333" stroke-width="2"/>
+    <!-- сетка третей -->
+    <g stroke="#2e5da8" stroke-width="1.5" stroke-dasharray="7,5">
+      <line x1="140" y1="0" x2="140" y2="260"/>
+      <line x1="280" y1="0" x2="280" y2="260"/>
+      <line x1="0" y1="87" x2="420" y2="87"/>
+      <line x1="0" y1="173" x2="420" y2="173"/>
+    </g>
+    <!-- точки силы -->
+    <g fill="#c0392b">
+      <circle cx="140" cy="87" r="7"/>
+      <circle cx="280" cy="87" r="7"/>
+      <circle cx="140" cy="173" r="7"/>
+      <circle cx="280" cy="173" r="7"/>
+    </g>
+    <!-- сцена: лестница, персонаж в точке силы -->
+    <g>
+      <polygon points="0,260 200,260 320,120 420,120 420,260" fill="#cfc5b4" opacity="0.7"/>
+      <line x1="210" y1="255" x2="330" y2="115" stroke="#8a7355" stroke-width="3"/>
+      <!-- персонаж в нижней левой точке -->
+      <ellipse cx="140" cy="150" rx="12" ry="14" fill="#5a4a70"/>
+      <path d="M126,166 C122,190 124,210 132,220 L148,220 C156,210 158,190 154,166 Z" fill="#5a4a70"/>
+      <circle cx="140" cy="173" r="10" fill="none" stroke="#FFE08A" stroke-width="3"/>
+    </g>
+    <text x="210" y="288" font-size="12" text-anchor="middle" fill="#333">Персонаж — в точке силы (нижняя левая), жёлтое кольцо — контраст фокуса.</text>
+    <text x="210" y="304" font-size="12" text-anchor="middle" fill="#333">Горизонт/линия этажа легла на верхнюю линию третей.</text>
+  </g>
+
+  <!-- правые подписи -->
+  <g transform="translate(520,70)" font-size="12.5" fill="#333">
+    <text x="0" y="0" font-size="14" font-weight="bold" fill="#222">Как пользоваться:</text>
+    <text x="0" y="26">• Дели кадр на трети по обеим осям.</text>
+    <text x="0" y="48">• Главное (лицо, фигура) — в одной</text>
+    <text x="10" y="66">из 4 точек пересечения.</text>
+    <text x="0" y="90">• Горизонт, стены, кромки — вдоль</text>
+    <text x="10" y="108">линий третей, не посередине.</text>
+    <text x="0" y="132">• Верхние точки — для возвышенного,</text>
+    <text x="10" y="150">нижние — для приземлённого,</text>
+    <text x="10" y="168">тяжёлого, интимного.</text>
+    <text x="0" y="196" font-weight="bold" fill="#222">В Krita/CSP:</text>
+    <text x="0" y="216">Krita: Вид → помощники</text>
+    <text x="10" y="234">рисования → композиционная сетка.</text>
+    <text x="0" y="256">CSP: Вид → Сетка → настройки</text>
+    <text x="10" y="274">(разделение на 3).</text>
+    <text x="0" y="304" fill="#555" font-size="11.5">Это не закон, а сильный дефолт.</text>
+    <text x="0" y="321" fill="#555" font-size="11.5">Ломать можно — осознанно.</text>
+  </g>
+
+  <!-- нижний ряд: три мини-примера -->
+  <g transform="translate(60,340)">
+    <text x="0" y="0" font-size="13" font-weight="bold" fill="#222">Одна сцена — три положения фокуса:</text>
+    <g transform="translate(0,14)">
+      <rect width="190" height="80" fill="#e9e4da" stroke="#333"/>
+      <line x1="63" y1="0" x2="63" y2="80" stroke="#2e5da8" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="127" y1="0" x2="127" y2="80" stroke="#2e5da8" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="0" y1="27" x2="190" y2="27" stroke="#2e5da8" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="0" y1="53" x2="190" y2="53" stroke="#2e5da8" stroke-width="1" stroke-dasharray="4,3"/>
+      <circle cx="63" cy="27" r="9" fill="#5a4a70"/>
+      <text x="95" y="96" font-size="10.5" text-anchor="middle" fill="#555">вверху слева — лёгкость, взгляд вдаль</text>
+    </g>
+    <g transform="translate(225,14)">
+      <rect width="190" height="80" fill="#e9e4da" stroke="#333"/>
+      <line x1="63" y1="0" x2="63" y2="80" stroke="#2e5da8" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="127" y1="0" x2="127" y2="80" stroke="#2e5da8" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="0" y1="27" x2="190" y2="27" stroke="#2e5da8" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="0" y1="53" x2="190" y2="53" stroke="#2e5da8" stroke-width="1" stroke-dasharray="4,3"/>
+      <circle cx="127" cy="53" r="9" fill="#5a4a70"/>
+      <text x="95" y="96" font-size="10.5" text-anchor="middle" fill="#555">внизу справа — усталость, тяжесть</text>
+    </g>
+    <g transform="translate(450,14)">
+      <rect width="190" height="80" fill="#e9e4da" stroke="#333"/>
+      <circle cx="95" cy="40" r="9" fill="#5a4a70"/>
+      <line x1="30" y1="40" x2="160" y2="40" stroke="#bbb" stroke-dasharray="4,3"/>
+      <text x="95" y="96" font-size="10.5" text-anchor="middle" fill="#555">центр — икона, постер; истории нет</text>
+    </g>
+  </g>
+</svg>

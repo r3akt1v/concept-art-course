@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" font-family="Arial, sans-serif">
+  <rect width="760" height="470" fill="#f7f5f2"/>
+  <text x="380" y="30" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">Сокращение (foreshortening): форма к зрителю — короче, не меньше</text>
+
+  <!-- верхний ряд: цилиндр поворачивается -->
+  <text x="190" y="62" font-size="14" font-weight="bold" fill="#333" text-anchor="middle">Цилиндр поворачивается на зрителя:</text>
+  <!-- боком -->
+  <g transform="translate(60,75)">
+    <ellipse cx="20" cy="50" rx="10" ry="26" fill="#dfe8f2" stroke="#333" stroke-width="1.8"/>
+    <line x1="20" y1="24" x2="150" y2="24" stroke="#333" stroke-width="1.8"/>
+    <line x1="20" y1="76" x2="150" y2="76" stroke="#333" stroke-width="1.8"/>
+    <path d="M150,24 a10,26 0 0 1 0,52" fill="none" stroke="#333" stroke-width="1.8"/>
+    <ellipse cx="85" cy="50" rx="7" ry="25" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="85" y="100" font-size="11" text-anchor="middle" fill="#333">вбок: длинный, эллипсы узкие</text>
+  </g>
+  <!-- под углом -->
+  <g transform="translate(250,75)">
+    <ellipse cx="20" cy="50" rx="16" ry="28" fill="#dfe8f2" stroke="#333" stroke-width="1.8"/>
+    <line x1="18" y1="23" x2="105" y2="31" stroke="#333" stroke-width="1.8"/>
+    <line x1="18" y1="77" x2="105" y2="71" stroke="#333" stroke-width="1.8"/>
+    <ellipse cx="106" cy="51" rx="18" ry="27" fill="#e8e2d8" stroke="#333" stroke-width="1.8" transform="rotate(-4 106 51)"/>
+    <ellipse cx="62" cy="51" rx="12" ry="26" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="65" y="100" font-size="11" text-anchor="middle" fill="#333">под углом: короче, эллипсы шире</text>
+  </g>
+  <!-- в лоб -->
+  <g transform="translate(440,75)">
+    <ellipse cx="30" cy="50" rx="24" ry="30" fill="#dfe8f2" stroke="#333" stroke-width="1.8"/>
+    <ellipse cx="48" cy="50" rx="28" ry="32" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+    <ellipse cx="68" cy="50" rx="30" ry="33" fill="#e8e2d8" stroke="#333" stroke-width="1.8"/>
+    <text x="50" y="100" font-size="11" text-anchor="middle" fill="#333">в лоб: «блин», эллипсы — круги</text>
+  </g>
+  <text x="380" y="152" font-size="12" fill="#555" text-anchor="middle">Красные — эллипсы-сечения («обручи»). Рисуй их на конечностях — они сами покажут ракурс.</text>
+
+  <!-- главное: разбор позы 3.jpg -->
+  <text x="40" y="186" font-size="15" font-weight="bold" fill="#222">Разбор позы из 3.jpg: бедро на зрителя</text>
+
+  <!-- плохо -->
+  <g transform="translate(60,200)">
+    <text x="110" y="0" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">✗ Как НЕ надо: бедро полной длины</text>
+    <path d="M80,20 C70,30 66,45 70,58 L100,58 C106,46 104,30 96,20 Z" fill="#dfe8f2" stroke="#333" stroke-width="1.6"/>
+    <!-- нога неправильно: длинная -->
+    <path d="M78,58 C72,90 70,120 74,150 C76,162 84,164 88,154 C92,124 92,92 94,58 Z" fill="#f2e3d5" stroke="#333" stroke-width="1.6"/>
+    <line x1="60" y1="180" x2="160" y2="180" stroke="#ccc"/>
+    <text x="110" y="200" font-size="10.5" text-anchor="middle" fill="#555">нога «висит», не соединена с телом —</text>
+    <text x="110" y="213" font-size="10.5" text-anchor="middle" fill="#555">бедро нарисовано как в профиль,</text>
+    <text x="110" y="226" font-size="10.5" text-anchor="middle" fill="#555">хотя смотрит на зрителя</text>
+  </g>
+
+  <!-- хорошо -->
+  <g transform="translate(330,200)">
+    <text x="140" y="0" font-size="12" font-weight="bold" fill="#3a7d44" text-anchor="middle">✓ Как надо: короче + перекрытия</text>
+    <path d="M100,14 C90,24 86,40 90,54 L120,54 C126,42 124,24 116,14 Z" fill="#dfe8f2" stroke="#333" stroke-width="1.6"/>
+    <!-- бедро короткое с широкими эллипсами -->
+    <path d="M96,54 C88,66 84,80 88,92 C98,100 112,100 120,92 C122,78 120,64 118,54 Z" fill="#f2e3d5" stroke="#333" stroke-width="1.6"/>
+    <ellipse cx="104" cy="66" rx="14" ry="7" fill="none" stroke="#c0392b" stroke-width="1.4"/>
+    <ellipse cx="105" cy="82" rx="15" ry="8" fill="none" stroke="#c0392b" stroke-width="1.4"/>
+    <!-- колено перекрывает -->
+    <ellipse cx="106" cy="98" rx="16" ry="12" fill="#f2e3d5" stroke="#333" stroke-width="1.7"/>
+    <!-- голень вниз-вглубь -->
+    <path d="M98,108 C96,130 98,152 102,168 C106,176 114,175 116,167 C118,146 118,124 116,108 Z" fill="#f2e3d5" stroke="#333" stroke-width="1.6"/>
+    <!-- стопа -->
+    <path d="M102,168 C102,178 106,184 114,184 C122,184 126,180 124,172 L116,166 Z" fill="#f2e3d5" stroke="#333" stroke-width="1.5"/>
+    <g font-size="10.5" fill="#333">
+      <line x1="136" y1="70" x2="170" y2="52" stroke="#333"/>
+      <text x="174" y="50">бедро КОРОТКОЕ:</text>
+      <text x="174" y="63">таз→колено рядом</text>
+      <line x1="126" y1="96" x2="170" y2="92" stroke="#333"/>
+      <text x="174" y="90">колено ПЕРЕКРЫВАЕТ</text>
+      <text x="174" y="103">бедро и голень</text>
+      <line x1="122" y1="140" x2="170" y2="134" stroke="#333"/>
+      <text x="174" y="132">голень уходит вглубь —</text>
+      <text x="174" y="145">средней длины, не полной</text>
+    </g>
+    <text x="140" y="200" font-size="10.5" text-anchor="middle" fill="#555">три признака ракурса: короче, эллипсы шире,</text>
+    <text x="140" y="213" font-size="10.5" text-anchor="middle" fill="#555">ближние формы перекрывают дальние</text>
+  </g>
+
+  <rect x="60" y="428" width="640" height="32" rx="6" fill="#eef3e8" stroke="#8aa87f"/>
+  <text x="380" y="449" text-anchor="middle" font-size="12.5" fill="#2c3e22">Страшно рисовать «в лоб»? Помни: зритель обожает сокращения — все драматичные ракурсы построены на них</text>
+</svg>

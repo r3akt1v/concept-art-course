@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" font-family="Arial, sans-serif">
+  <rect width="960" height="720" fill="#f7f5f2"/>
+  <text x="480" y="36" text-anchor="middle" font-size="26" font-weight="bold" fill="#222">Четыре базовых типа тела и походки</text>
+  <text x="480" y="62" text-anchor="middle" font-size="15" fill="#555">Не зоология ради зоологии, а схемы, которые помогают придумывать существ</text>
+
+  <!-- КОШКА -->
+  <g>
+    <rect x="30" y="90" width="430" height="280" rx="14" fill="#eef7f0" stroke="#93c9a0" stroke-width="2"/>
+    <text x="245" y="118" text-anchor="middle" font-size="20" font-weight="bold" fill="#2f7d45">КОШКА — пружина</text>
+
+    <g transform="translate(260,190)" stroke="#333" stroke-width="5" stroke-linecap="round" fill="none">
+      <ellipse cx="0" cy="0" rx="62" ry="24" fill="#eaf1e8"/>
+      <circle cx="-82" cy="-12" r="22" fill="#eaf1e8"/>
+      <path d="M-96 -30 L-103 -52 L-82 -36" fill="#eaf1e8"/>
+      <path d="M-70 -32 L-62 -52 L-52 -30" fill="#eaf1e8"/>
+      <path d="M55 -5 C100 -15 118 -45 135 -65"/>
+      <path d="M-35 15 L-55 55 L-38 78"/>
+      <path d="M28 15 L58 55 L40 78"/>
+      <path d="M-38 78 L-62 80" stroke-width="3"/>
+      <path d="M40 78 L12 80" stroke-width="3"/>
+      <path d="M-60 -10 C-20 -25 28 -20 58 -2" stroke="#2f7d45" stroke-width="3" stroke-dasharray="6 5"/>
+    </g>
+    <path d="M55 272 H420" stroke="#8d98a5" stroke-width="2"/>
+
+    <text x="245" y="300" text-anchor="middle" font-size="13" fill="#555">тип: пальцеходящая — ходит на пальцах</text>
+    <text x="245" y="320" text-anchor="middle" font-size="13" fill="#555">спина гибкая, шаг мягкий и скрытный</text>
+    <text x="245" y="352" text-anchor="middle" font-size="13" font-weight="bold" fill="#2f7d45">вес собран у мышц, лапы лёгкие</text>
+  </g>
+
+  <!-- СОБАКА -->
+  <g>
+    <rect x="500" y="90" width="430" height="280" rx="14" fill="#f6f0e6" stroke="#c9a15a" stroke-width="2"/>
+    <text x="715" y="118" text-anchor="middle" font-size="20" font-weight="bold" fill="#8a5a16">СОБАКА — маятник</text>
+
+    <g transform="translate(725,190)" stroke="#333" stroke-width="5" stroke-linecap="round" fill="none">
+      <ellipse cx="0" cy="0" rx="70" ry="29" fill="#f2eadc"/>
+      <circle cx="-88" cy="-20" r="24" fill="#f2eadc"/>
+      <path d="M-108 -18 L-135 -10" stroke-width="4"/>
+      <path d="M-100 -40 L-104 -62 L-84 -44" fill="#f2eadc"/>
+      <path d="M65 -10 C100 -30 115 -50 128 -72"/>
+      <path d="M-40 20 L-55 70 L-48 82"/>
+      <path d="M35 20 L60 70 L52 82"/>
+      <path d="M-48 82 L-72 82" stroke-width="3"/>
+      <path d="M52 82 L24 82" stroke-width="3"/>
+      <path d="M-55 70 L-40 55" stroke="#8a5a16" stroke-width="3" stroke-dasharray="5 5"/>
+      <path d="M60 70 L42 55" stroke="#8a5a16" stroke-width="3" stroke-dasharray="5 5"/>
+    </g>
+    <path d="M525 272 H895" stroke="#8d98a5" stroke-width="2"/>
+
+    <text x="715" y="300" text-anchor="middle" font-size="13" fill="#555">тоже пальцеходящая, но корпус тяжелее кошки</text>
+    <text x="715" y="320" text-anchor="middle" font-size="13" fill="#555">рысь ритмичная, ноги работают как маятники</text>
+    <text x="715" y="352" text-anchor="middle" font-size="13" font-weight="bold" fill="#8a5a16">силуэт прямолинейнее, движение экономнее</text>
+  </g>
+
+  <!-- ПТИЦА -->
+  <g>
+    <rect x="30" y="400" width="430" height="280" rx="14" fill="#eff2fa" stroke="#9aa8d8" stroke-width="2"/>
+    <text x="245" y="428" text-anchor="middle" font-size="20" font-weight="bold" fill="#445f9f">ПТИЦА — двуногий рычаг</text>
+
+    <g transform="translate(280,505)" stroke="#333" stroke-width="5" stroke-linecap="round" fill="none">
+      <ellipse cx="0" cy="0" rx="64" ry="38" fill="#edf0f8"/>
+      <circle cx="-82" cy="-38" r="22" fill="#edf0f8"/>
+      <path d="M-100 -35 L-135 -28" stroke-width="4"/>
+      <path d="M55 -10 C95 -15 115 -35 135 -58"/>
+      <path d="M-15 32 L-28 82 L-38 105"/>
+      <path d="M25 32 L40 82 L52 105"/>
+      <path d="M-38 105 L-72 110" stroke-width="3"/>
+      <path d="M52 105 L20 110" stroke-width="3"/>
+      <circle cx="-28" cy="82" r="4" fill="#445f9f" stroke="none"/>
+      <circle cx="40" cy="82" r="4" fill="#445f9f" stroke="none"/>
+    </g>
+    <path d="M55 615 H420" stroke="#8d98a5" stroke-width="2"/>
+
+    <text x="245" y="635" text-anchor="middle" font-size="13" fill="#555">корпус горизонтальный; вес держится над ногами</text>
+    <text x="245" y="653" text-anchor="middle" font-size="13" fill="#555">«колено» спрятано в перьях</text>
+    <text x="245" y="672" text-anchor="middle" font-size="13" font-weight="bold" fill="#445f9f">видимый сустав соединяет голень и цевку</text>
+  </g>
+
+  <!-- РЕПТИЛИЯ -->
+  <g>
+    <rect x="500" y="400" width="430" height="280" rx="14" fill="#f7edf1" stroke="#c99ab0" stroke-width="2"/>
+    <text x="715" y="428" text-anchor="middle" font-size="20" font-weight="bold" fill="#8a3e5e">РЕПТИЛИЯ — распорка в стороны</text>
+
+    <g transform="translate(715,510)" stroke="#333" stroke-width="5" stroke-linecap="round" fill="none">
+      <ellipse cx="0" cy="0" rx="72" ry="24" fill="#f4e9ee"/>
+      <ellipse cx="-92" cy="-5" rx="30" ry="18" fill="#f4e9ee"/>
+      <path d="M70 0 C115 5 135 25 160 50"/>
+      <path d="M-35 5 L-75 50 L-100 72"/>
+      <path d="M35 5 L78 48 L108 66"/>
+      <path d="M-100 72 L-132 68" stroke-width="3"/>
+      <path d="M108 66 L76 58" stroke-width="3"/>
+      <path d="M-75 50 L-58 54" stroke="#8a3e5e" stroke-width="3" stroke-dasharray="5 5"/>
+      <path d="M78 48 L60 54" stroke="#8a3e5e" stroke-width="3" stroke-dasharray="5 5"/>
+    </g>
+    <path d="M525 592 H895" stroke="#8d98a5" stroke-width="2"/>
+
+    <text x="715" y="617" text-anchor="middle" font-size="13" fill="#555">конечности не под корпусом, а выходят в стороны</text>
+    <text x="715" y="636" text-anchor="middle" font-size="13" fill="#555">движение волной, тело низко к земле</text>
+    <text x="715" y="668" text-anchor="middle" font-size="13" font-weight="bold" fill="#8a3e5e">силуэт широкий и «распластанный»</text>
+  </g>
+</svg>

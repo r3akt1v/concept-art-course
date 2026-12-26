@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="Arial, sans-serif">
+  <rect width="900" height="500" fill="#f7f5f2"/>
+  <text x="450" y="32" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Комната в перспективе с одной точкой схода</text>
+
+  <!-- горизонт -->
+  <line x1="40" y1="150" x2="860" y2="150" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="8 5"/>
+
+  <!-- потолок -->
+  <polygon points="242,70 658,70 580,100 320,100" fill="#dfe9f2" stroke="#333" stroke-width="1.5"/>
+  <!-- задняя стена -->
+  <rect x="320" y="100" width="260" height="200" fill="#f0ebe0" stroke="#333" stroke-width="2"/>
+  <!-- левая стена -->
+  <polygon points="242,70 320,100 320,300 181.3,460 60,460 60,70" fill="#e8e2d5" stroke="#333" stroke-width="1.5"/>
+  <!-- правая стена -->
+  <polygon points="658,70 580,100 580,300 718.7,460 840,460 840,70" fill="#e8e2d5" stroke="#333" stroke-width="1.5"/>
+  <!-- пол -->
+  <polygon points="320,300 580,300 718.7,460 181.3,460" fill="#d8cfbc" stroke="#333" stroke-width="1.5"/>
+
+  <!-- плитка пола: горизонтальные ряды (проективно правильные промежутки) -->
+  <g stroke="#8a7f68" stroke-width="1">
+    <line x1="305" y1="317.3" x2="595" y2="317.3"/>
+    <line x1="286.2" y1="339" x2="613.8" y2="339"/>
+    <line x1="261.7" y1="367.3" x2="638.3" y2="367.3"/>
+    <line x1="228.6" y1="405.5" x2="671.4" y2="405.5"/>
+  </g>
+  <!-- плитка пола: линии в глубину — все в VP -->
+  <g stroke="#8a7f68" stroke-width="1">
+    <line x1="181.3" y1="460" x2="320" y2="300"/>
+    <line x1="270.9" y1="460" x2="363.3" y2="300"/>
+    <line x1="360.4" y1="460" x2="406.7" y2="300"/>
+    <line x1="450" y1="460" x2="450" y2="300"/>
+    <line x1="539.6" y1="460" x2="493.3" y2="300"/>
+    <line x1="629.1" y1="460" x2="536.7" y2="300"/>
+    <line x1="718.7" y1="460" x2="580" y2="300"/>
+  </g>
+
+  <!-- дверь на задней стене -->
+  <rect x="488" y="168" width="72" height="132" fill="#7c9a82" stroke="#333" stroke-width="2"/>
+  <rect x="496" y="178" width="56" height="52" fill="#91ac96" stroke="#333" stroke-width="1"/>
+  <rect x="496" y="240" width="56" height="52" fill="#91ac96" stroke="#333" stroke-width="1"/>
+  <circle cx="552" cy="238" r="3" fill="#333"/>
+
+  <!-- окно на левой стене — горизонтальные рёбра идут к VP(450,150) -->
+  <polygon points="120,170 246,162.4 246,242.7 120,300" fill="#bcd3e8" stroke="#333" stroke-width="2"/>
+  <line x1="120" y1="235" x2="246" y2="202.5" stroke="#333" stroke-width="1.5"/>
+  <line x1="183" y1="166.2" x2="183" y2="271.4" stroke="#333" stroke-width="1.5"/>
+
+  <!-- коробка-мебель на полу (рёбра глубины — к VP, задняя грань = 0.75 передней) -->
+  <polygon points="520,340 620,340 577.5,292.5 502.5,292.5" fill="#dac9a8" stroke="#333" stroke-width="2"/>
+  <polygon points="520,340 502.5,292.5 502.5,322.5 520,380" fill="#b09a72" stroke="#333" stroke-width="2"/>
+  <polygon points="520,340 620,340 620,380 520,380" fill="#c9b48f" stroke="#333" stroke-width="2"/>
+
+  <!-- горизонт и VP поверх задней стены: точка схода видна внутри комнаты -->
+  <line x1="320" y1="150" x2="580" y2="150" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <circle cx="450" cy="150" r="4.5" fill="#c0392b"/>
+  <text x="340" y="143" font-size="11" fill="#c0392b">линия горизонта пересекает комнату на уровне твоих глаз</text>
+
+  <!-- подписи -->
+  <text x="450" y="486" text-anchor="middle" font-size="13" fill="#555">пол, потолок, окно и даже коробка — все линии глубины сходятся в одной точке VP</text>
+  <text x="700" y="120" font-size="12" fill="#333">задняя стена — просто прямоугольник,</text>
+  <text x="700" y="136" font-size="12" fill="#333">она параллельна нам</text>
+  <text x="96" y="96" font-size="12" fill="#333">потолок</text>
+</svg>

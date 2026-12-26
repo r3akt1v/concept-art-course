@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="Arial, sans-serif">
+  <rect width="900" height="470" fill="#f7f5f2"/>
+  <text x="450" y="32" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Фигуры в пространстве и ракурсное сокращение</text>
+
+  <!-- ЛЕВАЯ ЧАСТЬ: фигуры на разной глубине -->
+  <text x="230" y="62" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Один горизонт — для всех</text>
+  <line x1="40" y1="120" x2="470" y2="120" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="60" y="113" font-size="12" fill="#c0392b">горизонт</text>
+  <!-- земля -->
+  <polygon points="40,440 470,440 380,150 130,150" fill="#e8e2d5"/>
+  <line x1="40" y1="440" x2="130" y2="150" stroke="#bbb"/>
+  <line x1="470" y1="440" x2="380" y2="150" stroke="#bbb"/>
+
+  <!-- фигура ближняя: глаза на 120 (горизонт проходит через голову), ноги на 396 -->
+  <g stroke="#333" stroke-linecap="round">
+    <circle cx="140" cy="134" r="24" fill="#f0d5c8" stroke-width="2"/>
+    <path d="M140 158 L140 290 M140 186 L108 238 M140 186 L172 238 M140 290 L120 392 M140 290 L160 392" stroke-width="6" fill="none"/>
+    <line x1="128" y1="120" x2="152" y2="120" stroke="#c0392b" stroke-width="2.5"/>
+  </g>
+  <!-- фигура средняя: ноги на 280 -->
+  <g stroke="#333" stroke-linecap="round">
+    <circle cx="290" cy="128" r="14" fill="#f0d5c8" stroke-width="1.8"/>
+    <path d="M290 142 L290 212 M290 158 L272 188 M290 158 L308 188 M290 212 L279 276 M290 212 L301 276" stroke-width="4" fill="none"/>
+    <line x1="282" y1="120" x2="298" y2="120" stroke="#c0392b" stroke-width="2"/>
+  </g>
+  <!-- фигура дальняя: ноги на 210 -->
+  <g stroke="#333" stroke-linecap="round">
+    <circle cx="400" cy="125" r="9" fill="#f0d5c8" stroke-width="1.5"/>
+    <path d="M400 134 L400 174 M400 144 L390 161 M400 144 L410 161 M400 174 L394 206 M400 174 L406 206" stroke-width="3" fill="none"/>
+    <line x1="394" y1="120" x2="406" y2="120" stroke="#c0392b" stroke-width="2"/>
+  </g>
+  <text x="230" y="460" text-anchor="middle" font-size="12" fill="#555">красные чёрточки — глаза: у всех на горизонте. Меняется только масштаб</text>
+
+  <!-- разделитель -->
+  <line x1="500" y1="55" x2="500" y2="440" stroke="#ccc"/>
+
+  <!-- ПРАВАЯ ЧАСТЬ: сокращение -->
+  <text x="700" y="62" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Сокращение (foreshortening)</text>
+
+  <!-- рука в сторону -->
+  <text x="640" y="96" font-size="13" fill="#333">рука в сторону — вся длина видна:</text>
+  <g stroke="#333" stroke-width="2" fill="#dfe9f2">
+    <rect x="545" y="110" width="70" height="24" rx="12"/>
+    <rect x="610" y="110" width="60" height="20" rx="10"/>
+    <ellipse cx="682" cy="120" rx="12" ry="10"/>
+  </g>
+  <!-- рука на зрителя -->
+  <text x="640" y="176" font-size="13" fill="#333">рука на зрителя — длина спряталась:</text>
+  <g stroke="#333" stroke-width="2" fill="#dfe9f2">
+    <ellipse cx="580" cy="225" rx="40" ry="34"/>
+    <ellipse cx="580" cy="225" rx="27" ry="22" fill="#cdd9e6"/>
+    <ellipse cx="580" cy="225" rx="14" ry="11" fill="#b9c8d8"/>
+  </g>
+  <text x="640" y="220" font-size="12" fill="#555">цилиндры превратились</text>
+  <text x="640" y="236" font-size="12" fill="#555">в кольца-эллипсы,</text>
+  <text x="640" y="252" font-size="12" fill="#555">перекрывая друг друга</text>
+
+  <rect x="530" y="290" width="330" height="110" rx="10" fill="#fff" stroke="#bbb"/>
+  <text x="695" y="314" text-anchor="middle" font-size="13" font-weight="bold" fill="#222">Как рисовать сокращение</text>
+  <text x="545" y="338" font-size="12" fill="#444">1. не «удлиняй» конечность по привычке —</text>
+  <text x="545" y="355" font-size="12" fill="#444">   длина уходит в глубину</text>
+  <text x="545" y="372" font-size="12" fill="#444">2. строй эллипсы сечений — они покажут,</text>
+  <text x="545" y="389" font-size="12" fill="#444">   куда смотрит цилиндр руки/ноги</text>
+
+  <text x="700" y="424" text-anchor="middle" font-size="12" fill="#555">вспомни 3.jpg: бедро к зрителю должно</text>
+  <text x="700" y="440" text-anchor="middle" font-size="12" fill="#555">стать короче и перекрыть само себя</text>
+</svg>

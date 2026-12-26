@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440">
+  <rect width="900" height="440" fill="#f7f5f2"/>
+  <text x="450" y="38" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#222" text-anchor="middle">Две семьи тонов: свет и тень не должны смешиваться</text>
+
+  <defs>
+    <clipPath id="s1"><circle cx="165" cy="185" r="55"/></clipPath>
+    <clipPath id="s2"><circle cx="450" cy="185" r="55"/></clipPath>
+    <clipPath id="s3"><circle cx="735" cy="185" r="55"/></clipPath>
+    <linearGradient id="vstrip" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#888888"/>
+      <stop offset="100%" stop-color="#111111"/>
+    </linearGradient>
+  </defs>
+
+  <!-- панель 1: два тона -->
+  <rect x="30" y="60" width="270" height="270" rx="10" fill="#ffffff" stroke="#d8d4cc"/>
+  <line x1="50" y1="245" x2="280" y2="245" stroke="#ddd" stroke-width="1"/>
+  <ellipse cx="190" cy="246" rx="60" ry="9" fill="#4a4a4a" opacity="0.6"/>
+  <g clip-path="url(#s1)">
+    <circle cx="165" cy="185" r="55" fill="#e9e9e9"/>
+    <path d="M 132 225 L 198 145 L 313 241 L 247 321 Z" fill="#5c5c5c"/>
+  </g>
+  <circle cx="165" cy="185" r="55" fill="none" stroke="#999" stroke-width="1"/>
+  <text x="165" y="280" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e7d4f" text-anchor="middle">✓ всего 2 тона</text>
+  <text x="165" y="297" font-family="Arial, sans-serif" font-size="11.5" fill="#555" text-anchor="middle">средний свет + средняя тень —</text>
+  <text x="165" y="311" font-family="Arial, sans-serif" font-size="11.5" fill="#555" text-anchor="middle">а объём уже читается!</text>
+
+  <!-- панель 2: правильные полутона -->
+  <rect x="315" y="60" width="270" height="270" rx="10" fill="#ffffff" stroke="#d8d4cc"/>
+  <line x1="335" y1="245" x2="565" y2="245" stroke="#ddd" stroke-width="1"/>
+  <ellipse cx="475" cy="246" rx="60" ry="9" fill="#4a4a4a" opacity="0.6"/>
+  <g clip-path="url(#s2)">
+    <circle cx="450" cy="185" r="55" fill="#e9e9e9"/>
+    <path d="M 408 217 L 474 137 L 483 145 L 417 225 Z" fill="#b5b5b5"/>
+    <path d="M 417 225 L 483 145 L 598 241 L 532 321 Z" fill="#5c5c5c"/>
+    <path d="M 417 225 L 483 145 L 491 151 L 425 231 Z" fill="#3a3a3a"/>
+  </g>
+  <circle cx="450" cy="185" r="55" fill="none" stroke="#999" stroke-width="1"/>
+  <text x="450" y="280" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e7d4f" text-anchor="middle">✓ полутон внутри семьи света</text>
+  <text x="450" y="297" font-family="Arial, sans-serif" font-size="11.5" fill="#555" text-anchor="middle">полутон темнее света, но остаётся</text>
+  <text x="450" y="311" font-family="Arial, sans-serif" font-size="11.5" fill="#555" text-anchor="middle">заметно светлее любой тени</text>
+
+  <!-- панель 3: ошибка -->
+  <rect x="600" y="60" width="270" height="270" rx="10" fill="#ffffff" stroke="#d8d4cc"/>
+  <line x1="620" y1="245" x2="850" y2="245" stroke="#ddd" stroke-width="1"/>
+  <ellipse cx="760" cy="246" rx="60" ry="9" fill="#4a4a4a" opacity="0.6"/>
+  <g clip-path="url(#s3)">
+    <circle cx="735" cy="185" r="55" fill="#e9e9e9"/>
+    <path d="M 693 217 L 759 137 L 768 145 L 702 225 Z" fill="#4a4a4a"/>
+    <path d="M 702 225 L 768 145 L 883 241 L 817 321 Z" fill="#5c5c5c"/>
+    <g clip-path="url(#farS)">
+      <circle cx="735" cy="185" r="46" fill="none" stroke="#d8d8d8" stroke-width="9"/>
+    </g>
+  </g>
+  <circle cx="735" cy="185" r="55" fill="none" stroke="#999" stroke-width="1"/>
+  <text x="735" y="280" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#c0392b" text-anchor="middle">✗ семьи перемешались</text>
+  <text x="735" y="297" font-family="Arial, sans-serif" font-size="11.5" fill="#555" text-anchor="middle">полутон провалился в тень, рефлекс</text>
+  <text x="735" y="311" font-family="Arial, sans-serif" font-size="11.5" fill="#555" text-anchor="middle">засветил — форма развалилась</text>
+
+  <defs>
+    <clipPath id="farS"><path d="M 721 241 L 787 161 L 902 257 L 836 337 Z"/></clipPath>
+  </defs>
+
+  <!-- нижняя шкала семей -->
+  <rect x="30" y="344" width="840" height="82" rx="10" fill="#ffffff" stroke="#d8d4cc"/>
+  <rect x="100" y="372" width="700" height="20" fill="url(#vstrip)" stroke="#999" stroke-width="0.5"/>
+  <path d="M 100 366 L 100 358 L 430 358 L 430 366" stroke="#1e7d4f" stroke-width="2" fill="none"/>
+  <text x="265" y="353" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1e7d4f" text-anchor="middle">семья СВЕТА: свет, полутона, блики</text>
+  <path d="M 470 398 L 470 406 L 800 406 L 800 398" stroke="#1e7d4f" stroke-width="2" fill="none"/>
+  <text x="635" y="421" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1e7d4f" text-anchor="middle">семья ТЕНИ: тень, рефлексы</text>
+  <path d="M 437 352 L 463 352 L 463 412 L 437 412" stroke="#c0392b" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+  <text x="450" y="344" font-family="Arial, sans-serif" font-size="11" fill="#c0392b" text-anchor="middle">граница</text>
+</svg>

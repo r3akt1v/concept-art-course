@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" font-family="Arial, sans-serif">
+  <rect width="760" height="450" fill="#f7f5f2"/>
+  <text x="380" y="30" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">Баланс: вертикаль из центра тяжести должна попадать в опору</text>
+
+  <!-- поза 1: на двух ногах -->
+  <g transform="translate(45,60)">
+    <ellipse cx="60" cy="16" rx="11" ry="13" fill="none" stroke="#333" stroke-width="1.8"/>
+    <path d="M48,32 C44,58 46,78 54,88 L68,88 C76,78 78,58 74,32 Z" fill="#dfe8f2" stroke="#333" stroke-width="1.5"/>
+    <path d="M52,90 C48,100 48,110 52,116 L70,116 C74,110 74,100 70,90 Z" fill="#f2e3d5" stroke="#333" stroke-width="1.5"/>
+    <circle cx="61" cy="102" r="4" fill="#c0392b"/>
+    <line x1="61" y1="30" x2="61" y2="185" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="6,4"/>
+    <path d="M54,116 C50,140 50,162 52,182" stroke="#333" stroke-width="2" fill="none"/>
+    <path d="M68,116 C72,140 72,162 70,182" stroke="#333" stroke-width="2" fill="none"/>
+    <ellipse cx="52" cy="185" rx="10" ry="4" fill="#333"/>
+    <ellipse cx="70" cy="185" rx="10" ry="4" fill="#333"/>
+    <polygon points="61,187 56,196 66,196" fill="#c0392b"/>
+    <text x="60" y="212" font-size="11" text-anchor="middle" fill="#333" font-weight="bold">Две ноги: вертикаль</text>
+    <text x="60" y="226" font-size="11" text-anchor="middle" fill="#333">между стопами</text>
+  </g>
+
+  <!-- поза 2: на одной ноге -->
+  <g transform="translate(200,60)">
+    <ellipse cx="62" cy="16" rx="11" ry="13" fill="none" stroke="#333" stroke-width="1.8"/>
+    <path d="M50,32 C46,58 48,78 56,88 L70,88 C78,78 80,58 76,32 Z" fill="#dfe8f2" stroke="#333" stroke-width="1.5" transform="rotate(4 63 60)"/>
+    <path d="M54,90 C50,100 50,110 54,116 L72,116 C76,110 76,100 72,90 Z" fill="#f2e3d5" stroke="#333" stroke-width="1.5" transform="rotate(-5 63 103)"/>
+    <circle cx="63" cy="102" r="4" fill="#c0392b"/>
+    <line x1="63" y1="30" x2="63" y2="185" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="6,4"/>
+    <path d="M56,116 C56,140 58,162 60,182" stroke="#333" stroke-width="2" fill="none"/>
+    <path d="M72,116 C84,128 88,144 84,160" stroke="#333" stroke-width="2" fill="none"/>
+    <ellipse cx="62" cy="185" rx="10" ry="4" fill="#333"/>
+    <polygon points="63,187 58,196 68,196" fill="#c0392b"/>
+    <text x="65" y="212" font-size="11" text-anchor="middle" fill="#333" font-weight="bold">Одна нога: вертикаль</text>
+    <text x="65" y="226" font-size="11" text-anchor="middle" fill="#333">строго в опорную стопу</text>
+    <text x="65" y="242" font-size="10" text-anchor="middle" fill="#777">расслабленная нога согнута</text>
+  </g>
+
+  <!-- поза 3: бег — падение -->
+  <g transform="translate(365,60)">
+    <ellipse cx="80" cy="18" rx="11" ry="13" fill="none" stroke="#333" stroke-width="1.8"/>
+    <path d="M64,34 C58,58 60,78 68,90 L84,88 C92,76 94,56 90,32 Z" fill="#dfe8f2" stroke="#333" stroke-width="1.5" transform="rotate(14 76 60)"/>
+    <circle cx="72" cy="98" r="4" fill="#c0392b"/>
+    <line x1="72" y1="34" x2="72" y2="185" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="6,4"/>
+    <path d="M68,90 C60,100 56,112 58,124 L76,124 C80,114 82,102 80,92 Z" fill="#f2e3d5" stroke="#333" stroke-width="1.5"/>
+    <path d="M62,124 C48,140 44,158 48,176" stroke="#333" stroke-width="2" fill="none"/>
+    <path d="M76,124 C96,132 108,146 110,164" stroke="#333" stroke-width="2" fill="none"/>
+    <ellipse cx="50" cy="182" rx="10" ry="4" fill="#333"/>
+    <text x="80" y="212" font-size="11" text-anchor="middle" fill="#333" font-weight="bold">Бег: вертикаль ВНЕ опоры —</text>
+    <text x="80" y="226" font-size="11" text-anchor="middle" fill="#333">тело падает, шаг его ловит</text>
+    <text x="80" y="242" font-size="10" text-anchor="middle" fill="#777">поэтому бег читается динамично</text>
+  </g>
+
+  <!-- поза 4: сидя -->
+  <g transform="translate(560,60)">
+    <ellipse cx="70" cy="16" rx="11" ry="13" fill="none" stroke="#333" stroke-width="1.8"/>
+    <path d="M60,32 C54,54 56,72 64,82 L78,80 C86,70 88,52 84,30 Z" fill="#dfe8f2" stroke="#333" stroke-width="1.5" transform="rotate(10 72 56)"/>
+    <circle cx="72" cy="92" r="4" fill="#c0392b"/>
+    <line x1="72" y1="34" x2="72" y2="185" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="6,4"/>
+    <path d="M60,84 C54,94 54,104 60,110 L84,110 C90,104 90,94 84,86 Z" fill="#f2e3d5" stroke="#333" stroke-width="1.5"/>
+    <path d="M62,110 C50,116 44,126 46,138" stroke="#333" stroke-width="2" fill="none"/>
+    <path d="M82,110 C94,114 100,124 98,136" stroke="#333" stroke-width="2" fill="none"/>
+    <path d="M46,138 C52,156 62,168 76,172" stroke="#333" stroke-width="2" fill="none"/>
+    <path d="M98,136 C96,152 90,164 78,170" stroke="#333" stroke-width="2" fill="none"/>
+    <!-- сиденье -->
+    <rect x="46" y="176" width="70" height="10" rx="2" fill="#c9b18f" stroke="#333"/>
+    <polygon points="72,178 67,187 77,187" fill="#c0392b"/>
+    <text x="80" y="212" font-size="11" text-anchor="middle" fill="#333" font-weight="bold">Сидя: вес на седалище,</text>
+    <text x="80" y="226" font-size="11" text-anchor="middle" fill="#333">вертикаль в зону сиденья</text>
+    <text x="80" y="242" font-size="10" text-anchor="middle" fill="#777">бёдра чуть сплющены у опоры</text>
+  </g>
+
+  <!-- нижняя часть: как показать вес -->
+  <rect x="60" y="268" width="640" height="112" rx="8" fill="#fff" stroke="#999"/>
+  <text x="76" y="294" font-size="14" font-weight="bold" fill="#222">Вес показывается тремя вещами:</text>
+  <g font-size="12.5" fill="#333">
+    <text x="76" y="318">1. Опорная конечность прямая и напряжена, свободная — расслаблена и согнута.</text>
+    <text x="76" y="340">2. Ткани у опоры сплющиваются: стопа на полу, бедро на сиденье, ладонь на столе.</text>
+    <text x="76" y="362">3. Контактная тень под точкой опоры — без неё фигура «парит» даже при правильной анатомии.</text>
+  </g>
+
+  <rect x="60" y="396" width="640" height="40" rx="6" fill="#eef3e8" stroke="#8aa87f"/>
+  <text x="380" y="414" text-anchor="middle" font-size="12.5" fill="#2c3e22">Проверка любой позы за 3 секунды: мысленно опусти отвес из середины живота.</text>
+  <text x="380" y="430" text-anchor="middle" font-size="12.5" fill="#2c3e22">Не попал в опору — фигура падает, и зритель это чувствует, даже не зная почему.</text>
+</svg>

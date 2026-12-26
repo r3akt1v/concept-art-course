@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="Arial, sans-serif">
+  <rect width="960" height="620" fill="#f7f5f2"/>
+  <text x="480" y="36" text-anchor="middle" font-size="26" font-weight="bold" fill="#222">Милое → жуткое: управляемый спектр</text>
+  <text x="480" y="62" text-anchor="middle" font-size="15" fill="#555">Один и тот же мотив лягушки можно сделать талисманом, тревожным существом или монстром</text>
+
+  <!-- slider -->
+  <line x1="135" y1="100" x2="825" y2="100" stroke="#8d98a5" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="135" cy="100" r="10" fill="#70a95f"/>
+  <circle cx="480" cy="100" r="10" fill="#c5a54d"/>
+  <circle cx="825" cy="100" r="10" fill="#9a2f3d"/>
+  <text x="135" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#4e8444">мило</text>
+  <text x="480" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#826719">тревожно</text>
+  <text x="825" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#8a2d38">жутко</text>
+
+  <!-- cute frog -->
+  <g>
+    <rect x="45" y="135" width="260" height="280" rx="14" fill="#eaf6ef" stroke="#88be92" stroke-width="2"/>
+    <text x="175" y="162" text-anchor="middle" font-size="18" font-weight="bold" fill="#2e7d45">МАСКОТ</text>
+    <g transform="translate(75,190)">
+      <ellipse cx="100" cy="120" rx="70" ry="58" fill="#79b96a"/>
+      <circle cx="70" cy="55" r="22" fill="#79b96a"/>
+      <circle cx="130" cy="55" r="22" fill="#79b96a"/>
+      <circle cx="70" cy="55" r="11" fill="#fff"/>
+      <circle cx="130" cy="55" r="11" fill="#fff"/>
+      <circle cx="70" cy="56" r="5" fill="#222"/>
+      <circle cx="130" cy="56" r="5" fill="#222"/>
+      <path d="M75 130 Q100 148 125 130" stroke="#2b5230" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="55" cy="115" r="8" fill="#f0a5aa" opacity="0.8"/>
+      <circle cx="145" cy="115" r="8" fill="#f0a5aa" opacity="0.8"/>
+      <ellipse cx="45" cy="178" rx="25" ry="8" fill="#79b96a"/>
+      <ellipse cx="155" cy="178" rx="25" ry="8" fill="#79b96a"/>
+    </g>
+    <text x="65" y="392" font-size="13" fill="#2e7d45">• большие блестящие глаза</text>
+    <text x="65" y="410" font-size="13" fill="#2e7d45">• округлость, симметрия</text>
+  </g>
+
+  <!-- uncanny frog -->
+  <g>
+    <rect x="350" y="135" width="260" height="280" rx="14" fill="#fff4d6" stroke="#e0b84a" stroke-width="2"/>
+    <text x="480" y="162" text-anchor="middle" font-size="18" font-weight="bold" fill="#7a5a00">ЗНАКОМОЕ, НО НЕ ТО</text>
+    <g transform="translate(380,190)">
+      <ellipse cx="100" cy="122" rx="70" ry="62" fill="#8ea15a"/>
+      <circle cx="67" cy="50" r="18" fill="#8ea15a"/>
+      <circle cx="136" cy="58" r="25" fill="#8ea15a"/>
+      <circle cx="67" cy="50" r="9" fill="#eee9d2"/>
+      <circle cx="136" cy="58" r="14" fill="#eee9d2"/>
+      <circle cx="69" cy="51" r="3" fill="#222"/>
+      <circle cx="136" cy="58" r="8" fill="#222"/>
+      <path d="M72 128 L128 128" stroke="#2b3522" stroke-width="5" stroke-linecap="round"/>
+      <path d="M80 128 L84 138 M96 128 L99 139 M113 128 L110 138" stroke="#eee9d2" stroke-width="3"/>
+      <path d="M50 175 L32 198 M150 175 L168 198" stroke="#8ea15a" stroke-width="9" stroke-linecap="round"/>
+      <path d="M32 198 L18 195 M168 198 L182 195" stroke="#8ea15a" stroke-width="5"/>
+    </g>
+    <text x="370" y="392" font-size="13" fill="#7a5a00">• лёгкая асимметрия</text>
+    <text x="370" y="410" font-size="13" fill="#7a5a00">• слишком человеческий взгляд</text>
+  </g>
+
+  <!-- creepy frog -->
+  <g>
+    <rect x="655" y="135" width="260" height="280" rx="14" fill="#fbeaea" stroke="#d68b8b" stroke-width="2"/>
+    <text x="785" y="162" text-anchor="middle" font-size="18" font-weight="bold" fill="#8a2d38">СУЩЕСТВО</text>
+    <g transform="translate(685,188)">
+      <ellipse cx="100" cy="130" rx="74" ry="66" fill="#59624c"/>
+      <circle cx="62" cy="52" r="13" fill="#59624c"/>
+      <circle cx="140" cy="48" r="27" fill="#59624c"/>
+      <circle cx="62" cy="52" r="6" fill="#d8d2a6"/>
+      <circle cx="140" cy="48" r="17" fill="#d8d2a6"/>
+      <circle cx="140" cy="48" r="9" fill="#111"/>
+      <path d="M52 128 Q100 105 150 126 Q125 155 96 153 Q68 151 52 128 Z" fill="#1e1b1b"/>
+      <path d="M67 128 L72 145 L78 128 M88 124 L91 145 L99 123 M113 124 L110 145 L121 126 M136 126 L130 143 L144 130" stroke="#e6dfc8" stroke-width="3" fill="none"/>
+      <path d="M45 184 L20 210 M155 184 L180 210" stroke="#59624c" stroke-width="10" stroke-linecap="round"/>
+      <path d="M20 210 L6 214 M180 210 L194 214" stroke="#59624c" stroke-width="5"/>
+      <circle cx="92" cy="76" r="3" fill="#d8d2a6"/>
+      <circle cx="104" cy="72" r="3" fill="#d8d2a6"/>
+    </g>
+    <text x="675" y="392" font-size="13" fill="#8a2d38">• сильная асимметрия</text>
+    <text x="675" y="410" font-size="13" fill="#8a2d38">• пасть, зубы, тусклая кожа</text>
+  </g>
+
+  <!-- controls -->
+  <rect x="80" y="445" width="800" height="135" rx="14" fill="#fff" stroke="#d8d0c8" stroke-width="2"/>
+  <text x="110" y="475" font-size="18" font-weight="bold" fill="#222">Что сдвигает существо в сторону жути</text>
+  <text x="110" y="503" font-size="14" fill="#444">Глаза: меньше бликов, слишком человеческий взгляд, разный размер, неправильное количество.</text>
+  <text x="110" y="527" font-size="14" fill="#444">Рот: слишком широкий, зубы не похожи на зубы животного-основы, неподвижная улыбка.</text>
+  <text x="110" y="551" font-size="14" fill="#444">Тело: асимметрия, суставы не туда, кожа вялая/слишком гладкая, длинные пальцы.</text>
+  <text x="480" y="575" font-size="13" fill="#777" text-anchor="middle">Самое жуткое часто не «монстр», а почти милый предмет, с которым что-то не так.</text>
+</svg>

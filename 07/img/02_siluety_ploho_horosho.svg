@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Arial, sans-serif">
+  <rect x="0" y="0" width="960" height="560" fill="#fbfaf7"/>
+  <text x="480" y="38" text-anchor="middle" font-size="26" font-weight="bold" fill="#222">Силуэт: плохо vs хорошо</text>
+  <text x="480" y="64" text-anchor="middle" font-size="15" fill="#555">Залей персонажа одним чёрным цветом. Если без деталей не понятно, кто это, силуэт слабый</text>
+
+  <!-- ПЛОХО -->
+  <rect x="30" y="85" width="430" height="400" rx="16" fill="#fdecec" stroke="#e0a0a0" stroke-width="2"/>
+  <text x="245" y="118" text-anchor="middle" font-size="22" font-weight="bold" fill="#b33a3a">ПЛОХО</text>
+  <g fill="#222" transform="translate(-90,0)">
+    <circle cx="245" cy="170" r="32"/>
+    <rect x="208" y="200" width="74" height="120" rx="12"/>
+    <rect x="190" y="208" width="20" height="105" rx="8"/>
+    <rect x="280" y="208" width="20" height="105" rx="8"/>
+    <rect x="215" y="318" width="27" height="110" rx="6"/>
+    <rect x="248" y="318" width="27" height="110" rx="6"/>
+  </g>
+  <text x="230" y="185" font-size="13" fill="#b33a3a">• стоит ровно, анфас</text>
+  <text x="230" y="210" font-size="13" fill="#b33a3a">• руки прилипли к телу</text>
+  <text x="230" y="235" font-size="13" fill="#b33a3a">• нет «дырок» (негативного</text>
+  <text x="240" y="252" font-size="13" fill="#b33a3a">пространства)</text>
+  <text x="230" y="277" font-size="13" fill="#b33a3a">• костюм и тесак нарисованы</text>
+  <text x="240" y="294" font-size="13" fill="#b33a3a">ВНУТРИ контура и пропали</text>
+  <text x="230" y="319" font-size="13" fill="#b33a3a">• симметрично = скучно</text>
+  <text x="245" y="465" text-anchor="middle" font-size="15" font-weight="bold" fill="#333">«Это… какой-то человек?»</text>
+
+  <!-- ХОРОШО -->
+  <rect x="500" y="85" width="430" height="400" rx="16" fill="#e9f6ec" stroke="#93c9a0" stroke-width="2"/>
+  <text x="715" y="118" text-anchor="middle" font-size="22" font-weight="bold" fill="#2f7d45">ХОРОШО</text>
+  <g fill="#222" transform="translate(0,50) scale(0.9)">
+    <!-- капюшон с ушками -->
+    <circle cx="660" cy="175" r="34"/>
+    <polygon points="634,152 628,120 654,142"/>
+    <polygon points="672,142 690,118 690,152"/>
+    <!-- торс худи наклонён -->
+    <polygon points="628,205 700,200 715,300 618,312"/>
+    <!-- рука вверх с тесаком -->
+    <polygon points="695,208 712,200 752,160 742,148"/>
+    <g transform="translate(0,45)">
+      <rect x="746" y="120" width="12" height="40" rx="3" transform="rotate(25 752 140)"/>
+    </g>
+    <polygon points="760,70 838,48 852,100 776,124" transform="translate(-18,50)"/>
+    <!-- вторая рука, отставлена -->
+    <polygon points="628,212 612,218 585,285 600,290"/>
+    <circle cx="590" cy="292" r="9"/>
+    <!-- брелок на пальце -->
+    <line x1="590" y1="300" x2="590" y2="322" stroke="#222" stroke-width="3"/>
+    <ellipse cx="590" cy="334" rx="14" ry="11"/>
+    <circle cx="583" cy="324" r="5"/>
+    <circle cx="597" cy="324" r="5"/>
+    <!-- ноги в шаге -->
+    <polygon points="625,305 660,305 640,400 622,440 608,436 622,398"/>
+    <polygon points="665,302 705,298 735,390 760,432 742,440 712,395"/>
+    <!-- хвостик-завиток -->
+    <path d="M618 290 q-22 6 -16 22 q6 12 -10 14" fill="none" stroke="#222" stroke-width="5"/>
+  </g>
+  <text x="780" y="180" font-size="13" fill="#2f7d45">✓ огромный тесак =</text>
+  <text x="792" y="197" font-size="13" fill="#2f7d45">главная деталь</text>
+  <text x="780" y="225" font-size="13" fill="#2f7d45">✓ ушки худи читаются</text>
+  <text x="780" y="250" font-size="13" fill="#2f7d45">✓ руки и ноги отделены,</text>
+  <text x="792" y="267" font-size="13" fill="#2f7d45">видны «дырки»</text>
+  <text x="780" y="292" font-size="13" fill="#2f7d45">✓ асимметрия и поза</text>
+  <text x="780" y="317" font-size="13" fill="#2f7d45">✓ брелок-лягушка =</text>
+  <text x="792" y="334" font-size="13" fill="#2f7d45">милый акцент</text>
+  <text x="715" y="465" text-anchor="middle" font-size="15" font-weight="bold" fill="#333">«О, это девочка-свинка с тесаком!»</text>
+
+  <text x="480" y="525" text-anchor="middle" font-size="15" fill="#444">Подход Riot: одна главная узнаваемая черта — у Сенны пушка, у Юми парящая кошка с книгой</text>
+</svg>

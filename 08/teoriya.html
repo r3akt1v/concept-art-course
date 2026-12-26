@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пропсы и оружие — Теория — Курс концепт-арта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf5f8; --card:#ffffff; --ink:#3a2a33; --ink2:#8d6f7e;
+  --teal:#e0578a; --violet:#a75fc0; --line:#f3dce5; --soft:#fae9f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+/* сайдбар */
+.sidebar{width:290px;flex-shrink:0;background:var(--card);border-right:1px solid var(--line);
+  height:100vh;position:sticky;top:0;overflow-y:auto;padding:18px 14px}
+.sidebar h1{font-size:17px;margin:4px 8px 14px;line-height:1.3}
+.sidebar h1 small{display:block;font-size:12px;color:var(--ink2);font-weight:400}
+.mod{margin-bottom:4px}
+.mod-head{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;
+  cursor:pointer;user-select:none;font-weight:600;font-size:14px}
+.mod-head:hover{background:var(--soft)}
+.mod-num{width:26px;height:26px;flex-shrink:0;border-radius:8px;background:var(--soft);
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2)}
+.mod.open .mod-num{background:var(--teal);color:#fff}
+.mod-bar{height:4px;border-radius:2px;background:var(--soft);margin:3px 8px 6px 42px;overflow:hidden}
+.mod-bar i{display:block;height:100%;width:0%;background:var(--teal);border-radius:2px;transition:width .3s}
+.mod-links{display:none;padding:0 0 6px 42px}
+.mod.open .mod-links{display:block}
+.mod-links a{display:block;padding:4px 8px;font-size:13.5px;color:var(--ink2);border-radius:8px}
+.mod-links a:hover{color:var(--ink);background:var(--soft);text-decoration:none}
+.mod-links a.active{color:var(--violet);font-weight:600;background:#f5e6f8}
+.home-link{display:block;padding:7px 8px;margin-bottom:8px;font-weight:700;font-size:14px;border-radius:10px;color:var(--ink)}
+.home-link:hover{background:var(--soft);text-decoration:none}
+/* контент */
+.content{flex:1;min-width:0;padding:28px 20px 80px}
+.page{max-width:780px;margin:0 auto}
+.crumb{font-size:13px;color:var(--ink2);margin-bottom:10px}
+.crumb a{color:var(--ink2)}
+h1.pagetitle{font-size:28px;line-height:1.25;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 30px;
+  box-shadow:0 1px 4px rgba(60,50,30,.05)}
+/* типографика контента */
+.card h1{font-size:24px;margin:26px 0 12px;line-height:1.3}
+.card h2{font-size:20px;margin:30px 0 10px;line-height:1.35;padding-bottom:6px;border-bottom:2px solid var(--soft)}
+.card h3{font-size:17px;margin:22px 0 8px}
+.card h4{font-size:15px;margin:18px 0 6px}
+.card p{margin:10px 0}
+.card img{max-width:100%;height:auto;border-radius:12px;margin:8px 0;background:#fff}
+.card blockquote{margin:14px 0;padding:12px 16px;border-left:4px solid var(--teal);
+  background:#eef7f5;border-radius:0 12px 12px 0;color:#8a3a5c}
+.card blockquote p{margin:4px 0}
+.card code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px;
+  font-family:'JetBrains Mono',Consolas,monospace}
+.card pre{background:#2e2a35;color:#e8e4f0;padding:14px 16px;border-radius:12px;overflow-x:auto}
+.card pre code{background:none;color:inherit;padding:0}
+.card table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+.card table thead{display:table-header-group}
+.card table.tablefix{display:table}
+.card th,.card td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.card th{background:var(--soft);font-weight:600}
+.card tr:nth-child(even) td{background:#fdf8fa}
+.card hr{border:none;border-top:2px solid var(--soft);margin:26px 0}
+.card ul,.card ol{padding-left:24px}
+.card li{margin:5px 0}
+/* чекбоксы */
+li.task{list-style:none;margin-left:-20px}
+li.task input[type=checkbox]{appearance:none;width:19px;height:19px;border:2px solid #dfb8c9;
+  border-radius:6px;vertical-align:-4px;margin-right:9px;cursor:pointer;position:relative;background:#fff;transition:all .15s}
+li.task input[type=checkbox]:checked{background:var(--teal);border-color:var(--teal)}
+li.task input[type=checkbox]:checked::after{content:'';position:absolute;left:5px;top:1.5px;
+  width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+li.task.done{color:var(--ink2)}
+li.task.done .tasktext{text-decoration:line-through;text-decoration-color:#d0a4b8}
+.progressline{display:flex;align-items:center;gap:10px;margin:14px 0;padding:10px 14px;
+  background:var(--soft);border-radius:12px;font-size:13.5px;color:var(--ink2)}
+.progressline .cnt{white-space:nowrap;min-width:44px}
+.progressline .bar{flex:1;height:6px;border-radius:3px;background:#f0d8e2;overflow:hidden}
+.progressline .bar i{display:block;height:100%;background:var(--teal);width:0%;transition:width .3s}
+/* навигация пред/след */
+.prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.prevnext a{flex:1;max-width:48%;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;font-size:14px;color:var(--ink)}
+.prevnext a:hover{border-color:var(--teal);text-decoration:none}
+.prevnext .lbl{font-size:12px;color:var(--ink2);display:block}
+.prevnext a.next{text-align:right}
+/* главная */
+.hero{background:linear-gradient(135deg,#c05fc5 0%,#e0578a 55%,#f082a8 100%);border-radius:20px;color:#fff;
+  padding:34px 30px;margin-bottom:24px}
+.hero h1{margin:0 0 8px;font-size:27px}
+.hero p{margin:4px 0;opacity:.92;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stats span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:99px;font-size:13px}
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:8px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+  display:flex;flex-direction:column;gap:6px;transition:all .15s;color:var(--ink)}
+.mcard:hover{border-color:var(--teal);box-shadow:0 3px 12px rgba(224,87,138,.15);text-decoration:none;transform:translateY(-2px)}
+.mcard .num{font-size:12px;color:var(--violet);font-weight:700}
+.mcard .ttl{font-weight:700;font-size:15.5px;line-height:1.3}
+.mcard .dsc{font-size:13px;color:var(--ink2);flex:1}
+.mcard .wks{font-size:12px;color:var(--teal);font-weight:600}
+.mcard .bar{height:5px;border-radius:3px;background:var(--soft);overflow:hidden}
+.mcard .bar i{display:block;height:100%;width:0%;background:var(--teal)}
+/* работы Шу в разборе */
+.workrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px}
+.worklink{display:block;flex:1 1 200px;max-width:340px}
+.workimg{width:100%;border-radius:12px;border:1px solid var(--line);display:block;
+  transition:transform .15s, box-shadow .15s}
+.worklink:hover .workimg{transform:scale(1.015);box-shadow:0 4px 14px rgba(60,50,30,.14)}
+/* гамбургер */
+.burger{display:none;position:fixed;top:12px;left:12px;z-index:60;width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;line-height:1;padding:9px}
+.overlay{display:none}
+@media (max-width:900px){
+  .burger{display:block}
+  .sidebar{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);transition:transform .25s;width:300px}
+  .sidebar.show{transform:none}
+  .overlay.show{display:block;position:fixed;inset:0;background:rgba(40,35,50,.35);z-index:40}
+  .content{padding:66px 14px 60px}
+  .card{padding:20px 18px}
+  h1.pagetitle{font-size:23px}
+  .card h1{font-size:21px}
+}
+@media print{.sidebar,.burger,.prevnext,.progressline{display:none}.content{padding:0}}
+</style>
+</head>
+<body data-page="08_teoriya">
+<button class="burger" onclick="burger()" aria-label="меню">☰</button>
+<div class="overlay" onclick="burger()"></div>
+<div class="layout">
+<nav class="sidebar">
+  <h1>Курс концепт-арта<small>от нуля до портфолио · 26 недель</small></h1>
+  <a class="home-link" href="../index.html">⌂ Главная</a>
+<div class="mod" data-pages="00_index 00_analiz 00_programmy 00_raspisanie 00_praktika_start 00_razminki 00_treker 00_resursy_obshie 00_glossary"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">00</span><span>Старт</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../00/index.html">★ Обзор</a><a href="../00/analiz.html">Разбор твоих работ</a><a href="../00/programmy.html">Программы</a><a href="../00/raspisanie.html">Расписание</a><a href="../00/praktika_start.html">Практика старта</a><a href="../00/razminki.html">Разминки</a><a href="../00/treker.html">Трекер прогресса</a><a href="../00/resursy_obshie.html">Ресурсы общие</a><a href="../00/glossary.html">Словарик</a></div></div>
+<div class="mod" data-pages="01_index 01_teoriya 01_praktika 01_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">01</span><span>Конструкция и формы</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../01/index.html">★ Обзор</a><a href="../01/teoriya.html">Теория</a><a href="../01/praktika.html">Практика</a><a href="../01/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="02_index 02_teoriya 02_praktika 02_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">02</span><span>Перспектива</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../02/index.html">★ Обзор</a><a href="../02/teoriya.html">Теория</a><a href="../02/praktika.html">Практика</a><a href="../02/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="03_index 03_teoriya 03_praktika 03_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">03</span><span>Тон и свет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../03/index.html">★ Обзор</a><a href="../03/teoriya.html">Теория</a><a href="../03/praktika.html">Практика</a><a href="../03/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="04_index 04_teoriya 04_praktika 04_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">04</span><span>Цвет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../04/index.html">★ Обзор</a><a href="../04/teoriya.html">Теория</a><a href="../04/praktika.html">Практика</a><a href="../04/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="05_index 05_teoriya 05_praktika 05_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">05</span><span>Анатомия и фигура</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../05/index.html">★ Обзор</a><a href="../05/teoriya.html">Теория</a><a href="../05/praktika.html">Практика</a><a href="../05/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="06_index 06_teoriya 06_praktika 06_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">06</span><span>Композиция</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../06/index.html">★ Обзор</a><a href="../06/teoriya.html">Теория</a><a href="../06/praktika.html">Практика</a><a href="../06/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="07_index 07_teoriya 07_praktika 07_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">07</span><span>Дизайн персонажей</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../07/index.html">★ Обзор</a><a href="../07/teoriya.html">Теория</a><a href="../07/praktika.html">Практика</a><a href="../07/resursy.html">Ресурсы</a></div></div>
+<div class="mod open" data-pages="08_index 08_teoriya 08_praktika 08_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">08</span><span>Пропсы и оружие</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="index.html">★ Обзор</a><a class="active" href="teoriya.html">Теория</a><a href="praktika.html">Практика</a><a href="resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="09_index 09_teoriya 09_praktika 09_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">09</span><span>Окружение</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../09/index.html">★ Обзор</a><a href="../09/teoriya.html">Теория</a><a href="../09/praktika.html">Практика</a><a href="../09/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="10_index 10_teoriya 10_praktika 10_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">10</span><span>Существа</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../10/index.html">★ Обзор</a><a href="../10/teoriya.html">Теория</a><a href="../10/praktika.html">Практика</a><a href="../10/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="11_index 11_teoriya 11_praktika 11_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">11</span><span>Пайплайн и инструменты</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../11/index.html">★ Обзор</a><a href="../11/teoriya.html">Теория</a><a href="../11/praktika.html">Практика</a><a href="../11/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="12_index 12_teoriya 12_praktika 12_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">12</span><span>Портфолио и финальный проект</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../12/index.html">★ Обзор</a><a href="../12/teoriya.html">Теория</a><a href="../12/praktika.html">Практика</a><a href="../12/resursy.html">Ресурсы</a></div></div>
+</nav>
+<main class="content">
+<div class="page">
+<div class="crumb"><a href="../index.html">Главная</a> · Пропсы и оружие · неделя 16</div><h1 class="pagetitle">Пропсы и оружие — Теория</h1><div class="card"><h1>Модуль 08. Пропсы и оружие — теория</h1>
+<blockquote>
+<p>Один урок = один день. Это неделя предметов: берём твою героиню из модуля 07 и разбираем всё, что она носит, держит, чинит и любит. Главный герой недели — конечно, тесак.</p>
+</blockquote>
+<hr>
+<h2>Урок 1. Пропс как носитель истории</h2>
+<p><strong>Пропс</strong> (prop, от англ. property — «имущество») — любой предмет, который персонаж носит, держит или использует: оружие, сумка, телефон, еда, брелок, пластырь, фонарик, ключи.</p>
+<p>Хороший пропс отвечает на три вопроса:
+1. <strong>Что это делает?</strong> — режет, хранит, освещает, лечит, открывает.
+2. <strong>Кто этим владеет?</strong> — бедный студент, аккуратная ведьма, охотница, ребёнок, мясник.
+3. <strong>Что с этим было?</strong> — новое, чиненое, найденное, подаренное, украденное, пережившее сто боёв.</p>
+<p>Посмотри на свою палитру/скетч <code>7787tughjb4444.png</code>: тесак огромный, почти комично большой, а на нём — маленький милый брелок. Это уже рассказ без единого слова. Можно прочитать так: героиня делает страшные вещи, но таскает с собой крошечную нежность. Если убрать брелок, останется просто опасная девушка. Если убрать тесак — просто милая девушка. Вместе они создают контраст, который и есть персонаж.</p>
+<h3>Пропсы бывают трёх типов</h3>
+<ul>
+<li><strong>Функциональные</strong> — помогают жить и работать: нож, рюкзак, фонарик, верёвка.</li>
+<li><strong>Социальные</strong> — показывают статус, профессию, группу: значок, форма, бейдж, инструменты.</li>
+<li><strong>Эмоциональные</strong> — хранят память: подарок, талисман, фото, детская игрушка.</li>
+</ul>
+<p>Самые сильные пропсы соединяют типы. Тесак может быть:
+- функциональным: рубит монстров/мясо;
+- социальным: намекает на мясника или кухню;
+- эмоциональным: подарен/найден/достался от кого-то.</p>
+<h3>Упражнение внимательности</h3>
+<p>Когда смотришь на вещь, спрашивай не «красивая ли она», а:
+- где у неё следы пальцев?
+- что в ней сломается первым?
+- как её чинили?
+- почему владелец не выбрасывает?
+- что она говорит о деньгах, аккуратности и привычках?</p>
+<hr>
+<h2>Урок 2. Конструкция предметов из простых форм</h2>
+<p>Всё, что ты проходила в модуле 01, теперь работает на дизайн. Любой пропс собирается из простых форм:
+- тесак — плоский клин/коробка + цилиндр/скруглённая коробка рукояти;
+- рюкзак — мягкий куб/боб + цилиндры лямок + мелкие коробки карманов;
+- бутылка — цилиндр + конус/меньший цилиндр;
+- фонарик — цилиндр + конус отражателя + кнопка;
+- брелок — простые шары/капсулы, даже если он выглядит как лягушка.</p>
+<p><img alt="" src="img/02_predmet_iz_form.svg"></p>
+<h3>Порядок построения</h3>
+<pre><code>1. главная масса
+2. пропорции
+3. ось/толщина
+4. крупные детали
+5. мелкие детали
+6. материал и износ
+</code></pre>
+<p>Самая частая ошибка — начать сразу с шага 5. Тогда заклёпки красивые, а сам предмет не стоит в пространстве.</p>
+<h3>Толщина — главный секрет предметов</h3>
+<p>У персонажей можно иногда спрятать плоскость за позой. У предметов плоскость видна сразу. Если у тесака нет толщины обуха, он выглядит как кусок картона. Если у ручки нет сечения, непонятно, как её держать. Поэтому всегда показывай хотя бы одну из трёх вещей:
+- вторую грань;
+- срез/торец;
+- эллипс сечения.</p>
+<hr>
+<h2>Урок 3. Функция определяет форму</h2>
+<p><strong>Form follows function</strong> — «форма следует за функцией». Это не значит, что всё должно быть скучным и реалистичным. Это значит, что зритель должен понимать, как вещь работает.</p>
+<p>Например, крюк для подвешивания должен иметь изгиб и место крепления. Нож должен иметь кромку и рукоять. Рюкзак должен иметь объём, лямки и застёжку. Если у фантазийного оружия нет места для руки или лезвие физически не может повернуться, мозг зрителя спотыкается.</p>
+<p><img alt="" src="img/03_funkciya_forma.svg"></p>
+<h3>Удобный тест</h3>
+<p>Закрой детали и спроси:
+1. Где здесь рука?
+2. Где рабочая часть?
+3. Куда движется сила?
+4. Что мешает сломаться?
+5. Можно ли этим пользоваться без инструкции?</p>
+<p>Для твоей героини тесак не обязан быть музейно-реалистичным. Но он должен выглядеть как инструмент, которым она реально умеет пользоваться.</p>
+<hr>
+<h2>Урок 4. Анатомия тесака</h2>
+<p>Теперь к любимому. <strong>Тесак</strong> (cleaver) — широкий тяжёлый нож, который работает во многом массой, а не ювелирной остротой. Кухонный мясной тесак похож на маленький контролируемый топорик. Китайский поварской тесак внешне похож, но обычно тоньше и легче — им больше режут, чем рубят кости. То есть похожая форма может означать разную функцию.</p>
+<p><img alt="" src="img/01_anatomiya_tesaka.svg"></p>
+<h3>Основные части</h3>
+<ul>
+<li><strong>Клинок / лезвие</strong> (blade) — вся металлическая рабочая часть.</li>
+<li><strong>Режущая кромка</strong> (edge) — нижняя острая сторона. У тяжёлого тесака она не обязательно бритвенная: слишком тонкая кромка быстро сколется о кость.</li>
+<li><strong>Обух</strong> (spine) — толстая тупая верхняя сторона. Именно он даёт массу.</li>
+<li><strong>Плоскость</strong> (flat) — широкая боковая поверхность. Ею можно прижать, раздавить, перенести нарезанное.</li>
+<li><strong>Нос / передняя часть</strong> — дальняя от руки зона клинка, где часто сосредоточен вес удара.</li>
+<li><strong>Пятка</strong> (heel) — часть кромки ближе к рукояти.</li>
+<li><strong>Отверстие</strong> — часто встречается у верхнего дальнего угла; обычно используется для подвешивания на крюк. Не обязательное, но очень узнаваемое.</li>
+<li><strong>Хвостовик</strong> (tang) — металлическое продолжение клинка внутри рукояти. Мы его не видим, но от него зависит прочность.</li>
+<li><strong>Накладки</strong> (scales/handle scales) — деревянные или пластиковые стороны рукояти.</li>
+<li><strong>Заклёпки</strong> (rivets) — крепят накладки.</li>
+<li><strong>Больстер</strong> (bolster) — утолщение/металлический переход между клинком и рукоятью. Есть не у всех моделей.</li>
+<li><strong>Навершие</strong> (pommel/butt) — конец рукояти. Может быть округлым, металлическим, с отверстием для шнура.</li>
+</ul>
+<h3>Почему тесак выглядит тяжёлым</h3>
+<p>Он рубит не потому, что ты «сильно машешь рукой», а потому что масса клинка при падении создаёт инерцию. Поэтому у него:
+- толстый обух;
+- широкая плоскость;
+- вес смещён вперёд;
+- рукоять достаточно длинная для контроля.</p>
+<p>Если хочешь сделать огромный тесак как в твоих работах — можно. Но тогда продумай, как героиня его носит: за спиной, на плече, волочит, держит двумя руками, есть ли ремень/петля.</p>
+<hr>
+<h2>Урок 5. Баланс, вес и хват</h2>
+<p>Предмет существует не в вакууме — его кто-то держит. Вес можно показать без единой надписи «тяжёлый».</p>
+<h3>Признаки тяжёлого предмета</h3>
+<ul>
+<li>кисть сжимает рукоять сильно, пальцы вдавлены;</li>
+<li>плечо чуть приподнято или корпус компенсирует вес;</li>
+<li>предмет наклоняется вниз, если герой расслаблен;</li>
+<li>при переноске центр масс близко к телу;</li>
+<li>если оружие огромное, используются две руки, ремень, упор или волочение.</li>
+</ul>
+<p>В <code>киса2.jpg</code> тесак пока держится довольно легко. Это не ошибка для иллюстрации, но в концепте можно решить интереснее: либо она настолько привыкла, что держит его как повар, либо он действительно тяжёлый, и тогда поза должна это показывать.</p>
+<h3>Как держат тесак</h3>
+<p>Базовый хват — рукоять глубоко в кулаке, большой палец фиксирует сбоку, запястье не «сломано». При рубящем движении работает не только кисть, а плечо и корпус. При точной работе хват ближе к больстеру. При переноске рука расслаблена, но безопасно: кромка направлена вниз или закрыта чехлом/обмоткой.</p>
+<p>Нарисуй руку отдельно: цилиндры пальцев обвивают рукоять, а не лежат поверх как сосиски. Это твоя слабая зона, но именно пропсы — отличный повод её качать.</p>
+<hr>
+<h2>Урок 6. Материалы и их рендер</h2>
+<p>Материал — это не «наложить текстурку». Материал читается по тому, как он взаимодействует со светом и как у него выглядят края.</p>
+<p><img alt="" src="img/04_materialy_sfery.svg"></p>
+<h3>Быстрая шпаргалка</h3>
+<ul>
+<li><strong>Металл блестящий</strong>: высокий контраст, резкие блики, тёмные отражения. Светлая и тёмная полосы часто идут рядом.</li>
+<li><strong>Металл тёртый/старый</strong>: блики мягче, на выступах светлые потёртости, царапины не везде, а по направлению использования.</li>
+<li><strong>Дерево</strong>: тёплый цвет, слабый блик, волокна огибают форму. Старая рукоять темнее там, где её держат.</li>
+<li><strong>Ткань</strong>: почти без блика, мягкие переходы, складки и переплетение. Края могут лохматиться.</li>
+<li><strong>Кожа</strong>: заметный блик, но не зеркальный. На сгибах трещины, на выступах потёртости светлее.</li>
+<li><strong>Пластик/резина</strong>: яркий локальный цвет, гладкий блик, форма простая и литая. Резина чуть матовее пластика.</li>
+<li><strong>Керамика</strong>: гладкая, твёрдая, чистый узкий блик; сколы выглядят светлыми и острыми.</li>
+</ul>
+<h3>Как делать маленькие этюды</h3>
+<p>Не надо рисовать идеальный натюрморт. Делай квадратики 250–300 px:
+1. плоская форма;
+2. один источник света;
+3. 2–3 значения света/тени;
+4. характерный блик;
+5. 2–3 признака материала.</p>
+<p>Ключ — ограничение времени. 5–7 минут на этюд. Ты тренируешь распознавание, а не медитативный рендер.</p>
+<hr>
+<h2>Урок 7. Износ и история предмета</h2>
+<p><strong>Износ</strong> (wear) — следы использования. Он делает предмет правдивым, но только если логичен.</p>
+<p><img alt="" src="img/05_iznos_do_posle.svg"></p>
+<h3>Где появляется износ</h3>
+<ul>
+<li><strong>Там, где держат</strong>: рукоять темнеет, кожа полируется, пластик гладится.</li>
+<li><strong>Там, где работает</strong>: кромка тупится и скалывается, кончик ножа царапается.</li>
+<li><strong>Там, где ударяются</strong>: углы, края, выступы.</li>
+<li><strong>Там, где трут</strong>: лямки рюкзака, края карманов, сгибы обуви.</li>
+<li><strong>Там, где чинят</strong>: изолента, заплатки, заменённые винты, другая ткань.</li>
+</ul>
+<h3>Износ ≠ случайная грязь</h3>
+<p>Плохой износ выглядит как набор коричневых пятен и царапин в случайных местах. Хороший износ можно объяснить:
+- «здесь скол, потому что она рубила кость»;
+- «рукоять перемотана изолентой, потому что треснула, а новую купить не на что»;
+- «брелок потускнел, потому что она трогает его каждый день»;
+- «низ рюкзака грязный, потому что она ставит его на пол подвала».</p>
+<p>Брелок-лягушка — эмоциональный износ: не обязательно сломанный, но чуть облупившийся, поцарапанный, любимый. Это намного трогательнее, чем идеально новый аксессуар.</p>
+<hr>
+<h2>Урок 8. Ортографические виды для 3D-моделлера</h2>
+<p><strong>Ортографические виды</strong> (orthographic views) — плоские проекции без перспективы: спереди, сбоку, сверху, иногда сзади и в сечении. Они нужны, чтобы предмет можно было построить в 3D.</p>
+<p><img alt="" src="img/06_orto_vidy.svg"></p>
+<h3>Отличие от иллюстрации</h3>
+<p>Иллюстративный вид пропса может быть красивым, в перспективе, с драматичным светом. Ортографический вид должен быть честным:
+- нет сокращений перспективы;
+- все виды в одном масштабе;
+- размеры и направляющие совпадают;
+- скрытые части либо показаны отдельно, либо понятны из сечения.</p>
+<h3>Что должен получить моделлер</h3>
+<p>Для тесака:
+- вид плоскости;
+- вид ребра или сечение, где видна толщина;
+- вид сверху;
+- сечение рукояти;
+- размеры хотя бы примерно;
+- крупные планы заклёпок, отверстия, больстера;
+- материалы и зоны износа.</p>
+<p>Если вид спереди говорит, что клинок тонкий, а вид ребра — что он в три раза толще, лист не готов. Проверяй совпадения.</p>
+<hr>
+<h2>Урок 9. Лист пропсов</h2>
+<p><strong>Prop sheet</strong> — собранный лист предметов персонажа. Он похож на character sheet, но посвящён вещам.</p>
+<p><img alt="" src="img/07_list_propsov_maket.svg"></p>
+<p>Хороший лист пропсов содержит:
+1. заголовок и контекст;
+2. главный пропс крупно;
+3. ортографические виды главного пропса;
+4. 4–6 второстепенных предметов;
+5. выноски деталей;
+6. материалы и палитру;
+7. масштаб рядом с рукой, фигурой или линейкой.</p>
+<p>Для твоей героини набор может быть таким:
+- тесак;
+- брелок-лягушка;
+- рюкзак/сумка;
+- бутылка воды или термос;
+- пластыри/бинт;
+- печенье/еда;
+- изолента/верёвка/ключи.</p>
+<p>Важно не количество, а связность. Все вещи должны выглядеть так, будто принадлежат одному человеку. Если тесак реалистичный мясницкий, а бутылка — супертехнологичная киберпанк-фляга, должна быть причина.</p>
+<h3>Как в Krita и CSP</h3>
+<p><strong>Krita:</strong>
+- Ctrl+T — проверять пропорции деталей: удлинить рукоять, увеличить обух.
+- M — зеркально проверить симметрию.
+- Используй направляющие через View → Show Rulers / Guides, если строишь орто-виды.
+- Линии уровня делай на отдельном слое и потом скрывай.</p>
+<p><strong>CSP:</strong>
+- Ctrl+T — Scale/Rotate, Ctrl+Shift+T — Free Transform.
+- Есть удобные линейки (rulers), если нужен чистый ортографический вид.
+- Можно скопировать вид спереди и изменить его в вид сбоку, не перерисовывая с нуля.</p>
+<hr>
+<h2>Как не утонуть в деталях</h2>
+<p>Предметный дизайн часто кажется легче персонажей: «ну просто нарисуй нож». На деле легко попасть в ловушку мелочей. Начинаешь с нормального тесака, потом добавляешь гравировку, ещё одну заклёпку, цепочку, три наклейки, шнур, мини-череп, светящийся камень — и через час предмет рассыпается. Все элементы одинаково маленькие, одинаково контрастные и спорят друг с другом.</p>
+<p>Работай в порядке <strong>big-medium-small</strong>:</p>
+<ol>
+<li><strong>Big</strong> — главная масса: клинок, корпус рюкзака, корпус фонаря.</li>
+<li><strong>Medium</strong> — функциональные части: рукоять, лямки, больстер, застёжка.</li>
+<li><strong>Small</strong> — история и поверхность: заклёпки, сколы, изолента, брелок, царапины.</li>
+</ol>
+<p>Если small-деталь ломает чтение medium или big — она лишняя. Например, брелок-лягушка хорошо работает, потому что он маленький и контрастный, но не спорит с клинком. Если сделать лягушку размером с половину тесака, она станет главным объектом, и оружие превратится в подставку для брелока. Иногда это может быть намеренным комическим решением, но тогда так и подписывай дизайн.</p>
+<h3>Референс — не чужой дизайн</h3>
+<p>Для пропсов особенно важно начинать с реальных вещей. Если рисуешь тесак, сначала открой фото настоящих кухонных тесаков, а не чужой фэнтезийный меч. Задай себе три вопроса:</p>
+<ul>
+<li>какая часть в реальности отвечает за функцию?</li>
+<li>какие пропорции повторяются у разных производителей?</li>
+<li>что можно изменить, не сломав узнаваемость?</li>
+</ul>
+<p>Только после этого ищи художественные примеры. Иначе ты копируешь чужое решение, не понимая причины. Реальный предмет — это «физика задачи», чужой концепт — «один из возможных ответов». Тебе нужна сначала физика.</p>
+<h3>Маленький тест на производство</h3>
+<p>Представь, что твой лист ушёл 3D-моделлеру, а ты недоступна. Сможет ли он ответить на вопросы:</p>
+<ul>
+<li>какова толщина клинка у обуха?</li>
+<li>какого сечения рукоять?</li>
+<li>где мягкая обмотка, а где голый металл?</li>
+<li>брелок привязан к отверстию, к кольцу или к верёвке?</li>
+<li>насколько длинный предмет относительно ладони?</li>
+</ul>
+<p>Если ответа нет, не нужно дорисовывать больше бликов. Нужно дорисовать информацию.</p>
+<hr>
+<h2>Примеры из индустрии</h2>
+<p>В Overwatch оружие почти всегда является частью силуэта: молот Reinhardt читается как квадратная масса, пистолет-пулемёт D.Va маленький и лёгкий рядом с огромным мехом. Оружие не просто «в руке» — оно сообщает роль.</p>
+<p>В League of Legends у Gwen огромные ножницы — это не реалистичная вещь, но функция ясна: есть режущие части, центр соединения, рукояти, повторяющийся мотив швейного дела. Фантазия работает, потому что логика не сломана.</p>
+<p>В Zenless Zone Zero предметы часто очень графичны: оружие и аксессуары имеют упрощённые, но понятные массы. Это полезно тебе: не нужно рисовать каждый винт, важно показать главную форму, материал и характер.</p>
+<hr>
+<h2>Типичные ошибки модуля</h2>
+<table>
+<thead>
+<tr>
+<th>Ошибка</th>
+<th>Признак</th>
+<th>Лечение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«Железка» без толщины</td>
+<td>клинок выглядит как бумажный прямоугольник</td>
+<td>показать обух, торец, вид ребра</td>
+</tr>
+<tr>
+<td>Нет функции</td>
+<td>непонятно, как держать и зачем предмет</td>
+<td>сначала схема руки, хвата и движения</td>
+</tr>
+<tr>
+<td>Украшения раньше конструкции</td>
+<td>много шипов/цепей, но предмет не работает</td>
+<td>масса → ось → функция → декор</td>
+</tr>
+<tr>
+<td>Случайный износ</td>
+<td>грязь и царапины равномерно везде</td>
+<td>износ по логике: хват, кромка, углы</td>
+</tr>
+<tr>
+<td>Все материалы одинаковые</td>
+<td>дерево блестит как металл, ткань как пластик</td>
+<td>этюды-сферы, разные блики и края</td>
+</tr>
+<tr>
+<td>Нет масштаба</td>
+<td>непонятно, тесак игрушечный или огромный</td>
+<td>рука, фигура, сантиметровая линейка</td>
+</tr>
+<tr>
+<td>Слишком много предметов</td>
+<td>лист из 20 мелочей, ничего не запоминается</td>
+<td>1 главный + 4–5 поддерживающих</td>
+</tr>
+<tr>
+<td>Орто-виды противоречат</td>
+<td>высота/ширина/толщина разные в разных видах</td>
+<td>общие направляющие и проверка размеров</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Главная мысль модуля</h2>
+<p>Пропс — это маленькая биография персонажа. Тесак твоей героини не просто оружие: это её работа, тяжесть, привычка и способ выживать. Лягушка на нём — её нежность. Если ты покажешь и конструкцию, и историю, предмет станет живым даже без единого человека в кадре.</p></div><div class="prevnext"><a class="prev" href="index.html"><span class="lbl">← назад</span>Пропсы и оружие · Обзор</a><a class="next" href="praktika.html"><span class="lbl">вперёд →</span>Пропсы и оружие · Практика</a></div>
+</div>
+</main>
+</div>
+<script>window.PAGE_TASKS={"00_index": 4, "00_analiz": 0, "00_programmy": 0, "00_raspisanie": 0, "00_praktika_start": 13, "00_razminki": 15, "00_treker": 0, "00_resursy_obshie": 0, "00_glossary": 0, "01_index": 4, "01_teoriya": 0, "01_praktika": 36, "01_resursy": 0, "02_index": 6, "02_teoriya": 0, "02_praktika": 45, "02_resursy": 0, "03_index": 6, "03_teoriya": 0, "03_praktika": 43, "03_resursy": 0, "04_index": 5, "04_teoriya": 0, "04_praktika": 42, "04_resursy": 0, "05_index": 6, "05_teoriya": 0, "05_praktika": 61, "05_resursy": 0, "06_index": 4, "06_teoriya": 0, "06_praktika": 28, "06_resursy": 0, "07_index": 6, "07_teoriya": 0, "07_praktika": 79, "07_resursy": 0, "08_index": 6, "08_teoriya": 0, "08_praktika": 48, "08_resursy": 0, "09_index": 8, "09_teoriya": 0, "09_praktika": 87, "09_resursy": 0, "10_index": 7, "10_teoriya": 0, "10_praktika": 56, "10_resursy": 0, "11_index": 8, "11_teoriya": 0, "11_praktika": 59, "11_resursy": 0, "12_index": 7, "12_teoriya": 0, "12_praktika": 79, "12_resursy": 0};</script>
+<script>
+const LSKEY='kurs_progress_v1';
+function loadProg(){try{return JSON.parse(localStorage.getItem(LSKEY)||'{}')}catch(e){return{}}}
+function saveProg(p){localStorage.setItem(LSKEY,JSON.stringify(p))}
+function pageId(){return document.body.dataset.page}
+function initTasks(){
+  const pid=pageId(),prog=loadProg(),mine=prog[pid]||{};
+  document.querySelectorAll('li.task input[type=checkbox]').forEach(cb=>{
+    const id=cb.dataset.id;
+    if(mine[id]){cb.checked=true;cb.closest('li').classList.add('done')}
+    cb.addEventListener('change',()=>{
+      const p=loadProg();p[pid]=p[pid]||{};
+      if(cb.checked){p[pid][id]=1}else{delete p[pid][id]}
+      saveProg(p);
+      cb.closest('li').classList.toggle('done',cb.checked);
+      updateBars();
+    });
+  });
+  updateBars();
+}
+function updateBars(){
+  // прогресс текущей страницы
+  const boxes=[...document.querySelectorAll('li.task input[type=checkbox]')];
+  const pl=document.querySelector('.progressline');
+  if(pl&&boxes.length){
+    const done=boxes.filter(b=>b.checked).length;
+    pl.querySelector('i').style.width=(done/boxes.length*100)+'%';
+    pl.querySelector('.cnt').textContent=done+' / '+boxes.length;
+  }
+  // прогресс модулей в сайдбаре
+  const prog=loadProg();
+  const totals=window.PAGE_TASKS||{};
+  document.querySelectorAll('.mod').forEach(m=>{
+    const pages=(m.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=m.querySelector('.mod-bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+  // прогресс карточек на главной
+  document.querySelectorAll('.mcard').forEach(c=>{
+    const pages=(c.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=c.querySelector('.bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+}
+function toggleMod(el){el.closest('.mod').classList.toggle('open')}
+function burger(){
+  document.querySelector('.sidebar').classList.toggle('show');
+  document.querySelector('.overlay').classList.toggle('show');
+}
+document.addEventListener('DOMContentLoaded',initTasks);
+</script>
+</body>
+</html>

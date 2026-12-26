@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конструкция и формы — Теория — Курс концепт-арта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf5f8; --card:#ffffff; --ink:#3a2a33; --ink2:#8d6f7e;
+  --teal:#e0578a; --violet:#a75fc0; --line:#f3dce5; --soft:#fae9f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+/* сайдбар */
+.sidebar{width:290px;flex-shrink:0;background:var(--card);border-right:1px solid var(--line);
+  height:100vh;position:sticky;top:0;overflow-y:auto;padding:18px 14px}
+.sidebar h1{font-size:17px;margin:4px 8px 14px;line-height:1.3}
+.sidebar h1 small{display:block;font-size:12px;color:var(--ink2);font-weight:400}
+.mod{margin-bottom:4px}
+.mod-head{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;
+  cursor:pointer;user-select:none;font-weight:600;font-size:14px}
+.mod-head:hover{background:var(--soft)}
+.mod-num{width:26px;height:26px;flex-shrink:0;border-radius:8px;background:var(--soft);
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2)}
+.mod.open .mod-num{background:var(--teal);color:#fff}
+.mod-bar{height:4px;border-radius:2px;background:var(--soft);margin:3px 8px 6px 42px;overflow:hidden}
+.mod-bar i{display:block;height:100%;width:0%;background:var(--teal);border-radius:2px;transition:width .3s}
+.mod-links{display:none;padding:0 0 6px 42px}
+.mod.open .mod-links{display:block}
+.mod-links a{display:block;padding:4px 8px;font-size:13.5px;color:var(--ink2);border-radius:8px}
+.mod-links a:hover{color:var(--ink);background:var(--soft);text-decoration:none}
+.mod-links a.active{color:var(--violet);font-weight:600;background:#f5e6f8}
+.home-link{display:block;padding:7px 8px;margin-bottom:8px;font-weight:700;font-size:14px;border-radius:10px;color:var(--ink)}
+.home-link:hover{background:var(--soft);text-decoration:none}
+/* контент */
+.content{flex:1;min-width:0;padding:28px 20px 80px}
+.page{max-width:780px;margin:0 auto}
+.crumb{font-size:13px;color:var(--ink2);margin-bottom:10px}
+.crumb a{color:var(--ink2)}
+h1.pagetitle{font-size:28px;line-height:1.25;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 30px;
+  box-shadow:0 1px 4px rgba(60,50,30,.05)}
+/* типографика контента */
+.card h1{font-size:24px;margin:26px 0 12px;line-height:1.3}
+.card h2{font-size:20px;margin:30px 0 10px;line-height:1.35;padding-bottom:6px;border-bottom:2px solid var(--soft)}
+.card h3{font-size:17px;margin:22px 0 8px}
+.card h4{font-size:15px;margin:18px 0 6px}
+.card p{margin:10px 0}
+.card img{max-width:100%;height:auto;border-radius:12px;margin:8px 0;background:#fff}
+.card blockquote{margin:14px 0;padding:12px 16px;border-left:4px solid var(--teal);
+  background:#eef7f5;border-radius:0 12px 12px 0;color:#8a3a5c}
+.card blockquote p{margin:4px 0}
+.card code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px;
+  font-family:'JetBrains Mono',Consolas,monospace}
+.card pre{background:#2e2a35;color:#e8e4f0;padding:14px 16px;border-radius:12px;overflow-x:auto}
+.card pre code{background:none;color:inherit;padding:0}
+.card table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+.card table thead{display:table-header-group}
+.card table.tablefix{display:table}
+.card th,.card td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.card th{background:var(--soft);font-weight:600}
+.card tr:nth-child(even) td{background:#fdf8fa}
+.card hr{border:none;border-top:2px solid var(--soft);margin:26px 0}
+.card ul,.card ol{padding-left:24px}
+.card li{margin:5px 0}
+/* чекбоксы */
+li.task{list-style:none;margin-left:-20px}
+li.task input[type=checkbox]{appearance:none;width:19px;height:19px;border:2px solid #dfb8c9;
+  border-radius:6px;vertical-align:-4px;margin-right:9px;cursor:pointer;position:relative;background:#fff;transition:all .15s}
+li.task input[type=checkbox]:checked{background:var(--teal);border-color:var(--teal)}
+li.task input[type=checkbox]:checked::after{content:'';position:absolute;left:5px;top:1.5px;
+  width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+li.task.done{color:var(--ink2)}
+li.task.done .tasktext{text-decoration:line-through;text-decoration-color:#d0a4b8}
+.progressline{display:flex;align-items:center;gap:10px;margin:14px 0;padding:10px 14px;
+  background:var(--soft);border-radius:12px;font-size:13.5px;color:var(--ink2)}
+.progressline .cnt{white-space:nowrap;min-width:44px}
+.progressline .bar{flex:1;height:6px;border-radius:3px;background:#f0d8e2;overflow:hidden}
+.progressline .bar i{display:block;height:100%;background:var(--teal);width:0%;transition:width .3s}
+/* навигация пред/след */
+.prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.prevnext a{flex:1;max-width:48%;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;font-size:14px;color:var(--ink)}
+.prevnext a:hover{border-color:var(--teal);text-decoration:none}
+.prevnext .lbl{font-size:12px;color:var(--ink2);display:block}
+.prevnext a.next{text-align:right}
+/* главная */
+.hero{background:linear-gradient(135deg,#c05fc5 0%,#e0578a 55%,#f082a8 100%);border-radius:20px;color:#fff;
+  padding:34px 30px;margin-bottom:24px}
+.hero h1{margin:0 0 8px;font-size:27px}
+.hero p{margin:4px 0;opacity:.92;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stats span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:99px;font-size:13px}
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:8px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+  display:flex;flex-direction:column;gap:6px;transition:all .15s;color:var(--ink)}
+.mcard:hover{border-color:var(--teal);box-shadow:0 3px 12px rgba(224,87,138,.15);text-decoration:none;transform:translateY(-2px)}
+.mcard .num{font-size:12px;color:var(--violet);font-weight:700}
+.mcard .ttl{font-weight:700;font-size:15.5px;line-height:1.3}
+.mcard .dsc{font-size:13px;color:var(--ink2);flex:1}
+.mcard .wks{font-size:12px;color:var(--teal);font-weight:600}
+.mcard .bar{height:5px;border-radius:3px;background:var(--soft);overflow:hidden}
+.mcard .bar i{display:block;height:100%;width:0%;background:var(--teal)}
+/* работы Шу в разборе */
+.workrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px}
+.worklink{display:block;flex:1 1 200px;max-width:340px}
+.workimg{width:100%;border-radius:12px;border:1px solid var(--line);display:block;
+  transition:transform .15s, box-shadow .15s}
+.worklink:hover .workimg{transform:scale(1.015);box-shadow:0 4px 14px rgba(60,50,30,.14)}
+/* гамбургер */
+.burger{display:none;position:fixed;top:12px;left:12px;z-index:60;width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;line-height:1;padding:9px}
+.overlay{display:none}
+@media (max-width:900px){
+  .burger{display:block}
+  .sidebar{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);transition:transform .25s;width:300px}
+  .sidebar.show{transform:none}
+  .overlay.show{display:block;position:fixed;inset:0;background:rgba(40,35,50,.35);z-index:40}
+  .content{padding:66px 14px 60px}
+  .card{padding:20px 18px}
+  h1.pagetitle{font-size:23px}
+  .card h1{font-size:21px}
+}
+@media print{.sidebar,.burger,.prevnext,.progressline{display:none}.content{padding:0}}
+</style>
+</head>
+<body data-page="01_teoriya">
+<button class="burger" onclick="burger()" aria-label="меню">☰</button>
+<div class="overlay" onclick="burger()"></div>
+<div class="layout">
+<nav class="sidebar">
+  <h1>Курс концепт-арта<small>от нуля до портфолио · 26 недель</small></h1>
+  <a class="home-link" href="../index.html">⌂ Главная</a>
+<div class="mod" data-pages="00_index 00_analiz 00_programmy 00_raspisanie 00_praktika_start 00_razminki 00_treker 00_resursy_obshie 00_glossary"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">00</span><span>Старт</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../00/index.html">★ Обзор</a><a href="../00/analiz.html">Разбор твоих работ</a><a href="../00/programmy.html">Программы</a><a href="../00/raspisanie.html">Расписание</a><a href="../00/praktika_start.html">Практика старта</a><a href="../00/razminki.html">Разминки</a><a href="../00/treker.html">Трекер прогресса</a><a href="../00/resursy_obshie.html">Ресурсы общие</a><a href="../00/glossary.html">Словарик</a></div></div>
+<div class="mod open" data-pages="01_index 01_teoriya 01_praktika 01_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">01</span><span>Конструкция и формы</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="index.html">★ Обзор</a><a class="active" href="teoriya.html">Теория</a><a href="praktika.html">Практика</a><a href="resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="02_index 02_teoriya 02_praktika 02_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">02</span><span>Перспектива</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../02/index.html">★ Обзор</a><a href="../02/teoriya.html">Теория</a><a href="../02/praktika.html">Практика</a><a href="../02/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="03_index 03_teoriya 03_praktika 03_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">03</span><span>Тон и свет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../03/index.html">★ Обзор</a><a href="../03/teoriya.html">Теория</a><a href="../03/praktika.html">Практика</a><a href="../03/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="04_index 04_teoriya 04_praktika 04_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">04</span><span>Цвет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../04/index.html">★ Обзор</a><a href="../04/teoriya.html">Теория</a><a href="../04/praktika.html">Практика</a><a href="../04/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="05_index 05_teoriya 05_praktika 05_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">05</span><span>Анатомия и фигура</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../05/index.html">★ Обзор</a><a href="../05/teoriya.html">Теория</a><a href="../05/praktika.html">Практика</a><a href="../05/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="06_index 06_teoriya 06_praktika 06_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">06</span><span>Композиция</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../06/index.html">★ Обзор</a><a href="../06/teoriya.html">Теория</a><a href="../06/praktika.html">Практика</a><a href="../06/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="07_index 07_teoriya 07_praktika 07_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">07</span><span>Дизайн персонажей</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../07/index.html">★ Обзор</a><a href="../07/teoriya.html">Теория</a><a href="../07/praktika.html">Практика</a><a href="../07/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="08_index 08_teoriya 08_praktika 08_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">08</span><span>Пропсы и оружие</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../08/index.html">★ Обзор</a><a href="../08/teoriya.html">Теория</a><a href="../08/praktika.html">Практика</a><a href="../08/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="09_index 09_teoriya 09_praktika 09_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">09</span><span>Окружение</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../09/index.html">★ Обзор</a><a href="../09/teoriya.html">Теория</a><a href="../09/praktika.html">Практика</a><a href="../09/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="10_index 10_teoriya 10_praktika 10_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">10</span><span>Существа</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../10/index.html">★ Обзор</a><a href="../10/teoriya.html">Теория</a><a href="../10/praktika.html">Практика</a><a href="../10/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="11_index 11_teoriya 11_praktika 11_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">11</span><span>Пайплайн и инструменты</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../11/index.html">★ Обзор</a><a href="../11/teoriya.html">Теория</a><a href="../11/praktika.html">Практика</a><a href="../11/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="12_index 12_teoriya 12_praktika 12_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">12</span><span>Портфолио и финальный проект</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../12/index.html">★ Обзор</a><a href="../12/teoriya.html">Теория</a><a href="../12/praktika.html">Практика</a><a href="../12/resursy.html">Ресурсы</a></div></div>
+</nav>
+<main class="content">
+<div class="page">
+<div class="crumb"><a href="../index.html">Главная</a> · Конструкция и формы · недели 1–2</div><h1 class="pagetitle">Конструкция и формы — Теория</h1><div class="card"><h1>Модуль 01. Конструкция и формы — теория</h1>
+<blockquote>
+<p>Один урок = один день. Прочитал — сразу рисуй в <a href="praktika.html">практика.md</a>. Этот модуль почти полностью построен на методе Drawabox — бесплатном курсе конструктивного рисования, который прошли сотни тысяч художников. Там он на бумаге ручкой; у тебя — в Krita, принципы те же.</p>
+</blockquote>
+<hr>
+<h2>Урок 1. Уверенная линия</h2>
+<h3>В чём проблема</h3>
+<p>Посмотри на свои скетчи: контур часто «волосатый» — много коротких царапин рядом. Это нормально для поиска идеи, но для конструкции такая линия бесполезна: она не утверждает ничего. Конструкция требует <strong>одной линии, которая говорит «ребро идёт отсюда досюда»</strong>.</p>
+<h3>Три правила</h3>
+<ol>
+<li><strong>Рисуй от плеча, не от кисти.</strong> Кисть пишет буквы; линии рисунка ведёт плечо, а локоть — средние. Подвесь руку на пару сантиметров над планшетом.</li>
+<li><strong>Призрачный штрих (ghosting).</strong> Прежде чем коснуться планшета, 2–3 раза «прочерти» линию в воздухе над ним — от начальной точки к конечной. Потом одно уверенное движение.</li>
+<li><strong>Одна линия — и точка.</strong> Кривая? Не стирай и не «подправляй» второй рядом. Принял результат — следующая будет лучше. Ошибка, зафиксированная навсегда, учит быстрее, чем стёртая.</li>
+</ol>
+<p><img alt="" src="img/linii.svg"></p>
+<p><em>Слева — «волосатый» поиск контура: линия не говорит ничего. Справа — ghosting: одна линия, которая утверждает направление.</em></p>
+<h3>Откуда берётся «красивый» контур у профи</h3>
+<p>Секрет, который не говорят новичкам: чистая линия профессионала — это почти всегда <strong>вторая</strong> линия. Сначала идёт грязный поиск (как твои скетчи), потом поверх — уверенный лайн. В цифре это слои: поиск на нижнем с прозрачностью 30–40%, лайн на верхнем. Поэтому не сравнивай свой грязный скетч с чужим чистовиком — ты видишь только половину процесса.</p>
+<p>Ещё одна деталь: <strong>нажим рождает линию, а не вожделение к ней.</strong> Звучит очевидно, но многие новички ведут перо еле касаясь, боязливо. Уверенная линия — это решительное касание и движение. Если линия не получилась — она всё равно информативнее, чем десять боязливых волосков: по ней видно, на сколько ты промахнулась и куда поправить следующую.</p>
+<h3>Почему важна скорость</h3>
+<p>Медленная линия дрожит, потому что рука «рулит» каждый миллиметр. Быстрая линия (0.3–1 секунда) гладкая — мозг не успевает мешать. Твоя задача — не точность с первого раза, а <strong>уверенность</strong>. Точность придёт с повторениями.</p>
+<h3>В Krita</h3>
+<ul>
+<li>Выключи стабилизатор кисти для разминки (в панели инструмента кисти параметр Smoothing → None). Стабилизатор — костыль, который маскирует дрожание. Для чистовой работы включай обратно.</li>
+<li>Холст поворачивай <strong>Shift+Пробел</strong>, чтобы линия шла в удобном направлении (большинству удобно «из нижнего левого в верхний правый»).</li>
+<li>Разминайся на отдельном слое, потом удаляй — файлы разминки не нужны.</li>
+</ul>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Рисовать медленно и боязливо → дрожащие линии.</li>
+<li>Подчёркивать линию второй-третьей → возвращается «волосатость».</li>
+<li>Работать кистью руки → линии не длиннее 3 см.</li>
+</ul>
+<hr>
+<h2>Урок 2. Простые формы</h2>
+<h3>Главная идея курса</h3>
+<p><strong>Всё в мире собирается из четырёх форм:</strong> куб, шар, цилиндр, конус. Нос — клин/кубик. Рука — цилиндры. Череп — шар со срезом. Тесак — плоский клин с цилиндрической ручкой. Когда ты перестанешь видеть «руку» и начнёшь видеть «цилиндр + цилиндр + коробочка», ты сможешь нарисовать её в любом повороте — потому что цилиндр в любом повороте рисовать ты научишься здесь.</p>
+<p><img alt="" src="img/formy.svg"></p>
+<h3>Куб</h3>
+<p>Куб — самая важная форма, потому что у него есть <strong>направления</strong>: три оси под прямыми углами. Если ты умеешь рисовать куб в любом повороте, ты можешь «упаковать» в него любой предмет — и предмет сам встанет в пространство правильно.</p>
+<p>Как рисовать куб (метод Drawabox, упрощённо):
+1. Нарисуй одну линию — первое ребро.
+2. От её концов проведи две пары линий, которые <em>сходятся</em> (не параллельны!) в разные стороны — это две грани.
+3. Дострой дальние рёбра тем же правилом: линии одной системы сходятся в одну сторону.</p>
+<p>Проверка: продли все рёбра. Линии одного направления должны сходиться в одну точку. Не сходятся — куб «разваливается». Это уже перспектива, но сейчас не нужна теория — только привычка проверять сходимость.</p>
+<h3>Шар</h3>
+<p>Шар прост как форма, но важен для двух вещей: свет (модуль 03) и как «сустав» в конструкции. Рисуй шар как круг, а объём показывай <strong>эллипсами-контурами</strong> на нём (как параллели на глобусе).</p>
+<h3>Цилиндр</h3>
+<p>Цилиндр = два эллипса на концах + две прямые-контура. Ключевые правила эллипсов:
+- <strong>Чем ближе эллипс к уровню глаз, тем он уже</strong> (почти линия). Чем дальше от глаз — тем шире раскрыт.
+- Два эллипса цилиндра имеют одинаковую ось (линию, проходящую через центры торцов — «хребет» цилиндра).
+- <strong>Дальний эллипс чуть шире раскрыт, чем ближний</strong>, когда смотрим под углом.</p>
+<p><img alt="" src="img/cilindr.svg"></p>
+<h3>Конус</h3>
+<p>Конус = цилиндр, у которого один торец сжат в точку. Полезен для рук (предплечье — конус!), для оружия, деревьев.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Рисовать куб «изометрией» (все линии параллельны) — в реальности параллельные рёбра всегда сходятся.</li>
+<li>Эллипсы «лимонами» (заострённые концы) — эллипс всегда округлый.</li>
+<li>Разные оси у двух торцов цилиндра.</li>
+</ul>
+<hr>
+<h2>Урок 3. Рисование сквозь форму (draw through)</h2>
+<h3>Что это</h3>
+<p>Когда строишь куб, рисуй <strong>все рёбра, даже невидимые</strong> — лёгкими линиями, как будто куб из стекла. Звучит странно — зачем рисовать то, чего не видно? Три причины:
+1. Невидимые рёбра заставляют мозг держать весь объём, а не только фасад.
+2. Если невидимые рёбра не сходятся — ты сразу видишь ошибку. Видимые могут прятать её.
+3. Позже, в анатомии, ты будешь видеть «скелет» позы сквозь мышцы и одежду — это тот же навык.</p>
+<p>Потом невидимые линии стирай или рисуй видимые жирнее. В цифре удобно: конструкция на одном слое с низкой прозрачностью, чистовик на другом.</p>
+<h3>Поворот форм в пространстве — главный тренажёр</h3>
+<p>Самое ценное упражнение этого модуля — рисовать одну и ту же форму в поворотах. Не «много разных кубов», а <strong>один</strong> куб, который ты мысленно вращаешь: фронт, чуть правее, ещё правее, сверху, снизу. Так рождается «внутренняя 3D-модель» — способность крутить объект в голове. Именно она отличает концептера от копировщика фотографий.</p>
+<p>Правила тренажёра:
+1. <strong>Маленькие шаги поворота.</strong> Разница между соседними рисунками — 10–15°, не 90°. Мозг учится на непрерывности.
+2. <strong>Одна система — один лист.</strong> Весь лист — повороты вокруг вертикальной оси. Следующий лист — вокруг горизонтальной. Не мешай.
+3. <strong>Проверяй себя сеткой.</strong> Нарисовала серию — проверь: все «верхние» грани видны одинаково или один куб вдруг стал выше другого?</p>
+<p>Позже это переносится на голову (модуль 05, повороты Лумиса) и на персонажа в turnaround (модуль 07) — тот же навык, только сложнее форма.</p>
+<h3>Перекрёстное упрощение</h3>
+<p>Для сложных объектов сначала проведи <strong>осевую линию</strong> — «хребет» объекта в пространстве. У цилиндра это линия через центры торцов. У человека — позвоночник. Всё строится вокруг неё.</p>
+<hr>
+<h2>Урок 4. Пересечения форм</h2>
+<p>Когда две формы проникают друг в друга (цилиндр входит в шар — рука в плечо), в месте пересечения появляется <strong>линия пересечения</strong> — кривая, лежащая на поверхности обеих форм. Именно она «продаёт» объём лучше любой тени.</p>
+<p><img alt="" src="img/peresecheniya.svg"></p>
+<p>Как находить: представь срез обеих форм в нескольких местах, отметь точки пересечения, соедини плавно. Звучит сложно — на практике после 30–40 упражнений рука сама начинает чувствовать эти линии.</p>
+<h3>Почему это важно для тебя</h3>
+<p>В <code>3.jpg</code> ноги выглядят наклеенными на тело, потому что нет линий пересечения бедра с торсом. Одна правильная кривая пересечения — и нога «вырастает» из тела.</p>
+<hr>
+<h2>Урок 5. Перекрестные контуры (cross-contour)</h2>
+<p><strong>Перекрестный контур</strong> — линия, огибающая форму, как резинка вокруг руки. На шаре это «параллели», на цилиндре — эллипсы вдоль оси, на кубе — линии вдоль граней.</p>
+<p>Три правила:
+1. Перекрестная линия <strong>изгибается так, как изгибается поверхность</strong>. На плоской грани — прямая, на выпуклой — дуга.
+2. У края формы линия «уходит за поворот» — и это создаёт ощущение объёма даже без тени.
+3. Не рисуй их на чистовике явно — это конструктивный каркас, который потом превращается в ощущение формы при рендере.</p>
+<p><img alt="" src="img/crosscontour.svg"></p>
+<p>Смотри на свою работу <code>Юля.jpeg</code>: свитер нарисован контуром, но внутри нет ни одной линии, огибающей тело — поэтому тело под свитером плоское. В модуле 05 (складки) ты увидишь: складки — это и есть перекрестные контуры ткани.</p>
+<hr>
+<h2>Урок 6. Упрощение объектов до форм</h2>
+<h3>Метод «коробка-силуэт»</h3>
+<p>Любой объект разбирается в 3 шага:
+1. <strong>Определи главные массы.</strong> Что в объекте крупное? У ведьминой шляпы — конус и диск полей. У тесака — клин и цилиндр ручки.
+2. <strong>Определи пропорции.</strong> Во сколько раз длина больше ширины? (Проверяй пальцем/пером на экране.)
+3. <strong>Построй формы, потом уточняй контур.</strong> Сначала объём, потом детали. Не наоборот.</p>
+<h3>Разбор на примере: тесак из твоих работ</h3>
+<p>Давай прямо сейчас разберём предмет, который ты рисуешь снова и снова. Открой <code>7787tughjb4444.png</code> — огромный тесак кудрявой девушки. Что мы видим как конструктивщики:</p>
+<ol>
+<li><strong>Главные массы.</strong> Лезвие — это плоский <strong>клин</strong> (коробка, у которой одна грань скошена). Рукоять — <strong>цилиндр</strong> с лёгким расширением (конус низкого раскрытия). Отверстие в лезвии — цилиндр, «вычтенный» насквозь.</li>
+<li><strong>Пропорции.</strong> Примерь пером: лезвие длиной в 3–3.5 рукояти. Ширина лезвия — около половины его длины (у боевого тесака; у кухонного — треть).</li>
+<li><strong>Ось.</strong> Весь тесак имеет одну главную ось — линию вдоль рукояти, продолженную в лезвие. Если ось кривая, тесак «сломан» ещё до деталей.</li>
+<li><strong>Толщина.</strong> Новички рисуют лезвие как картонку. У реального тесака обух (верхняя сторона) толщиной 2–4 мм — видна узкая полоса-грань. Эта полоса и есть то, что делает предмет объёмным. В модуле 08 ты построишь его уже как профи — со сколами, заточкой и брелоком-лягушкой.</li>
+</ol>
+<p>Тот же разбор работает для любого предмета. Свинка-шлем из <code>киса2.jpg</code>: шар головы + короткие цилиндры-вытянутые уши? Нет — уши это плоские треугольные коробки. Пятачок — короткий цилиндр с двумя эллипсами-ноздрями. Видишь — ты уже читаешь объём.</p>
+<h3>Порядок важнее таланта</h3>
+<p>Твоя привычка (и почти всех, кто учился на аниме-артах) — рисовать контур сразу. Конструктивный порядок обратный:</p>
+<pre><code>масса → объём → пересечения → контур → детали
+</code></pre>
+<p>Контур, нарисованный поверх правильного объёма, выглядит «дорого» даже без рендера.</p>
+<h3>Тренировка взгляда</h3>
+<p>Прямо сейчас посмотри на предметы вокруг: кружка — цилиндр + ручка-полуторус. Монитор — коробка. Лампа — шар/конус. Клавиатура — плоская коробка. Делай это неделю, пока не станет автоматическим — это бесплатная практика в любой очереди.</p>
+<hr>
+<h2>Урок 7. От простого к сложному: метод построения персонажа</h2>
+<p>Предвкушение модуля 05. Попробуй уже сейчас на том же принципе:
+- Голова — шар + коробочка челюсти.
+- Торс — «боб» или коробка, таз — вторая коробка.
+- Конечности — цилиндры и конусы, суставы — шары.</p>
+<p>Не жди красоты — жди <strong>стоящую в пространстве</strong> болванку. Красота появится, когда поверх конструкции ты наденешь свой классный контур и лицо — в этом твоё преимущество перед теми, кто умеет только конструкцию.</p>
+<h3>Что делать с «волосатым» скетчем</h3>
+<p>Твой скетч-стиль (как в <code>76867uhhhg.psd</code>) — это не враг! В концепте этап поиска линии нужен. Правильная схема:
+1. <strong>Поиск</strong> — волосатый, грязный, быстрый (как ты привыкла).
+2. <strong>Конструкция</strong> — поверх поиска, на новом слое, простые формы.
+3. <strong>Чистый лайн</strong> — поверх конструкции, одни уверенные линии.
+Сейчас у тебя есть шаги 1 и 3. Этот модуль добавляет шаг 2, который связывает их и убирает «плывущие» пропорции.</p>
+<hr>
+<h2>Типичные ошибки модуля (шпаргалка)</h2>
+<table>
+<thead>
+<tr>
+<th>Ошибка</th>
+<th>Признак</th>
+<th>Лечение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Штриховка-борода</td>
+<td>контур из множества штрихов</td>
+<td>ghosting, запрет на стирание в разминке</td>
+</tr>
+<tr>
+<td>Изометрия</td>
+<td>параллельные рёбра куба</td>
+<td>продлить рёбра — должны сходиться</td>
+</tr>
+<tr>
+<td>Лимон-эллипс</td>
+<td>заострённые концы эллипса</td>
+<td>рисовать эллипс за 2 круговых движения</td>
+</tr>
+<tr>
+<td>Рисовать фасад</td>
+<td>объект плоский, без боков</td>
+<td>всегда показывай минимум 2 грани куба</td>
+</tr>
+<tr>
+<td>Контур раньше объёма</td>
+<td>красивый силуэт, но «наклеенный»</td>
+<td>сначала формы, потом контур</td>
+</tr>
+<tr>
+<td>Точность вместо уверенности</td>
+<td>медленные дрожащие линии</td>
+<td>скорость + повтор, точность придёт сама</td>
+</tr>
+</tbody>
+</table></div><div class="prevnext"><a class="prev" href="index.html"><span class="lbl">← назад</span>Конструкция и формы · Обзор</a><a class="next" href="praktika.html"><span class="lbl">вперёд →</span>Конструкция и формы · Практика</a></div>
+</div>
+</main>
+</div>
+<script>window.PAGE_TASKS={"00_index": 4, "00_analiz": 0, "00_programmy": 0, "00_raspisanie": 0, "00_praktika_start": 13, "00_razminki": 15, "00_treker": 0, "00_resursy_obshie": 0, "00_glossary": 0, "01_index": 4, "01_teoriya": 0, "01_praktika": 36, "01_resursy": 0, "02_index": 6, "02_teoriya": 0, "02_praktika": 45, "02_resursy": 0, "03_index": 6, "03_teoriya": 0, "03_praktika": 43, "03_resursy": 0, "04_index": 5, "04_teoriya": 0, "04_praktika": 42, "04_resursy": 0, "05_index": 6, "05_teoriya": 0, "05_praktika": 61, "05_resursy": 0, "06_index": 4, "06_teoriya": 0, "06_praktika": 28, "06_resursy": 0, "07_index": 6, "07_teoriya": 0, "07_praktika": 79, "07_resursy": 0, "08_index": 6, "08_teoriya": 0, "08_praktika": 48, "08_resursy": 0, "09_index": 8, "09_teoriya": 0, "09_praktika": 87, "09_resursy": 0, "10_index": 7, "10_teoriya": 0, "10_praktika": 56, "10_resursy": 0, "11_index": 8, "11_teoriya": 0, "11_praktika": 59, "11_resursy": 0, "12_index": 7, "12_teoriya": 0, "12_praktika": 79, "12_resursy": 0};</script>
+<script>
+const LSKEY='kurs_progress_v1';
+function loadProg(){try{return JSON.parse(localStorage.getItem(LSKEY)||'{}')}catch(e){return{}}}
+function saveProg(p){localStorage.setItem(LSKEY,JSON.stringify(p))}
+function pageId(){return document.body.dataset.page}
+function initTasks(){
+  const pid=pageId(),prog=loadProg(),mine=prog[pid]||{};
+  document.querySelectorAll('li.task input[type=checkbox]').forEach(cb=>{
+    const id=cb.dataset.id;
+    if(mine[id]){cb.checked=true;cb.closest('li').classList.add('done')}
+    cb.addEventListener('change',()=>{
+      const p=loadProg();p[pid]=p[pid]||{};
+      if(cb.checked){p[pid][id]=1}else{delete p[pid][id]}
+      saveProg(p);
+      cb.closest('li').classList.toggle('done',cb.checked);
+      updateBars();
+    });
+  });
+  updateBars();
+}
+function updateBars(){
+  // прогресс текущей страницы
+  const boxes=[...document.querySelectorAll('li.task input[type=checkbox]')];
+  const pl=document.querySelector('.progressline');
+  if(pl&&boxes.length){
+    const done=boxes.filter(b=>b.checked).length;
+    pl.querySelector('i').style.width=(done/boxes.length*100)+'%';
+    pl.querySelector('.cnt').textContent=done+' / '+boxes.length;
+  }
+  // прогресс модулей в сайдбаре
+  const prog=loadProg();
+  const totals=window.PAGE_TASKS||{};
+  document.querySelectorAll('.mod').forEach(m=>{
+    const pages=(m.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=m.querySelector('.mod-bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+  // прогресс карточек на главной
+  document.querySelectorAll('.mcard').forEach(c=>{
+    const pages=(c.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=c.querySelector('.bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+}
+function toggleMod(el){el.closest('.mod').classList.toggle('open')}
+function burger(){
+  document.querySelector('.sidebar').classList.toggle('show');
+  document.querySelector('.overlay').classList.toggle('show');
+}
+document.addEventListener('DOMContentLoaded',initTasks);
+</script>
+</body>
+</html>

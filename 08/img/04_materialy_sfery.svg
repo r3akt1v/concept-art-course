@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="960" height="700" font-family="Arial, sans-serif">
+  <defs>
+    <radialGradient id="metal" cx="35%" cy="25%" r="75%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.18" stop-color="#dfe5ec"/>
+      <stop offset="0.45" stop-color="#606772"/>
+      <stop offset="0.72" stop-color="#b9c0c8"/>
+      <stop offset="1" stop-color="#252a31"/>
+    </radialGradient>
+    <radialGradient id="wornmetal" cx="35%" cy="25%" r="75%">
+      <stop offset="0" stop-color="#d9dde0"/>
+      <stop offset="0.35" stop-color="#8c9094"/>
+      <stop offset="0.7" stop-color="#555a60"/>
+      <stop offset="1" stop-color="#282c31"/>
+    </radialGradient>
+    <radialGradient id="soft" cx="35%" cy="25%" r="80%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="0.35" stop-color="#c9c1b8"/>
+      <stop offset="1" stop-color="#6b625b"/>
+    </radialGradient>
+    <radialGradient id="plastic" cx="32%" cy="22%" r="78%">
+      <stop offset="0" stop-color="#fff6a8"/>
+      <stop offset="0.28" stop-color="#e7d24a"/>
+      <stop offset="0.75" stop-color="#b69618"/>
+      <stop offset="1" stop-color="#6c5b0e"/>
+    </radialGradient>
+    <radialGradient id="ceramic" cx="33%" cy="23%" r="78%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.4" stop-color="#b7d8e8"/>
+      <stop offset="1" stop-color="#5c86a0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="700" fill="#f7f5f2"/>
+  <text x="480" y="36" text-anchor="middle" font-size="26" font-weight="bold" fill="#222">Материалы: маленькие этюды-сферы</text>
+  <text x="480" y="62" text-anchor="middle" font-size="15" fill="#555">Материал читается по блику, контрасту и краю формы, а не по количеству «шумной» текстуры</text>
+
+  <!-- ряд 1 -->
+  <!-- металл блестящий -->
+  <circle cx="140" cy="165" r="65" fill="url(#metal)" stroke="#222" stroke-width="2"/>
+  <ellipse cx="120" cy="135" rx="18" ry="10" fill="#fff"/>
+  <rect x="85" y="190" width="110" height="8" fill="#151515" opacity="0.65" transform="rotate(-18 140 194)"/>
+  <text x="140" y="255" text-anchor="middle" font-size="16" font-weight="bold">МЕТАЛЛ блестящий</text>
+  <text x="140" y="278" text-anchor="middle" font-size="12" fill="#555">очень контрастный, резкие блики,</text>
+  <text x="140" y="294" text-anchor="middle" font-size="12" fill="#555">отражает светлое и тёмное окружение</text>
+
+  <!-- металл тёртый -->
+  <circle cx="480" cy="165" r="65" fill="url(#wornmetal)" stroke="#222" stroke-width="2"/>
+  <ellipse cx="458" cy="136" rx="20" ry="12" fill="#e6e6e6" opacity="0.45"/>
+  <g stroke="#d7d7d7" stroke-width="2" opacity="0.75">
+    <line x1="440" y1="150" x2="505" y2="132"/>
+    <line x1="455" y1="188" x2="525" y2="174"/>
+    <line x1="432" y1="180" x2="492" y2="204"/>
+    <line x1="475" y1="120" x2="520" y2="112"/>
+  </g>
+  <text x="480" y="255" text-anchor="middle" font-size="16" font-weight="bold">МЕТАЛЛ тёртый</text>
+  <text x="480" y="278" text-anchor="middle" font-size="12" fill="#555">блик размыт, царапины и потёртости</text>
+  <text x="480" y="294" text-anchor="middle" font-size="12" fill="#555">на выступающих рёбрах</text>
+
+  <!-- дерево -->
+  <circle cx="820" cy="165" r="65" fill="#9b6438" stroke="#222" stroke-width="2"/>
+  <path d="M770 145 Q810 125 870 140" fill="none" stroke="#5f381f" stroke-width="4"/>
+  <path d="M765 178 Q820 155 874 175" fill="none" stroke="#6f4428" stroke-width="4"/>
+  <path d="M778 205 Q820 190 860 207" fill="none" stroke="#5f381f" stroke-width="3"/>
+  <ellipse cx="790" cy="130" rx="14" ry="8" fill="#d29a60" opacity="0.45"/>
+  <text x="820" y="255" text-anchor="middle" font-size="16" font-weight="bold">ДЕРЕВО</text>
+  <text x="820" y="278" text-anchor="middle" font-size="12" fill="#555">мягкий тёплый свет, волокна идут</text>
+  <text x="820" y="294" text-anchor="middle" font-size="12" fill="#555">вдоль формы, блик слабый</text>
+
+  <!-- линия -->
+  <line x1="50" y1="325" x2="910" y2="325" stroke="#ddd" stroke-width="2"/>
+
+  <!-- ряд 2 -->
+  <!-- ткань -->
+  <circle cx="140" cy="430" r="65" fill="url(#soft)" stroke="#222" stroke-width="2"/>
+  <g stroke="#8c8177" stroke-width="2" fill="none" opacity="0.8">
+    <path d="M90 410 Q140 430 190 405"/>
+    <path d="M88 440 Q140 460 192 435"/>
+    <path d="M100 465 Q140 480 180 460"/>
+    <path d="M112 380 Q125 435 105 482"/>
+    <path d="M160 375 Q155 435 172 488"/>
+  </g>
+  <ellipse cx="118" cy="402" rx="20" ry="12" fill="#fff" opacity="0.25"/>
+  <text x="140" y="520" text-anchor="middle" font-size="16" font-weight="bold">ТКАНЬ</text>
+  <text x="140" y="543" text-anchor="middle" font-size="12" fill="#555">почти нет блика, мягкие переходы,</text>
+  <text x="140" y="559" text-anchor="middle" font-size="12" fill="#555">переплетение/складки огибают форму</text>
+
+  <!-- кожа -->
+  <circle cx="480" cy="430" r="65" fill="#6f4428" stroke="#222" stroke-width="2"/>
+  <ellipse cx="458" cy="398" rx="21" ry="12" fill="#e8c39a" opacity="0.45"/>
+  <g stroke="#3f2618" stroke-width="2" fill="none" opacity="0.85">
+    <path d="M435 420 Q470 410 520 420"/>
+    <path d="M430 452 Q475 440 528 452"/>
+    <path d="M455 378 Q480 430 450 490"/>
+    <path d="M505 380 Q490 430 515 488"/>
+  </g>
+  <g stroke="#c48a5c" stroke-width="1.5" opacity="0.55">
+    <line x1="440" y1="404" x2="470" y2="398"/>
+    <line x1="500" y1="430" x2="530" y2="425"/>
+    <line x1="455" y1="470" x2="490" y2="464"/>
+  </g>
+  <text x="480" y="520" text-anchor="middle" font-size="16" font-weight="bold">КОЖА</text>
+  <text x="480" y="543" text-anchor="middle" font-size="12" fill="#555">заметный, но не зеркальный блик;</text>
+  <text x="480" y="559" text-anchor="middle" font-size="12" fill="#555">потёртости светлее на выступах</text>
+
+  <!-- пластик -->
+  <circle cx="820" cy="430" r="65" fill="url(#plastic)" stroke="#222" stroke-width="2"/>
+  <ellipse cx="795" cy="398" rx="18" ry="10" fill="#fff" opacity="0.85"/>
+  <path d="M775 470 Q820 490 865 465" stroke="#fff2a0" stroke-width="4" fill="none" opacity="0.45"/>
+  <text x="820" y="520" text-anchor="middle" font-size="16" font-weight="bold">ПЛАСТИК / РЕЗИНА</text>
+  <text x="820" y="543" text-anchor="middle" font-size="12" fill="#555">яркий локальный цвет, гладкий блик,</text>
+  <text x="820" y="559" text-anchor="middle" font-size="12" fill="#555">но не такой сложный, как у металла</text>
+
+  <!-- керамика: маленький бонус-этюд в нижней строке -->
+  <rect x="230" y="570" width="500" height="72" rx="10" fill="#eef3fa" stroke="#9fb5d6" stroke-width="2"/>
+  <circle cx="275" cy="606" r="26" fill="url(#ceramic)" stroke="#222" stroke-width="1.5"/>
+  <ellipse cx="265" cy="595" rx="8" ry="5" fill="#fff"/>
+  <text x="320" y="600" font-size="15" font-weight="bold" fill="#355d92">КЕРАМИКА</text>
+  <text x="320" y="622" font-size="13" fill="#355d92">глянцевая глазурь, чистый узкий блик</text>
+
+  <!-- правило -->
+  <rect x="230" y="654" width="500" height="32" rx="8" fill="#fff4d6" stroke="#e0b84a" stroke-width="2"/>
+  <text x="480" y="675" text-anchor="middle" font-size="14" font-weight="bold" fill="#7a5a00">Сначала форма и свет → потом текстура. Не наоборот.</text>
+</svg>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" font-family="Arial, sans-serif">
+  <rect width="760" height="470" fill="#FAFAF7"/>
+  <text x="380" y="30" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">Ограниченная палитра: 4 «тюбика» — а выглядит как сто</text>
+
+  <!-- палитра Зорна -->
+  <text x="40" y="64" font-size="15" font-weight="bold" fill="#222">Палитра Зорна (Zorn palette): красный, охра, чёрный, белый</text>
+  <g stroke="#333">
+    <rect x="40" y="74" width="70" height="44" fill="#B33A2B"/>
+    <rect x="116" y="74" width="70" height="44" fill="#D9A44E"/>
+    <rect x="192" y="74" width="70" height="44" fill="#26221F"/>
+    <rect x="268" y="74" width="70" height="44" fill="#F5EFE6"/>
+  </g>
+  <g font-size="11" fill="#333" text-anchor="middle">
+    <text x="75" y="132">красный</text><text x="151" y="132">охра</text>
+    <text x="227" y="132">чёрный</text><text x="303" y="132">белый</text>
+  </g>
+  <text x="360" y="90" font-size="12" fill="#333">Из четырёх цветов Зорн писал портреты,</text>
+  <text x="360" y="106" font-size="12" fill="#333">где кожа живее, чем у иных с 40 красками.</text>
+  <text x="360" y="126" font-size="11" fill="#666">Все замесы родственны — гармония бесплатно.</text>
+
+  <!-- замесы -->
+  <text x="40" y="170" font-size="15" font-weight="bold" fill="#222">Что из них замешивается — это уже почти вся кожа:</text>
+  <g stroke="#333">
+    <rect x="40" y="182" width="64" height="40" fill="#E8C4A2"/>
+    <rect x="110" y="182" width="64" height="40" fill="#D9A184"/>
+    <rect x="180" y="182" width="64" height="40" fill="#B97F66"/>
+    <rect x="250" y="182" width="64" height="40" fill="#8A5A4A"/>
+    <rect x="320" y="182" width="64" height="40" fill="#5E3E34"/>
+    <rect x="390" y="182" width="64" height="40" fill="#C46A55"/>
+    <rect x="460" y="182" width="64" height="40" fill="#E0956E"/>
+  </g>
+  <g font-size="10" fill="#333" text-anchor="middle">
+    <text x="72" y="236">белый+охра</text><text x="142" y="236">+чуть красн.</text><text x="212" y="236">полутон</text>
+    <text x="282" y="236">+чёрный</text><text x="352" y="236">тень</text><text x="422" y="236">румянец</text><text x="492" y="236">терминатор</text>
+  </g>
+  <text x="540" y="200" font-size="11" fill="#666">Чёрный в Зорне работает</text>
+  <text x="540" y="214" font-size="11" fill="#666">как «синий»: тени уходят</text>
+  <text x="540" y="228" font-size="11" fill="#666">в холодный коричнево-серый.</text>
+
+  <!-- как в цифре -->
+  <rect x="40" y="260" width="680" height="86" rx="6" fill="#FFFFFF" stroke="#999"/>
+  <text x="56" y="282" font-size="13" font-weight="bold" fill="#222">Как в цифре (Krita / CSP):</text>
+  <text x="56" y="301" font-size="12" fill="#333">1. Новый слой «ПАЛИТРА» в углу холста: 4–5 мазков базовых цветов и 4–5 замесов между ними.</text>
+  <text x="56" y="319" font-size="12" fill="#333">2. Красишь ТОЛЬКО пипеткой (Ctrl) по этому слою. Селектором пользоваться запрещено.</text>
+  <text x="56" y="337" font-size="12" fill="#333">3. Хочется новый цвет? Сначала замеси его на палитре из базовых — тогда он автоматически «родственник».</text>
+
+  <!-- твоя версия -->
+  <text x="40" y="382" font-size="15" font-weight="bold" fill="#222">Твоя ограниченная палитра может быть любой — важно, что она конечная:</text>
+  <g stroke="#333">
+    <rect x="40" y="394" width="60" height="36" fill="#4E8A86"/>
+    <rect x="104" y="394" width="60" height="36" fill="#E8735A"/>
+    <rect x="168" y="394" width="60" height="36" fill="#F2D8B8"/>
+    <rect x="232" y="394" width="60" height="36" fill="#2E2B2B"/>
+    <rect x="296" y="394" width="60" height="36" fill="#C98B8B"/>
+  </g>
+  <text x="370" y="408" font-size="11" fill="#333">Пример: тил + коралл + крем + уголь + пыльная роза</text>
+  <text x="370" y="424" font-size="11" fill="#555">(перекрученная палитра из твоей 7787tughjb4444.png)</text>
+  <text x="40" y="456" font-size="12" fill="#555">Золотое правило: ограничение — это не «мало цветов», это «все цвета из одной семьи».</text>
+</svg>

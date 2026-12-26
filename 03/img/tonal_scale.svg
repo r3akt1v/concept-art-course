@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430">
+  <rect width="900" height="430" fill="#f7f5f2"/>
+  <text x="450" y="42" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#222" text-anchor="middle">Шкала тонов: от белого к чёрному — и сжатие в 3 значения</text>
+
+  <!-- 9-ступенчатая шкала -->
+  <rect x="60" y="70" width="780" height="170" rx="10" fill="#ffffff" stroke="#d8d4cc"/>
+  <text x="450" y="100" font-family="Arial, sans-serif" font-size="14" fill="#444" text-anchor="middle">Полная шкала — 9 ступеней. В реальной работе столько тонов сразу не держат в голове.</text>
+
+  <!-- квадраты 1-9, x от 100 до 800: шаг 78 -->
+  <g stroke="#999" stroke-width="1">
+    <rect x="100" y="120" width="62" height="62" fill="#ffffff"/>
+    <rect x="178" y="120" width="62" height="62" fill="#e1e1e1"/>
+    <rect x="256" y="120" width="62" height="62" fill="#c3c3c3"/>
+    <rect x="334" y="120" width="62" height="62" fill="#a6a6a6"/>
+    <rect x="412" y="120" width="62" height="62" fill="#888888"/>
+    <rect x="490" y="120" width="62" height="62" fill="#6a6a6a"/>
+    <rect x="568" y="120" width="62" height="62" fill="#4c4c4c"/>
+    <rect x="646" y="120" width="62" height="62" fill="#2f2f2f"/>
+    <rect x="724" y="120" width="62" height="62" fill="#111111"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="14" fill="#444" text-anchor="middle">
+    <text x="131" y="202">1</text>
+    <text x="209" y="202">2</text>
+    <text x="287" y="202">3</text>
+    <text x="365" y="202">4</text>
+    <text x="443" y="202">5</text>
+    <text x="521" y="202">6</text>
+    <text x="599" y="202">7</text>
+    <text x="677" y="202">8</text>
+    <text x="755" y="202">9</text>
+  </g>
+  <text x="131" y="224" font-family="Arial, sans-serif" font-size="11" fill="#777" text-anchor="middle">белый</text>
+  <text x="443" y="224" font-family="Arial, sans-serif" font-size="11" fill="#777" text-anchor="middle">средний</text>
+  <text x="755" y="224" font-family="Arial, sans-serif" font-size="11" fill="#777" text-anchor="middle">чёрный</text>
+
+  <!-- скобки групп -->
+  <path d="M 100 246 L 100 256 L 318 256 L 318 246" stroke="#555" stroke-width="1.5" fill="none"/>
+  <path d="M 334 246 L 334 256 L 552 256 L 552 246" stroke="#555" stroke-width="1.5" fill="none"/>
+  <path d="M 568 246 L 568 256 L 786 256 L 786 246" stroke="#555" stroke-width="1.5" fill="none"/>
+  <text x="209" y="276" font-family="Arial, sans-serif" font-size="13" fill="#1e7d4f" text-anchor="middle" font-weight="bold">1–3 → свет</text>
+  <text x="443" y="276" font-family="Arial, sans-serif" font-size="13" fill="#1e7d4f" text-anchor="middle" font-weight="bold">4–6 → полутон</text>
+  <text x="677" y="276" font-family="Arial, sans-serif" font-size="13" fill="#1e7d4f" text-anchor="middle" font-weight="bold">7–9 → тень</text>
+
+  <!-- сжатие в 3 значения -->
+  <rect x="60" y="292" width="780" height="118" rx="10" fill="#ffffff" stroke="#d8d4cc"/>
+  <text x="450" y="320" font-family="Arial, sans-serif" font-size="14" fill="#444" text-anchor="middle">Тот же мир в трёх тонах — так проверяют читаемость. Меньше тонов = сильнее пятно.</text>
+  <rect x="150" y="340" width="120" height="50" fill="#e8e8e8" stroke="#999"/>
+  <rect x="390" y="340" width="120" height="50" fill="#8a8a8a" stroke="#999"/>
+  <rect x="630" y="340" width="120" height="50" fill="#3d3d3d" stroke="#999"/>
+  <text x="210" y="370" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#444" text-anchor="middle">СВЕТ</text>
+  <text x="450" y="370" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">ПОЛУТОН</text>
+  <text x="690" y="370" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">ТЕНЬ</text>
+</svg>

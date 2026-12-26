@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Цвет — Теория — Курс концепт-арта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf5f8; --card:#ffffff; --ink:#3a2a33; --ink2:#8d6f7e;
+  --teal:#e0578a; --violet:#a75fc0; --line:#f3dce5; --soft:#fae9f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+/* сайдбар */
+.sidebar{width:290px;flex-shrink:0;background:var(--card);border-right:1px solid var(--line);
+  height:100vh;position:sticky;top:0;overflow-y:auto;padding:18px 14px}
+.sidebar h1{font-size:17px;margin:4px 8px 14px;line-height:1.3}
+.sidebar h1 small{display:block;font-size:12px;color:var(--ink2);font-weight:400}
+.mod{margin-bottom:4px}
+.mod-head{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;
+  cursor:pointer;user-select:none;font-weight:600;font-size:14px}
+.mod-head:hover{background:var(--soft)}
+.mod-num{width:26px;height:26px;flex-shrink:0;border-radius:8px;background:var(--soft);
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2)}
+.mod.open .mod-num{background:var(--teal);color:#fff}
+.mod-bar{height:4px;border-radius:2px;background:var(--soft);margin:3px 8px 6px 42px;overflow:hidden}
+.mod-bar i{display:block;height:100%;width:0%;background:var(--teal);border-radius:2px;transition:width .3s}
+.mod-links{display:none;padding:0 0 6px 42px}
+.mod.open .mod-links{display:block}
+.mod-links a{display:block;padding:4px 8px;font-size:13.5px;color:var(--ink2);border-radius:8px}
+.mod-links a:hover{color:var(--ink);background:var(--soft);text-decoration:none}
+.mod-links a.active{color:var(--violet);font-weight:600;background:#f5e6f8}
+.home-link{display:block;padding:7px 8px;margin-bottom:8px;font-weight:700;font-size:14px;border-radius:10px;color:var(--ink)}
+.home-link:hover{background:var(--soft);text-decoration:none}
+/* контент */
+.content{flex:1;min-width:0;padding:28px 20px 80px}
+.page{max-width:780px;margin:0 auto}
+.crumb{font-size:13px;color:var(--ink2);margin-bottom:10px}
+.crumb a{color:var(--ink2)}
+h1.pagetitle{font-size:28px;line-height:1.25;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 30px;
+  box-shadow:0 1px 4px rgba(60,50,30,.05)}
+/* типографика контента */
+.card h1{font-size:24px;margin:26px 0 12px;line-height:1.3}
+.card h2{font-size:20px;margin:30px 0 10px;line-height:1.35;padding-bottom:6px;border-bottom:2px solid var(--soft)}
+.card h3{font-size:17px;margin:22px 0 8px}
+.card h4{font-size:15px;margin:18px 0 6px}
+.card p{margin:10px 0}
+.card img{max-width:100%;height:auto;border-radius:12px;margin:8px 0;background:#fff}
+.card blockquote{margin:14px 0;padding:12px 16px;border-left:4px solid var(--teal);
+  background:#eef7f5;border-radius:0 12px 12px 0;color:#8a3a5c}
+.card blockquote p{margin:4px 0}
+.card code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px;
+  font-family:'JetBrains Mono',Consolas,monospace}
+.card pre{background:#2e2a35;color:#e8e4f0;padding:14px 16px;border-radius:12px;overflow-x:auto}
+.card pre code{background:none;color:inherit;padding:0}
+.card table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+.card table thead{display:table-header-group}
+.card table.tablefix{display:table}
+.card th,.card td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.card th{background:var(--soft);font-weight:600}
+.card tr:nth-child(even) td{background:#fdf8fa}
+.card hr{border:none;border-top:2px solid var(--soft);margin:26px 0}
+.card ul,.card ol{padding-left:24px}
+.card li{margin:5px 0}
+/* чекбоксы */
+li.task{list-style:none;margin-left:-20px}
+li.task input[type=checkbox]{appearance:none;width:19px;height:19px;border:2px solid #dfb8c9;
+  border-radius:6px;vertical-align:-4px;margin-right:9px;cursor:pointer;position:relative;background:#fff;transition:all .15s}
+li.task input[type=checkbox]:checked{background:var(--teal);border-color:var(--teal)}
+li.task input[type=checkbox]:checked::after{content:'';position:absolute;left:5px;top:1.5px;
+  width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+li.task.done{color:var(--ink2)}
+li.task.done .tasktext{text-decoration:line-through;text-decoration-color:#d0a4b8}
+.progressline{display:flex;align-items:center;gap:10px;margin:14px 0;padding:10px 14px;
+  background:var(--soft);border-radius:12px;font-size:13.5px;color:var(--ink2)}
+.progressline .cnt{white-space:nowrap;min-width:44px}
+.progressline .bar{flex:1;height:6px;border-radius:3px;background:#f0d8e2;overflow:hidden}
+.progressline .bar i{display:block;height:100%;background:var(--teal);width:0%;transition:width .3s}
+/* навигация пред/след */
+.prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.prevnext a{flex:1;max-width:48%;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;font-size:14px;color:var(--ink)}
+.prevnext a:hover{border-color:var(--teal);text-decoration:none}
+.prevnext .lbl{font-size:12px;color:var(--ink2);display:block}
+.prevnext a.next{text-align:right}
+/* главная */
+.hero{background:linear-gradient(135deg,#c05fc5 0%,#e0578a 55%,#f082a8 100%);border-radius:20px;color:#fff;
+  padding:34px 30px;margin-bottom:24px}
+.hero h1{margin:0 0 8px;font-size:27px}
+.hero p{margin:4px 0;opacity:.92;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stats span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:99px;font-size:13px}
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:8px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+  display:flex;flex-direction:column;gap:6px;transition:all .15s;color:var(--ink)}
+.mcard:hover{border-color:var(--teal);box-shadow:0 3px 12px rgba(224,87,138,.15);text-decoration:none;transform:translateY(-2px)}
+.mcard .num{font-size:12px;color:var(--violet);font-weight:700}
+.mcard .ttl{font-weight:700;font-size:15.5px;line-height:1.3}
+.mcard .dsc{font-size:13px;color:var(--ink2);flex:1}
+.mcard .wks{font-size:12px;color:var(--teal);font-weight:600}
+.mcard .bar{height:5px;border-radius:3px;background:var(--soft);overflow:hidden}
+.mcard .bar i{display:block;height:100%;width:0%;background:var(--teal)}
+/* работы Шу в разборе */
+.workrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px}
+.worklink{display:block;flex:1 1 200px;max-width:340px}
+.workimg{width:100%;border-radius:12px;border:1px solid var(--line);display:block;
+  transition:transform .15s, box-shadow .15s}
+.worklink:hover .workimg{transform:scale(1.015);box-shadow:0 4px 14px rgba(60,50,30,.14)}
+/* гамбургер */
+.burger{display:none;position:fixed;top:12px;left:12px;z-index:60;width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;line-height:1;padding:9px}
+.overlay{display:none}
+@media (max-width:900px){
+  .burger{display:block}
+  .sidebar{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);transition:transform .25s;width:300px}
+  .sidebar.show{transform:none}
+  .overlay.show{display:block;position:fixed;inset:0;background:rgba(40,35,50,.35);z-index:40}
+  .content{padding:66px 14px 60px}
+  .card{padding:20px 18px}
+  h1.pagetitle{font-size:23px}
+  .card h1{font-size:21px}
+}
+@media print{.sidebar,.burger,.prevnext,.progressline{display:none}.content{padding:0}}
+</style>
+</head>
+<body data-page="04_teoriya">
+<button class="burger" onclick="burger()" aria-label="меню">☰</button>
+<div class="overlay" onclick="burger()"></div>
+<div class="layout">
+<nav class="sidebar">
+  <h1>Курс концепт-арта<small>от нуля до портфолио · 26 недель</small></h1>
+  <a class="home-link" href="../index.html">⌂ Главная</a>
+<div class="mod" data-pages="00_index 00_analiz 00_programmy 00_raspisanie 00_praktika_start 00_razminki 00_treker 00_resursy_obshie 00_glossary"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">00</span><span>Старт</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../00/index.html">★ Обзор</a><a href="../00/analiz.html">Разбор твоих работ</a><a href="../00/programmy.html">Программы</a><a href="../00/raspisanie.html">Расписание</a><a href="../00/praktika_start.html">Практика старта</a><a href="../00/razminki.html">Разминки</a><a href="../00/treker.html">Трекер прогресса</a><a href="../00/resursy_obshie.html">Ресурсы общие</a><a href="../00/glossary.html">Словарик</a></div></div>
+<div class="mod" data-pages="01_index 01_teoriya 01_praktika 01_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">01</span><span>Конструкция и формы</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../01/index.html">★ Обзор</a><a href="../01/teoriya.html">Теория</a><a href="../01/praktika.html">Практика</a><a href="../01/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="02_index 02_teoriya 02_praktika 02_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">02</span><span>Перспектива</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../02/index.html">★ Обзор</a><a href="../02/teoriya.html">Теория</a><a href="../02/praktika.html">Практика</a><a href="../02/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="03_index 03_teoriya 03_praktika 03_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">03</span><span>Тон и свет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../03/index.html">★ Обзор</a><a href="../03/teoriya.html">Теория</a><a href="../03/praktika.html">Практика</a><a href="../03/resursy.html">Ресурсы</a></div></div>
+<div class="mod open" data-pages="04_index 04_teoriya 04_praktika 04_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">04</span><span>Цвет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="index.html">★ Обзор</a><a class="active" href="teoriya.html">Теория</a><a href="praktika.html">Практика</a><a href="resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="05_index 05_teoriya 05_praktika 05_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">05</span><span>Анатомия и фигура</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../05/index.html">★ Обзор</a><a href="../05/teoriya.html">Теория</a><a href="../05/praktika.html">Практика</a><a href="../05/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="06_index 06_teoriya 06_praktika 06_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">06</span><span>Композиция</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../06/index.html">★ Обзор</a><a href="../06/teoriya.html">Теория</a><a href="../06/praktika.html">Практика</a><a href="../06/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="07_index 07_teoriya 07_praktika 07_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">07</span><span>Дизайн персонажей</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../07/index.html">★ Обзор</a><a href="../07/teoriya.html">Теория</a><a href="../07/praktika.html">Практика</a><a href="../07/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="08_index 08_teoriya 08_praktika 08_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">08</span><span>Пропсы и оружие</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../08/index.html">★ Обзор</a><a href="../08/teoriya.html">Теория</a><a href="../08/praktika.html">Практика</a><a href="../08/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="09_index 09_teoriya 09_praktika 09_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">09</span><span>Окружение</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../09/index.html">★ Обзор</a><a href="../09/teoriya.html">Теория</a><a href="../09/praktika.html">Практика</a><a href="../09/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="10_index 10_teoriya 10_praktika 10_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">10</span><span>Существа</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../10/index.html">★ Обзор</a><a href="../10/teoriya.html">Теория</a><a href="../10/praktika.html">Практика</a><a href="../10/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="11_index 11_teoriya 11_praktika 11_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">11</span><span>Пайплайн и инструменты</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../11/index.html">★ Обзор</a><a href="../11/teoriya.html">Теория</a><a href="../11/praktika.html">Практика</a><a href="../11/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="12_index 12_teoriya 12_praktika 12_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">12</span><span>Портфолио и финальный проект</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../12/index.html">★ Обзор</a><a href="../12/teoriya.html">Теория</a><a href="../12/praktika.html">Практика</a><a href="../12/resursy.html">Ресурсы</a></div></div>
+</nav>
+<main class="content">
+<div class="page">
+<div class="crumb"><a href="../index.html">Главная</a> · Цвет · недели 7–8</div><h1 class="pagetitle">Цвет — Теория</h1><div class="card"><h1>Модуль 04. Цвет — теория</h1>
+<blockquote>
+<p>Один урок = один день. Прочитала — сразу крась в <a href="praktika.html">практика.md</a>. Главная книга модуля — James Gurney «Color and Light» (Цвет и свет): её написал художник, который рисует динозавров в реальных городах, и там всё по-честному. Marco Bucci на YouTube — твой второй учитель цвета, ссылки в <a href="resursy.html">ресурсы.md</a>.</p>
+</blockquote>
+<hr>
+<h2>Урок 1. Цветовой круг и три ручки цвета</h2>
+<h3>Цвет — это не «красный» или «синий»</h3>
+<p>Когда ты говоришь «покрашу волосы коричневым» — ты ничего не сказала. Коричневый может быть рыжим или мышиным, почти чёрным или почти бежевым, ярким или пыльным. Любой цвет описывается <strong>тремя числами</strong>, и в селекторе цвета Krita и CSP у тебя есть три ручки:</p>
+<p><img alt="" src="img/02_hsv.svg"></p>
+<ul>
+<li><strong>H (Hue, оттенок)</strong> — «какой это цвет». Расположение на цветовом круге, в градусах от 0 до 360. Красный — 0°, жёлтый — 60°, зелёный — 120°, голубой (циан) — 180°, синий — 240°, пурпурный — 300°.</li>
+<li><strong>S (Saturation, насыщенность)</strong> — «насколько цвет чистый». 100% — кислотный, чистый цвет. 0% — серый. Всё «пыльное», «приглушённое», «пастельное» — это про низкую или среднюю S.</li>
+<li><strong>V (Value, яркость/тон)</strong> — «насколько светлый». 0% — чёрный. Это та самая тональность из модуля 03.</li>
+</ul>
+<p>Проверь себя: открой селектор цвета в Krita (двойной клик по цвету вверху) и потаскай три ползунка по очереди, держа две другие неподвижными. 5 минут — и ты больше никогда не будешь путаться, «какого цвета тень».</p>
+<p><strong>Важно про Krita:</strong> в настройках селектора можно выбрать модель HSV или HSY. HSY — с «воспринимаемой» яркостью: жёлтый будет светлее синего, как в жизни. Советую HSY (Settings → Configure Krita → Color Selector Settings → тип HSY). В CSP аналогично работает круг HSV.</p>
+<h3>Цветовой круг</h3>
+<p><img alt="" src="img/01_cvetovoy_krug.svg"></p>
+<p>Круг — это карта всех оттенков. Три вещи, которые надо о нём знать наизусть:</p>
+<ol>
+<li><strong>Напротив — враги-друзья (комплементарные).</strong> Жёлтый ↔ синий, красный ↔ циан, оранжевый ↔ лазурный. Рядом они усиливают друг друга, в смеси — гасят до серого. Это главный источник контраста в цвете.</li>
+<li><strong>Рядом — родственники (аналоговые).</strong> Соседние 2–4 цвета всегда «дружат» — получается спокойная, цельная гамма.</li>
+<li><strong>Теплота относительна.</strong> Пунктир на схеме делит круг на тёплую и холодную половины, но это не абсолют: зелёный теплее синего, но холоднее жёлтого. «Тёплый» и «холодный» всегда сравнение двух цветов, а не свойство одного.</li>
+</ol>
+<p>Твоя пара фиолет+бирюза из <code>14.jpg</code> — смотри на круг: это почти раздельная комплементарная схема. Ты её нашла интуитивно; теперь ты знаешь, где она живёт, и сможешь находить такие же нарочно.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Выбирать цвет только по кругу, не трогая S и V — получаются «пластиковые» цвета из детской раскраски.</li>
+<li>Думать, что «тёплый цвет» существует сам по себе. Теплота — всегда <em>относительно соседа</em>.</li>
+<li>Использовать чистый чёрный и чистый белый. В жизни их почти нет; в живописи они мертвят всё вокруг.</li>
+</ul>
+<hr>
+<h2>Урок 2. Цвет ≠ тон: главное разделение</h2>
+<p>Вспомни модуль 03: тон — это структура картинки, скелет. Цвет — одежда на этом скелете. <strong>Если скелет сломан, никакая одежда не спасёт.</strong> Поэтому первый закон цвета:</p>
+<blockquote>
+<p>Картинка, которая разваливается в ч/б, разваливается и в цвете. Просто в цвете это труднее заметить.</p>
+</blockquote>
+<p><img alt="" src="img/05_ton_otdelno_ot_cveta.svg"></p>
+<h3>Две ловушки</h3>
+<p><strong>Ловушка 1: «яркий» не значит «светлый».</strong> Чистый жёлтый и чистый синий оба насыщенные на 100% — но жёлтый по тону светлый, а синий тёмный. Если ты освещаешь предмет, двигая только насыщенность, а не тон — света не будет.</p>
+<p><strong>Ловушка 2: разный цвет, одинаковый тон.</strong> Коралловый и приглушённый бирюзовый рядом могут «звенеть» и дрожать — а в ч/б слиться в одно серое пятно. Посмотри на свою палитру из <code>7787tughjb4444.png</code> на схеме выше: коралл и пыльная роза почти одного тона. Для теней и полутонов это нормально, но если такой парой разделить фигуру и фон — фигура растворится.</p>
+<h3>Проверка за 5 секунд</h3>
+<p>Сделай себе постоянную привычку — слой-проверка:
+- <strong>Krita:</strong> создай в самом верху слой, залей его белым (или чёрным) и поставь режим смешивания <strong>Color (Цвет)</strong>. Включил глазок — картинка чёрно-белая, выключил — цветная. (Ещё вариант: Слой → Новый слой-фильтр → Обесцветить.)
+- <strong>CSP:</strong> новый слой наверху, заливка серым, режим <strong>Цвет (Color)</strong> в списке режимов слоя.</p>
+<p>Щёлкай глазком каждые полчаса работы. В ч/б должны читаться: персонаж отдельно от фона, лицо отдельно от волос, главный акцент — как самое тёмное или самое светлое пятно.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>«Осветлять» цвет белым (берёшь тот же оттенок и тянешь V вверх, S вниз к белому) — получается мел, а не свет.</li>
+<li>Разделять важные элементы только оттенком, а не тоном — в ч/б они сливаются.</li>
+<li>Начинать работу сразу в цвете, не построив тон.</li>
+</ul>
+<hr>
+<h2>Урок 3. Температура: тёплый свет — холодная тень</h2>
+<p>Это самое важное правило модуля. То самое, которого не хватает в <code>киса2.jpg</code>, чтобы цвет стал «воздушным», а не плоским.</p>
+<blockquote>
+<p><strong>Свет и тень всегда разной температуры.</strong> Тёплый свет — холодная тень. Холодный свет — тёплая тень.</p>
+</blockquote>
+<p><img alt="" src="img/04_teplyy_svet_holodnaya_ten.svg"></p>
+<h3>Почему так</h3>
+<p>Представь солнечный день. Солнце — жёлтое, тёплое. Всё, что освещено, залито тёплым светом. А тень? В тень солнце не попадает — но туда попадает <strong>небо</strong>, а оно синее. Тень на снегу зимой — синяя, ты это видела сто раз. Тень «свободна» от жёлтого света и берёт цвет второго источника — неба, окружения.</p>
+<p>Теперь обратная ситуация: пасмурный день или свет из окна зимой. Небо — серо-голубое, холодное, оно заливает всё. А тень и полутень, наоборот, уходят в тепло — там остаётся собственный цвет предмета и отражения от тёплых поверхностей вокруг (стены, пол, одежда).</p>
+<h3>Как это применять — практический рецепт</h3>
+<p>Не нужно превращать тень в синюю, а свет в оранжевый. Сдвиг температуры — маленький, но он должен БЫТЬ:</p>
+<ol>
+<li>Покрасила базовую тень на коже? Сдвинь её оттенок на 10–20° по кругу <strong>в сторону, противоположную свету</strong>.</li>
+<li>Тёплый свет (закат, лампа, костёр): тень холоднее — уходит к синему/фиолетовому, свет теплее — к жёлто-оранжевому.</li>
+<li>Холодный свет (окно зимой, луна, экран): тень теплее и часто <em>насыщеннее</em> — кирпично-красная, коричневая.</li>
+<li><strong>Терминатор</strong> (граница света и тени) — самое насыщенное место на форме. Именно там прячется чистый оранжево-красный на коже, чистый цвет на любом предмете. Это называется «сочность» (color vibration) — смотри на схеме подпись «терминатор: S↑».</li>
+</ol>
+<h3>Пример из индустрии</h3>
+<p>Открой любой кадр «Унесённых призраками» или «Ходячего замка» — везде тёплый свет/холодная тень на персонажах. Услышь правило обратное в «Зверополисе» в ночных сценах: холодный лунный свет, а тени коричнево-тёплые. Marco Bucci называет это «the temperature game» — игра температур. Картинка без этой игры мертва, даже если все цвета по отдельности красивые.</p>
+<h3>Проверка</h3>
+<p>Сравни: в <code>3.jpg</code> кожа затенена тем же персиковым, только темнее — температура не меняется. Это и есть «плоскость». А теперь представь те же тени, сдвинутые в холодный розово-сиреневый, а свет — в тёплый жёлто-персиковый. Кожа сразу «дышит». Ты сделаешь это в практике урока 7.</p>
+<hr>
+<h2>Урок 4. Локальный цвет и влияние окружения</h2>
+<h3>Локальный цвет (local color)</h3>
+<p><strong>Локальный цвет</strong> — цвет предмета «сам по себе», при нейтральном белом свете, без теней и бликов. Красная куртка, жёлтая ручка тесака, каштановые волосы. Когда ты красишь плоский цвет (flats) — ты задаёшь именно локальные цвета.</p>
+<p>Важно понимать: <strong>локального цвета на финальной картинке почти не видно.</strong> Свет, тень, рефлексы, атмосфера — все перекрашивают каждый участок. Локальный цвет — это отправная точка, а не результат. Ошибка <code>киса2.jpg</code> — остановиться на отправной точке.</p>
+<h3>Окружение перекрашивает всё</h3>
+<p>Ни один предмет не существует в вакууме. На каждую поверхность влияют:</p>
+<ol>
+<li><strong>Цвет источника света.</strong> Синий неон — всё в холодном. Свеча — всё в оранжевом. Персонаж у окна зимой и тот же персонаж у камина — два разных персонажа по цвету.</li>
+<li><strong>Рефлексы (отражённый свет).</strong> Свет бьёт в пол → отражается вверх → подсвечивает челюсть, подбородок, низ носа снизу. Красная куртка отражает красный на подбородок. Зелёная трава — зелёный рефлекс на ногах. В тени рефлекс — главный источник «воздуха»: он отделяет форму от глухой черноты.</li>
+<li><strong>Атмосфера.</strong> Дальние планы светлее, холоднее и менее контрастные (про это подробно в модуле 09).</li>
+</ol>
+<p>Простое правило для стилизованной работы: <strong>добавь персонажу два слоя влияния — цвет света (в светлой части) и цвет окружения (в теневой).</strong> Третьего не нужно, картинка уже соберётся.</p>
+<h3>Пример</h3>
+<p>В твоей <code>14.jpg</code> это уже интуитивно происходит: персонаж на лестнице подхватывает фиолетово-бирюзовую гамму подъезда — поэтому он не выглядит наклеенным. Теперь делай это осознанно: перед покраской спроси себя «какого цвета здесь воздух?» — и добавь его везде.</p>
+<hr>
+<h2>Урок 5. Гармонии и ограниченные палитры</h2>
+<h3>Четыре базовые схемы</h3>
+<p><img alt="" src="img/03_garmonii.svg"></p>
+<ul>
+<li><strong>Аналоговая</strong> — 2–4 соседа по кругу (например, жёлтый + оранжевый + красный). Спокойно, цельно, «уютно». Идеальна для тихих сцен. Минус: легко стать скучной — нужен контраст тона.</li>
+<li><strong>Комплементарная</strong> — два цвета напротив (синий + жёлтый). Максимальная энергия. Именно она в твоей <code>fdgdgdggdggdg.jpg</code>: жёлтое платье + фиолетовый фон (почти синий) — картинка «горит».</li>
+<li><strong>Триада</strong> — три цвета через 120° (красный + жёлтый + синий, или фиолет + зелень + оранж). Ярко, мультяшно, легко переборщить.</li>
+<li><strong>Раздельная комплементарная (split-complementary)</strong> — цвет + два соседа его противоположности. Контраст есть, но мягче, чем в чистой комплементарной. Твоя фиолет+бирюза+тепло кожи в <code>14.jpg</code> — она самая.</li>
+</ul>
+<h3>Главное правило — НЕ поровну</h3>
+<p>Посмотри на полоски под схемами: <strong>60 / 30 / 10</strong>. Главный цвет занимает большую часть картинки, второй — поддержка, третий — маленький акцент. Два комплементарных цвета в пропорции 50/50 будут драться до тошноты. В <code>fdgdgdggdggdg.jpg</code> ты интуитивно сделала правильно: фиолетовый — фон (много), жёлтое — платье (средне), зелёные глаза и тыква — акценты (мало).</p>
+<h3>Ограниченные палитры</h3>
+<p><img alt="" src="img/10_ogranichennaya_palitra.svg"></p>
+<p>Приём из классической живописи: художник берёт <strong>3–4 основных цвета</strong> и смешивает всё остальное только из них. Знаменитый пример — палитра Зорна (Zorn palette): красный, жёлтая охра, чёрный, белый. Из этих четырёх шведский художник Андерс Зорн писал портреты, где кожа выглядит живее, чем у иных с сорока красками.</p>
+<p>Зачем тебе, цифровому художнику с миллионом цветов, ограничения? Три причины:
+1. <strong>Автоматическая гармония.</strong> Если все цвета замешаны из одних «тюбиков», они все родственники — картинка цельная сама по себе.
+2. <strong>Скорость.</strong> Не надо выбирать из миллиона — выбираешь из пяти замесов.
+3. <strong>Стиль.</strong> Ограничение = узнаваемость. Постерные, «печатные» работы, которые ты любишь, почти все на ограниченных палитрах.</p>
+<p><strong>Как в цифре:</strong> в Krita создай отдельный слой-«палитру» в углу холста, положи на него 4–5 мазков базовых цветов и 3–4 замеса между ними. Пипеткой (Ctrl) бери цвет только оттуда. В CSP можно сделать то же или использовать панель «Набор цветов» (Color Set) — сохрани туда палитру документом.</p>
+<h3>Инструмент-помощник</h3>
+<p>В Krita есть докер <strong>Gamut Masks</strong> (Маски цветового охвата): Настройки → Панели (Dockers) → Gamut Masks. Выбираешь форму маски (триада, комплементарная...), накидываешь на цветовой круг — и селектор показывает, какие цвета «разрешены». Отличная тренировка глаза.</p>
+<hr>
+<h2>Урок 6. Палитра под настроение и акценты</h2>
+<h3>Цвет — это эмоция, а не предмет</h3>
+<p>Вопрос «какого цвета её куртка?» — неправильный вопрос. Правильный: <strong>«что должен почувствовать зритель?»</strong> Куртка может быть любого цвета, который поддерживает это чувство.</p>
+<p><img alt="" src="img/09_palitry_nastroenie.svg"></p>
+<p>Смотри на строки палитр: настроение делает не оттенок сам по себе, а <strong>соотношение</strong> — сколько тёмного, сколько светлого, насколько всё насыщено, и где единственный яркий укол. Тревога — это не «зелёный цвет», это много грязно-тёмного + чуть кислотного + один красный укол. Уют — много тёплого среднетонового + низкий контраст.</p>
+<p>Твоя работа <code>bath.jpg</code> — готовый пример: болезненный зелёный, много серо-зелёной плитки, приглушённость — и маленькое красное (кровь) как акцент. Зритель считывает тревогу за секунду. Это работает — теперь собирай такое по заказу.</p>
+<h3>Формула палитры-настроения</h3>
+<ol>
+<li><strong>Доминирующий цвет</strong> — самая большая площадь (фон, воздух, атмосфера).</li>
+<li><strong>1–2 поддерживающих</strong> — одежда, предметы, второстепенное.</li>
+<li><strong>Акцент</strong> — самый насыщенный или самый контрастный по тону цвет картинки. Ложится туда, куда должен смотреть зритель: лицо, руки, важный предмет. Акцент ОДИН. Два акцента — уже спор, три — базар.</li>
+</ol>
+<p>В <code>fdgdgdggdggdg.jpg</code> акцент — зелёные глаза: единственный зелёный в жёлто-фиолетовой картинке, и он в глазах. Поэтому от её взгляда невозможно оторваться. Ты это сделала интуитивно — теперь у этого есть название и кнопка «повторить».</p>
+<h3>Как собрать свою палитру-настроение (пошагово)</h3>
+<ol>
+<li>Одним словом запиши эмоцию: «одиночество», «угроза», «нежность», «сонливость».</li>
+<li>Выбери доминирующий оттенок по кругу + реши тональный диапазон: картинка в целом тёмная, светлая или средняя? (Тон решает настроение сильнее оттенка!)</li>
+<li>Найди к нему 1–2 поддерживающих по одной из схем гармоний.</li>
+<li>Выбери акцент — чаще всего комплементарный к доминирующему или просто самый светлый/тёмный.</li>
+<li>Нарисуй 5 полосок в пропорции их площади в картинке — как на схеме выше. Это и есть твоя палитра. В практике ты сделаешь три таких к одной и той же работе.</li>
+</ol>
+<hr>
+<h2>Урок 7. Цвет кожи: она не одного цвета</h2>
+<h3>Кожа — это три зоны</h3>
+<p>Посмотри на <code>Юля.jpeg</code>: ты уже положила румянец — и лицо сразу ожило по сравнению с другими работами. Это правильный инстинкт. Теперь система:</p>
+<p><img alt="" src="img/06_kozha_zony.svg"></p>
+<p>Классическое наблюдение живописцев: лицо делится на три цветовые зоны, потому что кожа разной толщины и с разным количеством сосудов:
+- <strong>Лоб — желтее</strong> (охристый подтон): кость близко, сосудов мало.
+- <strong>Середина — щёки, нос, уши, губы — краснее</strong>: тонкая кожа, много крови. Сюда же ноздри, веки, мочки.
+- <strong>Низ — подбородок, челюсть — холоднее</strong>: чуть сиреневее или оливковее (у блондинов — даже серовато-голубоватая зона щетины, у девушек просто холодный подтон).</p>
+<p>Не рисуй эти зоны пятнами клоунского макияжа — это мягкие сдвиги оттенка на 5–15° по кругу. Но именно они делают кожу живой. Плюс мелкие точки красного: крылья носа, внутренние углы глаз, губы, уши, кончики пальцев, колени (!).</p>
+<h3>Как красить тень кожи без «грязи»</h3>
+<p>Смотри на нижние полоски схемы. Грязь получается, когда ты берёшь цвет кожи и просто затемняешь его серым/чёрным (падает и V, и S). Живая тень — иная:</p>
+<blockquote>
+<p><strong>В тени кожи оттенок сдвигается к красному/розовому/фиолетовому, а насыщенность держится или растёт.</strong></p>
+</blockquote>
+<p>Рецепт: база → тень на 15–25° ближе к красному или фиолетовому по кругу, S не ниже базовой, V ниже. А на границе света и тени (терминатор) — самый насыщенный оранжево-красный мазок. У смуглой кожи всё то же самое, просто вся лестница ниже по тону; у очень бледной — выше.</p>
+<h3>Кожа реагирует на свет первой</h3>
+<p>Кожа полупрозрачная — свет частично проходит сквозь неё (subsurface scattering, подповерхностное рассеивание). Поэтому против яркого света уши, ноздри и пальцы светятся красным — как фонарик сквозь пальцы в темноте, ты это делала в детстве. Один такой штрих на ухе или носу — и рендер дорожает в разы. Не злоупотребляй: это приправа.</p>
+<hr>
+<h2>Урок 8. Режимы слоёв: Multiply, Overlay, Color, Gradient Map</h2>
+<p>До этого момента мы говорили про цвет как художники. Теперь — как цифровые художники. Режимы смешивания (blending modes) — это кнопки, которые меняют то, как слой ложится на нижние. Ниже — рабочая четвёрка, закрывающая 95% покраски. Остальные (Screen, Soft light, Hue...) — вариации этих же идей.</p>
+<p><img alt="" src="img/08_rezhimy_sloev.svg"></p>
+<h3>Multiply (Умножение) — тени</h3>
+<p>Логика: «умножает» цвета, всегда делает темнее. Белый в Multiply невидим, любой другой цвет — как цветное стекло поверх.
+- <strong>Применение:</strong> слой теней поверх плоских цветов. Заливаешь форму тени сиреневато-синим или тёплым коричневым (по температурному правилу из урока 3!) — и все локальные цвета под ним затеняются каждый по-своему. Никогда — слышишь, никогда — не крась тени серым или чёрным в Multiply, это и есть «грязь».
+- Krita: режим называется <strong>Multiply</strong> в списке режимов слоя. CSP: <strong>Умножение (Multiply)</strong> там же.
+- Чтобы тень не вылезала за персонажа — обтравочная маска: в Krita значок «наследовать альфу» (alpha inheritance, кнопка-гребёнка рядом со слоем) или группа с обтравкой; в CSP — галочка «Clip at Layer Below» (обтравить по нижнему слою) на слое теней.</p>
+<h3>Overlay (Перекрытие) — цветной свет и сочность</h3>
+<p>Логика: светлое становится светлее, тёмное — темнее, средний серый невидим. Цвет в Overlay усиливает насыщенность нижележащего.
+- <strong>Применение:</strong> тёплый оранжево-жёлтый мазок в Overlay поверх освещённой стороны — свет стал тёплым и сочным. Холодный голубой — лунный свет.
+- <strong>Add / Linear Dodge (Glow Dodge в CSP)</strong> — режим для самого яркого: неон, солнце в кадре, свечение, блики-искры. Используй цветом света, не чистым белым — белый выжжет до пятна.</p>
+<h3>Color (Цвет) — тонировки и перекраски</h3>
+<p>Логика: берёт оттенок и насыщенность со слоя, но оставляет тон нижних слоёв нетронутым.
+- <strong>Применение 1:</strong> проверка в ч/б (заливка белым/серым — урок 2).
+- <strong>Применение 2:</strong> лёгкая общая тонировка «цветом воздуха» — персонаж встаёт в сцену (урок 4).
+- <strong>Применение 3:</strong> перекрасить элемент, не трогая светотень: синяя куртка стала красной за две секунды.</p>
+<h3>Gradient Map (карта градиента) — финишная склейка</h3>
+<p>Самый мощный и недооценённый инструмент. Логика: смотрит на ТОН каждого пикселя и перекрашивает: тёмные — в цвет левого конца градиента, светлые — в цвет правого, средние — в середину.</p>
+<p><strong>Пошагово в Krita 5:</strong>
+1. Закончи покраску. Создай сведённую копию: Слой → <strong>Новый слой из видимого</strong> (New Layer from Visible).
+2. Поверх: Слой → <strong>Новый слой-фильтр</strong> (New Filter Layer) → в списке фильтров найди <strong>Градиентная карта</strong> (Gradient Map — внутри фильтра «Artistic»/«Карта градиента»; если не находится: Filters → Start filter → Gradient Map).
+3. В настройках фильтра выбери градиент: создай свой — слева тёмный фиолетово-синий (твои тени), середина — нейтральный, справа — тёплый кремовый (твои света).
+4. Поставь слою-фильтру прозрачность 15–30%.</p>
+<p><strong>Пошагово в CSP 5:</strong>
+1. Слой → <strong>Объединить видимые в новый слой</strong> (Merge visible to new layer).
+2. Слой → <strong>Новый корректирующий слой</strong> (New Correction Layer) → <strong>Карта градиента</strong> (Gradient Map).
+3. Выбери или построй градиент: тёмный конец холодный, светлый конец тёплый.
+4. Непрозрачность слоя 15–30%.</p>
+<p>Что происходит: все тени в картинке получают общий холодный хвост, все света — общее тепло. Разношёрстные элементы «склеиваются» в один мир. Это тот самый «киношный» вид, который ты видишь у артов в ArtStation и не могла понять, как это делается.</p>
+<p><strong>Важно:</strong> режимы — ускорители, а не магия. Финал всегда дорисовывай вручную обычной кистью на сведённом слое: подчистить границы, добавить искры, уточнить глаза. Стопка на схеме — это 80% работы за 20% времени; последние 20% — твоими руками.</p>
+<hr>
+<h2>Урок 9. Цветовые этюды с кадров фильмов</h2>
+<h3>Зачем перерисовывать кино</h3>
+<p>Кинематографисты столетие решают задачи цвета и света — и решают за них лучшие глаза индустрии. Кадр из фильма — это готовый правильный ответ на вопросы «какого цвета тень вечером», «как показать тревогу», «куда вести взгляд». Твоя задача — не украсть картинку, а <strong>вскрыть рецепт</strong>.</p>
+<p><img alt="" src="img/11_etyud_po_shagam.svg"></p>
+<h3>Как делать этюд (пошагово)</h3>
+<ol>
+<li><strong>Источник:</strong> film-grab.com — там тысячи кадров в хорошем качестве, рассортированные по фильмам. Плюс скриншоты из твоих игр: Clair Obscur и ZZZ имеют роскошный свет — пользуйся.</li>
+<li><strong>Холст маленький:</strong> 800–1200 px по ширине, картинку-референс рядом в PureRef. Маленький холст = нет соблазна залезть в детали.</li>
+<li><strong>Сначала прищурься на кадр</strong> и запомни 3–5 главных пятен: самое светлое, самое тёмное, самое цветное. Не видишь пятен — уменьши кадр до размера почтовой марки, там всё видно.</li>
+<li><strong>Клади пятна крупной кистью</strong>, без лайна, без деталей, 15–25 минут максимум. Лица — три мазка. Руки — одно пятно.</li>
+<li><strong>Не пипеточничай!</strong> Запрет на пипетку по референсу: подбирай цвет сам в селекторе, потом сверяй. Пипетка учит руку, селектор — глаз. (Раз в конце можно свериться пипеткой и удивиться, насколько тени холоднее, чем думала.)</li>
+<li>Финиш: подпиши этюд, что поняла — «тень на стене синяя, на полу коричневая», «лицо — единственное тёплое пятно в кадре».</li>
+</ol>
+<h3>Что именно выписывать из этюда</h3>
+<p>После каждого — одна строка в трекер или на полях файла:
+- Какая гармония у кадра (из урока 5)?
+- Где акцент и как он сделан: тоном, насыщенностью или оттенком?
+- Какая температура у света и у тени?
+- Какая пропорция 60/30/10?</p>
+<p>Двадцать таких этюдов — и у тебя в голове появляется библиотека света. Это самая быстрая прокачка цвета из существующих, ей пользуются все концептеры индустрии (у Sinix Design есть отличное видео про этюды — в ресурсах).</p>
+<hr>
+<h2>Урок 10. Color script — цветовой сценарий</h2>
+<h3>Цвет рассказывает историю</h3>
+<p>В кино и играх цвет никогда не статичен: он меняется вместе с историей. <strong>Color script</strong> — это узкая лента всех ключевых кадров фильма, где каждый кадр сведён к 3–5 цветовым пятнам. По ней видно, как цвет ведёт эмоцию зрителя: спокойствие → тревога → кульминация → разрядка. Первым так работать стал Лу Романо на «Суперсемейке» (Pixar) — с тех пор это стандарт индустрии.</p>
+<p><img alt="" src="img/07_color_script.svg"></p>
+<h3>Правила цветового сценария</h3>
+<ol>
+<li><strong>На пике истории — пик цвета.</strong> Максимальный контраст, самый насыщенный акцент картинки — в кульминационном кадре, не раньше.</li>
+<li><strong>Пику нужна тишина вокруг.</strong> Кадры до и после кульминации — приглушённые, иначе пик не выстрелит.</li>
+<li><strong>Один цвет-«герой» проходит сквозь все кадры.</strong> В примере на схеме — розовый худи твоей свинки: утром он нежный, в подъезде — фиолетовый, в схватке — почти белый в красном свете, ночью — серо-синий. Персонаж один и тот же, но цвет его меняет свет сцены. Это и есть уроки 3–4 в действии.</li>
+</ol>
+<h3>Зачем это тебе сейчас</h3>
+<p>Ты будешь делать это в мини-проекте — и это заготовка твоего мини-IP в модуле 12. Даже для одиночной иллюстрации полезно сделать «color script из одного кадра»: разложить палитру работы на 3–5 пятен и посмотреть, есть ли в ней история — или это просто красивые цвета рядом.</p>
+<hr>
+<h2>Типичные ошибки модуля (шпаргалка)</h2>
+<table>
+<thead>
+<tr>
+<th>Ошибка</th>
+<th>Признак</th>
+<th>Лечение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Раскраска-синдром</td>
+<td>цвета плоские, «киса2»-эффект</td>
+<td>температура свет/тень (урок 3) + окружение (урок 4)</td>
+</tr>
+<tr>
+<td>Грязная тень</td>
+<td>тени серые/чёрные, «высохшая» кожа</td>
+<td>сдвиг оттенка тени к красному/фиолетовому, S держать</td>
+</tr>
+<tr>
+<td>Пластиковые цвета</td>
+<td>всё насыщено на 100%</td>
+<td>почти весь реальный цвет — S 20–70%, чистый только в акценте</td>
+</tr>
+<tr>
+<td>Кислотный свет</td>
+<td>свет белым, блики белые</td>
+<td>цвет света цветной, белый — только в бликах-искрах</td>
+</tr>
+<tr>
+<td>Всё поровну</td>
+<td>палитра 50/50, цвета дерутся</td>
+<td>правило 60/30/10</td>
+</tr>
+<tr>
+<td>Цвет без тона</td>
+<td>в ч/б картинка сливается в кашу</td>
+<td>слой-проверка Color, щёлкать каждые полчаса</td>
+</tr>
+<tr>
+<td>Акцентов много</td>
+<td>смотреть не на что, всё кричит</td>
+<td>один акцент, остальное приглушить</td>
+</tr>
+<tr>
+<td>Пипетка по референсу</td>
+<td>этюд копируется, но не учит</td>
+<td>подбирать цвет вручную, сверять в конце</td>
+</tr>
+<tr>
+<td>Зоны кожи как макияж</td>
+<td>пятна румян и синяков не в тему</td>
+<td>сдвиги на 5–15° по кругу, мягкая кисть</td>
+</tr>
+<tr>
+<td>Gradient Map на 100%</td>
+<td>вся работа выжжена одним градиентом</td>
+<td>прозрачность 15–30%, потом ручная доработка</td>
+</tr>
+</tbody>
+</table></div><div class="prevnext"><a class="prev" href="index.html"><span class="lbl">← назад</span>Цвет · Обзор</a><a class="next" href="praktika.html"><span class="lbl">вперёд →</span>Цвет · Практика</a></div>
+</div>
+</main>
+</div>
+<script>window.PAGE_TASKS={"00_index": 4, "00_analiz": 0, "00_programmy": 0, "00_raspisanie": 0, "00_praktika_start": 13, "00_razminki": 15, "00_treker": 0, "00_resursy_obshie": 0, "00_glossary": 0, "01_index": 4, "01_teoriya": 0, "01_praktika": 36, "01_resursy": 0, "02_index": 6, "02_teoriya": 0, "02_praktika": 45, "02_resursy": 0, "03_index": 6, "03_teoriya": 0, "03_praktika": 43, "03_resursy": 0, "04_index": 5, "04_teoriya": 0, "04_praktika": 42, "04_resursy": 0, "05_index": 6, "05_teoriya": 0, "05_praktika": 61, "05_resursy": 0, "06_index": 4, "06_teoriya": 0, "06_praktika": 28, "06_resursy": 0, "07_index": 6, "07_teoriya": 0, "07_praktika": 79, "07_resursy": 0, "08_index": 6, "08_teoriya": 0, "08_praktika": 48, "08_resursy": 0, "09_index": 8, "09_teoriya": 0, "09_praktika": 87, "09_resursy": 0, "10_index": 7, "10_teoriya": 0, "10_praktika": 56, "10_resursy": 0, "11_index": 8, "11_teoriya": 0, "11_praktika": 59, "11_resursy": 0, "12_index": 7, "12_teoriya": 0, "12_praktika": 79, "12_resursy": 0};</script>
+<script>
+const LSKEY='kurs_progress_v1';
+function loadProg(){try{return JSON.parse(localStorage.getItem(LSKEY)||'{}')}catch(e){return{}}}
+function saveProg(p){localStorage.setItem(LSKEY,JSON.stringify(p))}
+function pageId(){return document.body.dataset.page}
+function initTasks(){
+  const pid=pageId(),prog=loadProg(),mine=prog[pid]||{};
+  document.querySelectorAll('li.task input[type=checkbox]').forEach(cb=>{
+    const id=cb.dataset.id;
+    if(mine[id]){cb.checked=true;cb.closest('li').classList.add('done')}
+    cb.addEventListener('change',()=>{
+      const p=loadProg();p[pid]=p[pid]||{};
+      if(cb.checked){p[pid][id]=1}else{delete p[pid][id]}
+      saveProg(p);
+      cb.closest('li').classList.toggle('done',cb.checked);
+      updateBars();
+    });
+  });
+  updateBars();
+}
+function updateBars(){
+  // прогресс текущей страницы
+  const boxes=[...document.querySelectorAll('li.task input[type=checkbox]')];
+  const pl=document.querySelector('.progressline');
+  if(pl&&boxes.length){
+    const done=boxes.filter(b=>b.checked).length;
+    pl.querySelector('i').style.width=(done/boxes.length*100)+'%';
+    pl.querySelector('.cnt').textContent=done+' / '+boxes.length;
+  }
+  // прогресс модулей в сайдбаре
+  const prog=loadProg();
+  const totals=window.PAGE_TASKS||{};
+  document.querySelectorAll('.mod').forEach(m=>{
+    const pages=(m.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=m.querySelector('.mod-bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+  // прогресс карточек на главной
+  document.querySelectorAll('.mcard').forEach(c=>{
+    const pages=(c.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=c.querySelector('.bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+}
+function toggleMod(el){el.closest('.mod').classList.toggle('open')}
+function burger(){
+  document.querySelector('.sidebar').classList.toggle('show');
+  document.querySelector('.overlay').classList.toggle('show');
+}
+document.addEventListener('DOMContentLoaded',initTasks);
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="Arial, sans-serif">
+  <rect width="960" height="620" fill="#f7f5f2"/>
+  <text x="480" y="36" text-anchor="middle" font-size="26" font-weight="bold" fill="#222">Силуэты существ: сначала тип тела, потом детали</text>
+  <text x="480" y="62" text-anchor="middle" font-size="15" fill="#555">Меняй не «уши-зубы-чешую», а архитектуру: массу, длину шеи, ноги, хвост и центр тяжести</text>
+
+  <!-- ground lines -->
+  <g stroke="#8d98a5" stroke-width="2">
+    <line x1="55" y1="275" x2="425" y2="275"/>
+    <line x1="500" y1="275" x2="905" y2="275"/>
+    <line x1="55" y1="545" x2="425" y2="545"/>
+    <line x1="500" y1="545" x2="905" y2="545"/>
+  </g>
+
+  <!-- 1 low heavy -->
+  <g transform="translate(50,85)">
+    <rect x="0" y="0" width="175" height="185" rx="12" fill="#fff" stroke="#ddd"/>
+    <path d="M35 145 Q50 100 95 102 Q145 100 153 140 L145 155 H45 Z" fill="#222"/>
+    <path d="M30 118 Q12 112 5 126 Q18 128 32 134 Z" fill="#222"/>
+    <path d="M145 112 Q170 100 180 120 Q160 120 148 128 Z" fill="#222"/>
+    <text x="87" y="176" text-anchor="middle" font-size="12" fill="#555">низкий широкий танк</text>
+  </g>
+
+  <!-- 2 long neck bird -->
+  <g transform="translate(245,85)">
+    <rect x="0" y="0" width="175" height="185" rx="12" fill="#fff" stroke="#ddd"/>
+    <g transform="translate(0,-15)">
+      <ellipse cx="85" cy="130" rx="38" ry="22" fill="#222"/>
+      <path d="M60 120 Q45 75 70 48 Q83 55 75 75 Q65 100 91 117 Z" fill="#222"/>
+      <circle cx="71" cy="48" r="10" fill="#222"/>
+      <path d="M63 47 L43 53 L62 58 Z" fill="#222"/>
+      <path d="M78 150 L68 174 M100 149 L113 174" stroke="#222" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <text x="87" y="176" text-anchor="middle" font-size="12" fill="#555">длинная шея / птица</text>
+  </g>
+
+  <!-- 3 serpent -->
+  <g transform="translate(500,85)">
+    <rect x="0" y="0" width="175" height="185" rx="12" fill="#fff" stroke="#ddd"/>
+    <path d="M25 150 C35 100 80 145 95 105 C112 62 150 92 132 128 C118 157 82 155 70 130" fill="none" stroke="#222" stroke-width="24" stroke-linecap="round"/>
+    <circle cx="132" cy="128" r="16" fill="#222"/>
+    <text x="87" y="176" text-anchor="middle" font-size="12" fill="#555">змеевидный</text>
+  </g>
+
+  <!-- 4 front heavy -->
+  <g transform="translate(695,85)">
+    <rect x="0" y="0" width="175" height="185" rx="12" fill="#fff" stroke="#ddd"/>
+    <path d="M35 120 Q30 70 78 72 Q130 70 145 118 Q132 150 102 148 L98 170 H80 L76 148 H58 L54 170 H38 L36 145 Q22 135 35 120 Z" fill="#222"/>
+    <circle cx="52" cy="80" r="18" fill="#222"/>
+    <path d="M45 68 L35 48 L58 63 Z" fill="#222"/>
+    <text x="87" y="176" text-anchor="middle" font-size="12" fill="#555">тяжёлая передняя часть</text>
+  </g>
+
+  <!-- 5 mascot blob -->
+  <g transform="translate(50,355)">
+    <rect x="0" y="0" width="175" height="185" rx="12" fill="#fff" stroke="#ddd"/>
+    <ellipse cx="85" cy="112" rx="42" ry="44" fill="#222"/>
+    <circle cx="58" cy="75" r="14" fill="#222"/>
+    <circle cx="112" cy="75" r="14" fill="#222"/>
+    <ellipse cx="58" cy="154" rx="18" ry="8" fill="#222"/>
+    <ellipse cx="112" cy="154" rx="18" ry="8" fill="#222"/>
+    <text x="87" y="176" text-anchor="middle" font-size="12" fill="#555">компаньон-комок</text>
+  </g>
+
+  <!-- 6 hind heavy runner -->
+  <g transform="translate(245,355)">
+    <rect x="0" y="0" width="175" height="185" rx="12" fill="#fff" stroke="#ddd"/>
+    <g transform="translate(0,-13)">
+      <path d="M60 120 Q75 85 118 100 Q145 112 130 138 Q110 165 85 145 L70 170 H52 L65 140 Q45 135 60 120 Z" fill="#222"/>
+      <circle cx="52" cy="105" r="16" fill="#222"/>
+      <path d="M125 115 Q158 105 170 82 Q170 118 138 130 Z" fill="#222"/>
+      <path d="M100 145 L125 172" stroke="#222" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <text x="87" y="176" text-anchor="middle" font-size="12" fill="#555">прыгун / задний привод</text>
+  </g>
+
+  <!-- 7 insect-like -->
+  <g transform="translate(500,355)">
+    <rect x="0" y="0" width="175" height="185" rx="12" fill="#fff" stroke="#ddd"/>
+    <ellipse cx="85" cy="105" rx="18" ry="26" fill="#222"/>
+    <ellipse cx="110" cy="112" rx="28" ry="18" fill="#222"/>
+    <circle cx="55" cy="92" r="15" fill="#222"/>
+    <path d="M75 110 L40 145 M88 120 L75 155 M103 122 L115 158 M118 112 L152 145" stroke="#222" stroke-width="5" stroke-linecap="round"/>
+    <path d="M48 80 L35 52 M62 78 L68 50" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+    <text x="87" y="176" text-anchor="middle" font-size="12" fill="#555">много ног / насекомое</text>
+  </g>
+
+  <!-- 8 confusing -->
+  <g transform="translate(695,355)">
+    <rect x="0" y="0" width="175" height="185" rx="12" fill="#fff" stroke="#ddd"/>
+    <path d="M50 125 C55 85 125 85 130 125 C135 160 45 160 50 125 Z" fill="#555"/>
+    <circle cx="75" cy="95" r="15" fill="#555"/><circle cx="105" cy="95" r="15" fill="#555"/>
+    <path d="M55 132 L30 155 M75 138 L60 165 M95 138 L98 165 M120 132 L145 155" stroke="#555" stroke-width="5"/>
+    <path d="M60 82 L48 55 M118 82 L130 55" stroke="#555" stroke-width="4"/>
+    <circle cx="90" cy="116" r="30" fill="none" stroke="#d8232a" stroke-width="3"/>
+    <path d="M65 93 L115 139" stroke="#d8232a" stroke-width="4"/>
+    <text x="87" y="176" text-anchor="middle" font-size="12" fill="#a33">каша без иерархии</text>
+  </g>
+
+  <!-- variables strip -->
+  <rect x="120" y="82" width="720" height="0" fill="none"/>
+</svg>

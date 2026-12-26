@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Существа — Теория — Курс концепт-арта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf5f8; --card:#ffffff; --ink:#3a2a33; --ink2:#8d6f7e;
+  --teal:#e0578a; --violet:#a75fc0; --line:#f3dce5; --soft:#fae9f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+/* сайдбар */
+.sidebar{width:290px;flex-shrink:0;background:var(--card);border-right:1px solid var(--line);
+  height:100vh;position:sticky;top:0;overflow-y:auto;padding:18px 14px}
+.sidebar h1{font-size:17px;margin:4px 8px 14px;line-height:1.3}
+.sidebar h1 small{display:block;font-size:12px;color:var(--ink2);font-weight:400}
+.mod{margin-bottom:4px}
+.mod-head{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;
+  cursor:pointer;user-select:none;font-weight:600;font-size:14px}
+.mod-head:hover{background:var(--soft)}
+.mod-num{width:26px;height:26px;flex-shrink:0;border-radius:8px;background:var(--soft);
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2)}
+.mod.open .mod-num{background:var(--teal);color:#fff}
+.mod-bar{height:4px;border-radius:2px;background:var(--soft);margin:3px 8px 6px 42px;overflow:hidden}
+.mod-bar i{display:block;height:100%;width:0%;background:var(--teal);border-radius:2px;transition:width .3s}
+.mod-links{display:none;padding:0 0 6px 42px}
+.mod.open .mod-links{display:block}
+.mod-links a{display:block;padding:4px 8px;font-size:13.5px;color:var(--ink2);border-radius:8px}
+.mod-links a:hover{color:var(--ink);background:var(--soft);text-decoration:none}
+.mod-links a.active{color:var(--violet);font-weight:600;background:#f5e6f8}
+.home-link{display:block;padding:7px 8px;margin-bottom:8px;font-weight:700;font-size:14px;border-radius:10px;color:var(--ink)}
+.home-link:hover{background:var(--soft);text-decoration:none}
+/* контент */
+.content{flex:1;min-width:0;padding:28px 20px 80px}
+.page{max-width:780px;margin:0 auto}
+.crumb{font-size:13px;color:var(--ink2);margin-bottom:10px}
+.crumb a{color:var(--ink2)}
+h1.pagetitle{font-size:28px;line-height:1.25;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 30px;
+  box-shadow:0 1px 4px rgba(60,50,30,.05)}
+/* типографика контента */
+.card h1{font-size:24px;margin:26px 0 12px;line-height:1.3}
+.card h2{font-size:20px;margin:30px 0 10px;line-height:1.35;padding-bottom:6px;border-bottom:2px solid var(--soft)}
+.card h3{font-size:17px;margin:22px 0 8px}
+.card h4{font-size:15px;margin:18px 0 6px}
+.card p{margin:10px 0}
+.card img{max-width:100%;height:auto;border-radius:12px;margin:8px 0;background:#fff}
+.card blockquote{margin:14px 0;padding:12px 16px;border-left:4px solid var(--teal);
+  background:#eef7f5;border-radius:0 12px 12px 0;color:#8a3a5c}
+.card blockquote p{margin:4px 0}
+.card code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px;
+  font-family:'JetBrains Mono',Consolas,monospace}
+.card pre{background:#2e2a35;color:#e8e4f0;padding:14px 16px;border-radius:12px;overflow-x:auto}
+.card pre code{background:none;color:inherit;padding:0}
+.card table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+.card table thead{display:table-header-group}
+.card table.tablefix{display:table}
+.card th,.card td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.card th{background:var(--soft);font-weight:600}
+.card tr:nth-child(even) td{background:#fdf8fa}
+.card hr{border:none;border-top:2px solid var(--soft);margin:26px 0}
+.card ul,.card ol{padding-left:24px}
+.card li{margin:5px 0}
+/* чекбоксы */
+li.task{list-style:none;margin-left:-20px}
+li.task input[type=checkbox]{appearance:none;width:19px;height:19px;border:2px solid #dfb8c9;
+  border-radius:6px;vertical-align:-4px;margin-right:9px;cursor:pointer;position:relative;background:#fff;transition:all .15s}
+li.task input[type=checkbox]:checked{background:var(--teal);border-color:var(--teal)}
+li.task input[type=checkbox]:checked::after{content:'';position:absolute;left:5px;top:1.5px;
+  width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+li.task.done{color:var(--ink2)}
+li.task.done .tasktext{text-decoration:line-through;text-decoration-color:#d0a4b8}
+.progressline{display:flex;align-items:center;gap:10px;margin:14px 0;padding:10px 14px;
+  background:var(--soft);border-radius:12px;font-size:13.5px;color:var(--ink2)}
+.progressline .cnt{white-space:nowrap;min-width:44px}
+.progressline .bar{flex:1;height:6px;border-radius:3px;background:#f0d8e2;overflow:hidden}
+.progressline .bar i{display:block;height:100%;background:var(--teal);width:0%;transition:width .3s}
+/* навигация пред/след */
+.prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.prevnext a{flex:1;max-width:48%;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;font-size:14px;color:var(--ink)}
+.prevnext a:hover{border-color:var(--teal);text-decoration:none}
+.prevnext .lbl{font-size:12px;color:var(--ink2);display:block}
+.prevnext a.next{text-align:right}
+/* главная */
+.hero{background:linear-gradient(135deg,#c05fc5 0%,#e0578a 55%,#f082a8 100%);border-radius:20px;color:#fff;
+  padding:34px 30px;margin-bottom:24px}
+.hero h1{margin:0 0 8px;font-size:27px}
+.hero p{margin:4px 0;opacity:.92;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stats span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:99px;font-size:13px}
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:8px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+  display:flex;flex-direction:column;gap:6px;transition:all .15s;color:var(--ink)}
+.mcard:hover{border-color:var(--teal);box-shadow:0 3px 12px rgba(224,87,138,.15);text-decoration:none;transform:translateY(-2px)}
+.mcard .num{font-size:12px;color:var(--violet);font-weight:700}
+.mcard .ttl{font-weight:700;font-size:15.5px;line-height:1.3}
+.mcard .dsc{font-size:13px;color:var(--ink2);flex:1}
+.mcard .wks{font-size:12px;color:var(--teal);font-weight:600}
+.mcard .bar{height:5px;border-radius:3px;background:var(--soft);overflow:hidden}
+.mcard .bar i{display:block;height:100%;width:0%;background:var(--teal)}
+/* работы Шу в разборе */
+.workrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px}
+.worklink{display:block;flex:1 1 200px;max-width:340px}
+.workimg{width:100%;border-radius:12px;border:1px solid var(--line);display:block;
+  transition:transform .15s, box-shadow .15s}
+.worklink:hover .workimg{transform:scale(1.015);box-shadow:0 4px 14px rgba(60,50,30,.14)}
+/* гамбургер */
+.burger{display:none;position:fixed;top:12px;left:12px;z-index:60;width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;line-height:1;padding:9px}
+.overlay{display:none}
+@media (max-width:900px){
+  .burger{display:block}
+  .sidebar{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);transition:transform .25s;width:300px}
+  .sidebar.show{transform:none}
+  .overlay.show{display:block;position:fixed;inset:0;background:rgba(40,35,50,.35);z-index:40}
+  .content{padding:66px 14px 60px}
+  .card{padding:20px 18px}
+  h1.pagetitle{font-size:23px}
+  .card h1{font-size:21px}
+}
+@media print{.sidebar,.burger,.prevnext,.progressline{display:none}.content{padding:0}}
+</style>
+</head>
+<body data-page="10_teoriya">
+<button class="burger" onclick="burger()" aria-label="меню">☰</button>
+<div class="overlay" onclick="burger()"></div>
+<div class="layout">
+<nav class="sidebar">
+  <h1>Курс концепт-арта<small>от нуля до портфолио · 26 недель</small></h1>
+  <a class="home-link" href="../index.html">⌂ Главная</a>
+<div class="mod" data-pages="00_index 00_analiz 00_programmy 00_raspisanie 00_praktika_start 00_razminki 00_treker 00_resursy_obshie 00_glossary"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">00</span><span>Старт</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../00/index.html">★ Обзор</a><a href="../00/analiz.html">Разбор твоих работ</a><a href="../00/programmy.html">Программы</a><a href="../00/raspisanie.html">Расписание</a><a href="../00/praktika_start.html">Практика старта</a><a href="../00/razminki.html">Разминки</a><a href="../00/treker.html">Трекер прогресса</a><a href="../00/resursy_obshie.html">Ресурсы общие</a><a href="../00/glossary.html">Словарик</a></div></div>
+<div class="mod" data-pages="01_index 01_teoriya 01_praktika 01_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">01</span><span>Конструкция и формы</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../01/index.html">★ Обзор</a><a href="../01/teoriya.html">Теория</a><a href="../01/praktika.html">Практика</a><a href="../01/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="02_index 02_teoriya 02_praktika 02_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">02</span><span>Перспектива</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../02/index.html">★ Обзор</a><a href="../02/teoriya.html">Теория</a><a href="../02/praktika.html">Практика</a><a href="../02/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="03_index 03_teoriya 03_praktika 03_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">03</span><span>Тон и свет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../03/index.html">★ Обзор</a><a href="../03/teoriya.html">Теория</a><a href="../03/praktika.html">Практика</a><a href="../03/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="04_index 04_teoriya 04_praktika 04_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">04</span><span>Цвет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../04/index.html">★ Обзор</a><a href="../04/teoriya.html">Теория</a><a href="../04/praktika.html">Практика</a><a href="../04/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="05_index 05_teoriya 05_praktika 05_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">05</span><span>Анатомия и фигура</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../05/index.html">★ Обзор</a><a href="../05/teoriya.html">Теория</a><a href="../05/praktika.html">Практика</a><a href="../05/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="06_index 06_teoriya 06_praktika 06_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">06</span><span>Композиция</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../06/index.html">★ Обзор</a><a href="../06/teoriya.html">Теория</a><a href="../06/praktika.html">Практика</a><a href="../06/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="07_index 07_teoriya 07_praktika 07_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">07</span><span>Дизайн персонажей</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../07/index.html">★ Обзор</a><a href="../07/teoriya.html">Теория</a><a href="../07/praktika.html">Практика</a><a href="../07/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="08_index 08_teoriya 08_praktika 08_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">08</span><span>Пропсы и оружие</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../08/index.html">★ Обзор</a><a href="../08/teoriya.html">Теория</a><a href="../08/praktika.html">Практика</a><a href="../08/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="09_index 09_teoriya 09_praktika 09_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">09</span><span>Окружение</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../09/index.html">★ Обзор</a><a href="../09/teoriya.html">Теория</a><a href="../09/praktika.html">Практика</a><a href="../09/resursy.html">Ресурсы</a></div></div>
+<div class="mod open" data-pages="10_index 10_teoriya 10_praktika 10_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">10</span><span>Существа</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="index.html">★ Обзор</a><a class="active" href="teoriya.html">Теория</a><a href="praktika.html">Практика</a><a href="resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="11_index 11_teoriya 11_praktika 11_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">11</span><span>Пайплайн и инструменты</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../11/index.html">★ Обзор</a><a href="../11/teoriya.html">Теория</a><a href="../11/praktika.html">Практика</a><a href="../11/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="12_index 12_teoriya 12_praktika 12_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">12</span><span>Портфолио и финальный проект</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../12/index.html">★ Обзор</a><a href="../12/teoriya.html">Теория</a><a href="../12/praktika.html">Практика</a><a href="../12/resursy.html">Ресурсы</a></div></div>
+</nav>
+<main class="content">
+<div class="page">
+<div class="crumb"><a href="../index.html">Главная</a> · Существа · неделя 20</div><h1 class="pagetitle">Существа — Теория</h1><div class="card"><h1>Модуль 10. Существа — теория</h1>
+<blockquote>
+<p>Один урок = один день. На этой неделе мы не «придумываем монстриков», а учимся строить организмы. Реальная биология становится топливом для фантазии.</p>
+</blockquote>
+<hr>
+<h2>Урок 1. Почему сначала реальные животные</h2>
+<p>Хорошее выдуманное существо почти всегда опирается на реальное. Даже самый магический монстр убедителен, если у него есть:
+- понятная масса;
+- опорная система;
+- способ двигаться;
+- способ есть и охотиться;
+- место, где он живёт;
+- характер, который читается через тело.</p>
+<p>Если ты рисуешь существо только как набор крутых деталей — рога, зубы, светящиеся глаза, шипы — оно быстро превращается в декорацию. Но если ты понимаешь, где у него плечо, как сгибается нога и куда смещён центр масс, даже простое существо становится живым.</p>
+<h3>Визуальная библиотека</h3>
+<p>Для существ визуальная библиотека особенно важна: нужно знать не только «как выглядит кошка», а как она <strong>устроена</strong>. Начни с четырёх типов:
+- кошка — гибкая, скрытная, пружинящая;
+- собака — выносливая, ритмичная, прямолинейная;
+- птица — лёгкая, балансирующая, двуногая;
+- рептилия — низкая, широкая, часто с конечностями в стороны.</p>
+<p>Не нужно на этой неделе становиться биологом. Нужно научиться задавать правильный вопрос: <strong>как именно это животное решает задачу выживания?</strong></p>
+<hr>
+<h2>Урок 2. Кошка и собака: не человек на четвереньках</h2>
+<p>Самая частая ошибка новичка — взять человеческое понимание рук/ног и просто поставить фигуру на четыре конечности. Получается животное со сломанными суставами.</p>
+<p><img alt="" src="img/01_skelety_kot_chelovek.svg"></p>
+<p>У кошки и собаки есть те же базовые кости, что у нас, но они собраны иначе. Самое важное: они <strong>пальцеходящие</strong> (digitigrade) — ходят на пальцах. То, что мы интуитивно принимаем за «колено назад» на задней ноге, чаще всего является <strong>пяткой/скакательным суставом</strong>. Настоящее колено находится выше и ближе к корпусу, часто скрыто в мышцах и шерсти.</p>
+<h3>Кошка</h3>
+<p>Кошка — пружина. У неё:
+- очень подвижный позвоночник;
+- лопатки, которые не жёстко связаны с ключицей, а «плавают» в мышцах;
+- короткие мощные мышцы ближе к корпусу и лёгкие длинные стопы;
+- мягкая, экономная походка.</p>
+<p>Поэтому кошачий силуэт часто выглядит текучим. Даже когда кошка сидит, в ней есть ощущение накопленной энергии.</p>
+<h3>Собака</h3>
+<p>Собака тоже пальцеходящая, но в среднем её тело прямолинейнее и «маятниковее». Собака чаще построена вокруг выносливого бега и ритма. У неё:
+- корпус более вытянутый и устойчивый;
+- позвоночник работает жёстче, чем у кошки;
+- ноги действуют как длинные рычаги;
+- голова, шея и хвост активно участвуют в чтении характера.</p>
+<p>Разумеется, породы очень разные: такса, борзая и корги — почти разные концепт-арты. Но базовая логика четвероногого бегуна сохраняется.</p>
+<h3>Что важно для дизайна</h3>
+<p>Если хочешь «кошачье» существо — ищи гибкость, мягкие плечи, скрытую пружину. Если «собачье» — ищи ритм, выносливость, устойчивый корпус. Не меняй только уши и хвост: меняй способ стоять и двигаться.</p>
+<hr>
+<h2>Урок 3. Птицы и рептилии: другие опорные системы</h2>
+<p><img alt="" src="img/02_tela_i_pohodki.svg"></p>
+<h3>Птица</h3>
+<p>Птица — это не «существо с руками-крыльями», а очень специфическая машина баланса. У неё:
+- только две ноги на земле;
+- корпус часто горизонтальный;
+- при спокойном стоянии центр масс должен оставаться над опорой;
+- видимый «обратный» сустав ноги — не колено, а сустав между голенью и цевкой (длинной нижней частью птичьей ноги); настоящее колено спрятано выше в перьях;
+- хвост, шея и голова постоянно помогают балансировать.</p>
+<p>Крыло птицы — видоизменённая передняя конечность. Внутри есть плечо, предплечье и редуцированная «кисть», а перья создают аэродинамическую поверхность. Грудные мышцы огромны и крепятся к развитой грудине. Поэтому у летающих птиц не просто «есть крылья», а всё тело подчинено полёту.</p>
+<h3>Рептилия</h3>
+<p>Когда говорим «рептилия», важно не смешивать всё подряд. Ящерица, крокодил и змея двигаются совершенно по-разному. Для типичной ящерицы характерно:
+- низкое положение тела;
+- конечности выходят в стороны;
+- движение более волнообразное;
+- широкий, распластанный силуэт.</p>
+<p>Крокодилы могут держать тело выше и имеют более «полувыпрямленную» постановку конечностей. Змеи вообще решили задачу движения без ног. То есть «рептильность» — это не просто чешуя. Это другая опора, другая механика, другой силуэт.</p>
+<h3>Почему это полезно</h3>
+<p>Если ты понимаешь четыре типа опоры, ты можешь комбинировать их осознанно:
+- передняя часть кошачья, задняя птичья;
+- низкое рептильное тело с кошачьей головой;
+- собачий ритм, но шесть конечностей;
+- компаньон-комок без видимых ног, который прыгает как лягушка.</p>
+<hr>
+<h2>Урок 4. Походка, баланс и центр масс</h2>
+<p>Существо оживает, когда понятно, как оно стоит. Даже в статичном концепте есть невидимая линия веса.</p>
+<h3>Быстрые вопросы</h3>
+<ul>
+<li>На чём оно стоит: на всей стопе, пальцах, когтях, копытах, брюхе?</li>
+<li>Где центр масс: впереди, сзади, низко, высоко?</li>
+<li>Что происходит, когда оно поворачивает голову?</li>
+<li>Чем балансирует: хвостом, шеей, крыльями, широкими ногами?</li>
+<li>Как выглядит расслабленная стойка?</li>
+<li>Как выглядит угроза?</li>
+</ul>
+<p>Крупное существо не должно двигаться как котёнок только потому, что «так мило». Масса влияет на ритм. Чем больше существо, тем медленнее и тяжелее выглядят его движения, тем больше нужна опора. Компаньон может семенить, подпрыгивать, переворачиваться. Огромный зверь скорее поворачивается корпусом и опускает голову.</p>
+<h3>Линия действия</h3>
+<p>Даже у животных есть линия действия (line of action). Проведи одну дугу от носа через спину к хвосту. Если она ясная — поза читается. Если тело собрано из равных прямых кусков — оно мертвеет.</p>
+<hr>
+<h2>Урок 5. Логика гибрида</h2>
+<p>Гибрид — это не склейка. Это инженерное решение.</p>
+<p><img alt="" src="img/03_logika_gibrida.svg"></p>
+<p>Классическая ошибка: нарисовать кота и приклеить крылья к бокам. Такое существо выглядит милым в стиле стикера, но не выдерживает вопроса «как оно летает?». Если тебе нужен просто маскот — можно оставить наивность как стиль. Но если цель — убедительный дизайн существа, крылья должны перестроить организм.</p>
+<h3>Как работают крылья</h3>
+<ul>
+<li>У птицы крыло — это передняя конечность: плечо, предплечье, остатки кисти, перья.</li>
+<li>У летучей мыши крыло — тоже передняя конечность, но летная поверхность растянута между очень длинными пальцами.</li>
+<li>У насекомого крылья не являются ногами: они растут из грудного отдела как отдельные структуры.</li>
+</ul>
+<p>Значит, есть несколько честных решений:
+1. передние конечности превращаются в крылья — как у птиц и летучих мышей;
+2. существо имеет шесть конечностей, и тогда нужен дополнительный плечевой пояс/сегмент;
+3. крылья магические/энергетические — тогда их нужно подать как часть системы мира, а не как случайные декорации.</p>
+<h3>Цена способности</h3>
+<p>Любая суперспособность что-то стоит. Полёт требует:
+- больших грудных мышц или их фэнтезийного аналога;
+- лёгкого каркаса;
+- поверхности достаточной площади;
+- баланса хвоста/шеи;
+- снижения массы где-то ещё.</p>
+<p>Броня требует прочности и веса. Длинная шея требует баланса. Огромные рога требуют мощной шеи. Дополнительные глаза требуют места на черепе и объяснения, зачем они нужны.</p>
+<h3>Правило гибрида</h3>
+<p>Каждая добавленная часть должна изменить тело. Если добавить деталь можно, ничего не перестроив, — скорее всего, она приклеена.</p>
+<hr>
+<h2>Урок 6. Силуэты существ</h2>
+<p>Существа читаются через тип тела ещё сильнее, чем персонажи. Человек зритель всегда узнает, даже если пропорции сильно стилизованы. А вот неизвестное существо без ясного силуэта превращается в пятно.</p>
+<p><img alt="" src="img/04_siluety_sushestv.svg"></p>
+<h3>Переменные силуэта</h3>
+<ul>
+<li>длина шеи;</li>
+<li>размер головы;</li>
+<li>масса передней и задней части;</li>
+<li>высота ног;</li>
+<li>количество конечностей;</li>
+<li>длина и толщина хвоста;</li>
+<li>расположение глаз;</li>
+<li>форма спины;</li>
+<li>расстояние до земли;</li>
+<li>наличие крыльев/плавников/наростов.</li>
+</ul>
+<p>Начинай не с «какие у него зубы», а с «оно низкое и широкое? длинношеее? прыгучее? плавающее? ползающее?». Потом добавляй характер.</p>
+<h3>Метод лассо</h3>
+<p>Как в модуле 07, используй лассо+заливку. Только теперь ограничь себя одной переменной на серию:
+- серия 5 силуэтов: меняем только длину ног;
+- серия 5: меняем только шею/голову;
+- серия 5: меняем только центр масс.</p>
+<p>Так ты увидишь, насколько сильно одна переменная меняет характер.</p>
+<hr>
+<h2>Урок 7. Масштаб рядом с человеком</h2>
+<p>Существо без масштаба — только половина дизайна. Один и тот же круглый зубастый зверь при размере 20 см будет забавным, при 1 м — опасным, при 3 м — ужасающим.</p>
+<p><img alt="" src="img/05_masshtab_s_chelovekom.svg"></p>
+<h3>Масштаб влияет на всё</h3>
+<ul>
+<li><strong>Детали</strong>: крошечное существо не нуждается в сложной броне; на большом можно показать крупные швы, шрамы, слои чешуи.</li>
+<li><strong>Движение</strong>: маленькое дёргается быстро, большое — инерционно.</li>
+<li><strong>Отношение к человеку</strong>: компаньон помещается на руках, существо-компаньон среднего размера идёт рядом, крупное может быть ездовым или угрозой.</li>
+<li><strong>Среда</strong>: маленькое живёт в щелях, среднее в комнатах, большое меняет архитектуру мира.</li>
+</ul>
+<p>Поэтому на листе всегда нужен якорь: человек, рука, дверь, линейка. И цифры — хотя бы примерные.</p>
+<hr>
+<h2>Урок 8. Компаньон, маскот, существо</h2>
+<p>Эти категории часто смешивают, но у них разные задачи.</p>
+<h3>Маскот</h3>
+<p>Маскот — сильно упрощённый символ. Он может нарушать анатомию, потому что его задача — мгновенная узнаваемость. Брелок-лягушка на твоём тесаке — именно маскот/талисман. Он не обязан иметь правильные суставы.</p>
+<h3>Компаньон</h3>
+<p>Компаньон — существо рядом с персонажем, у которого есть характер и отношения с владельцем. Собака в <code>8967еепа.jpeg</code> — уже компаньон. Она не просто стоит рядом, она намекает на быт, привязанность, защиту, одиночество или нежность.</p>
+<p>Компаньон должен сочетаться с хозяином:
+- контрастом: мрачная девочка + нелепый мягкий зверёк;
+- подобием: хищная охотница + гладкое молчаливое существо;
+- дополнением: герой физически слаб, компаньон силён, или наоборот.</p>
+<h3>Полноценное существо</h3>
+<p>Это организм мира. Оно может быть не привязано к конкретному человеку. У него есть среда, питание, поведение, размер, роль в экосистеме. Даже если оно фантастическое, оно должно ощущаться частью природы или технологии мира.</p>
+<hr>
+<h2>Урок 9. Милое ↔ жуткое</h2>
+<p><img alt="" src="img/06_miloe_vs_jutko.svg"></p>
+<p>Твоя лягушка идеально подходит для изучения этого спектра. Возьми один мотив и меняй параметры.</p>
+<h3>Что делает существо милым</h3>
+<ul>
+<li>большая голова относительно тела;</li>
+<li>большие глаза;</li>
+<li>округлые формы;</li>
+<li>мягкие лапы;</li>
+<li>маленький рот;</li>
+<li>предсказуемая симметрия;</li>
+<li>понятная эмоция;</li>
+<li>небольшой размер.</li>
+</ul>
+<h3>Что делает тревожным</h3>
+<ul>
+<li>слишком человеческий взгляд;</li>
+<li>небольшая асимметрия;</li>
+<li>неправильное количество глаз/пальцев;</li>
+<li>слишком длинные конечности;</li>
+<li>рот, который непонятно как открывается;</li>
+<li>застывшая улыбка;</li>
+<li>тело вроде знакомое, но один сустав не туда.</li>
+</ul>
+<h3>Что делает жутким</h3>
+<ul>
+<li>сильная асимметрия;</li>
+<li>пасть и зубы, несовместимые с милой формой;</li>
+<li>тусклая/влажная/болезненная поверхность;</li>
+<li>неестественно много суставов;</li>
+<li>поведение, которое не соответствует внешности;</li>
+<li>масштаб, при котором человек становится добычей.</li>
+</ul>
+<p>Важно: жуть не равна крови. Самое неприятное часто находится в зоне <strong>uncanny</strong> — «почти нормально, но что-то не так». Милый брелок, у которого глаза чуть слишком человеческие, может быть страшнее огромного монстра.</p>
+<h3>Как в Krita и CSP</h3>
+<p><strong>Krita:</strong>
+- M — зеркальная проверка силуэта;
+- Ctrl+T — удлинять шею, сдвигать массу, менять ноги после первого наброска;
+- лассо+заливка — основной способ серий силуэтов;
+- удачные силуэты копируй на отдельные слои, чтобы потом собрать из них контакт-лист.</p>
+<p><strong>CSP:</strong>
+- Ctrl+T и Ctrl+Shift+T — масштаб и свободная трансформация частей;
+- линейки полезны для листов и масштабных схем;
+- Auto select/Lasso — быстрые чёрные силуэты;
+- удобно копировать тело и перекраивать конечности через трансформацию.</p>
+<hr>
+<h2>Лист существа</h2>
+<p>Creature sheet нужен не для красивой раскладки, а чтобы другой человек понял организм.</p>
+<p><img alt="" src="img/07_list_sushestva_maket.svg"></p>
+<p>Минимальный лист содержит:
+1. главный вид 3/4;
+2. простую конструкцию/скелет линиями;
+3. 1–2 фазы походки или позы;
+4. выражение/поведение;
+5. масштаб с человеком;
+6. палитру и поверхность;
+7. выноски важных механик: как дышит, чем ест, как защищается, где уязвим.</p>
+<p>Если это компаньон, добавь отношение к хозяину: сидит на плече, прячется в рюкзаке, таскает ключи, боится чужих, спит на тесаке. Это важнее, чем десять лишних шипов.</p>
+<hr>
+<h2>Поверхность: кожа, мех, чешуя, слизь</h2>
+<p>Поверхность существа тоже должна следовать из жизни, а не быть случайной текстурой. Когда выбираешь покрытие, спрашивай:</p>
+<ul>
+<li>зачем оно нужно: тепло, защита, маскировка, водонепроницаемость, коммуникация?</li>
+<li>где оно меняется: живот, спина, суставы, морда, подушечки лап?</li>
+<li>как оно реагирует на свет: матовое, влажное, жёсткое, перьевое, ворсистое?</li>
+</ul>
+<p>Новичок часто рисует «чешую везде», потому что это выглядит фэнтезийно. Но у реальных животных покрытие неравномерно. На животе чешуя может быть шире и глаже, на спине — грубее, вокруг суставов — мельче и гибче. Мех почти всегда имеет направление и меняет длину: короткий на морде, длинный на шее или хвосте. Влажная кожа лягушки даёт мягкие блики и подчёркивает округлость, но на ней видны складки там, где тело сгибается.</p>
+<p>Для твоей лягушки особенно важно не превратить поверхность в шум. Сначала реши тип: игрушечно-гладкая, живая влажная, болезненно-вялая, каменная, плюшевая. У каждого типа разные блики и края. Милый талисман может быть почти матовым и простым. Жуткая версия часто становится неприятной именно из-за поверхности: слишком влажная, слишком человеческая кожа, тусклые глаза.</p>
+<h2>Среда решает дизайн</h2>
+<p>Даже если ты придумываешь существо для одного листа, задай ему место жизни. Подвал, крыша, заброшенная квартира, теплотрасса, мусорные контейнеры, чёрный вход, чердак — у тебя под рукой очень сильная городская среда. Она сама подскажет тело:</p>
+<ul>
+<li>существо из подвала: низкое, осторожное, умеет пролезать в щели, видит в темноте;</li>
+<li>существо крыши: лёгкое, балансирующее, возможно планирующее;</li>
+<li>существо теплотрассы: любит тепло, прячется у труб, собирает блестяшки;</li>
+<li>существо заброшенной квартиры: сливается с обоями, пылью, старой мебелью.</li>
+</ul>
+<p>Когда среда ясна, детали перестают быть случайными. Не «добавлю ещё шип», а «ему нужно цепляться за бетон». Не «сделаю большие глаза, потому что мило», а «оно активно ночью, поэтому глаза большие». Функция снова определяет форму.</p>
+<h2>Процесс: от реального к выдуманному</h2>
+<p>Хорошая рабочая формула на эту неделю:</p>
+<pre><code>реальное животное →
+конструкция и походка →
+одна главная фантастическая переменная →
+проверка массы и среды →
+силуэт →
+характер →
+лист
+</code></pre>
+<p>Не пытайся сразу изобрести «новый вид» целиком. Лучше взять понятную основу — лягушку, собаку, кота, воробья, ящерицу — и изменить одну важную вещь. Например: лягушка стала размером с кошку и живёт в рюкзаке; собака стала ночной и почти бесшумной; ящерица научилась маскироваться под старую проводку. Одна сильная перемена запоминается лучше десяти слабых.</p>
+<hr>
+<h2>Примеры из индустрии</h2>
+<p>В Monster Hunter существа почти всегда имеют экологическую логику: видно, как они охотятся, где живут, какие части тела используют. Даже фантастические монстры ощущаются как животные.</p>
+<p>В Pokémon и Ghibli часто работает упрощение: существа не реалистичны, но у них ясный характер, масса и поведение. Это полезно для компаньонов.</p>
+<p>В Zenless Zone Zero Bangboo — пример маскотной/компаньонской логики: простые формы, ясная силуэтность, эмоции через маленькое тело. Не надо усложнять, если задача — очарование и узнаваемость.</p>
+<hr>
+<h2>Типичные ошибки модуля</h2>
+<table>
+<thead>
+<tr>
+<th>Ошибка</th>
+<th>Признак</th>
+<th>Лечение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Животное как человек на четвереньках</td>
+<td>суставы сгибаются не туда</td>
+<td>разбор кошки/собаки по скелету</td>
+</tr>
+<tr>
+<td>Крылья приклеены</td>
+<td>одна точка крепления, нет мышц</td>
+<td>перестроить грудную клетку и плечо</td>
+</tr>
+<tr>
+<td>Все существа одного размера</td>
+<td>всё примерно человеку по пояс</td>
+<td>масштабная линейка и человек рядом</td>
+</tr>
+<tr>
+<td>Слишком много «крутых» деталей</td>
+<td>рога+зубы+шипы+светящееся всё</td>
+<td>выбрать одну главную функцию</td>
+</tr>
+<tr>
+<td>Нет способа двигаться</td>
+<td>существо стоит как статуя</td>
+<td>line of action, центр масс, фазы шага</td>
+</tr>
+<tr>
+<td>Компаньон не связан с хозяином</td>
+<td>просто зверёк рядом</td>
+<td>придумать отношения и быт</td>
+</tr>
+<tr>
+<td>Жуть случайная</td>
+<td>много крови, но не страшно</td>
+<td>работать с uncanny: почти милое, но не то</td>
+</tr>
+<tr>
+<td>Плохой лист</td>
+<td>красивый вид, но непонятна конструкция</td>
+<td>скелет, масштаб, поведение, выноски</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Главная мысль модуля</h2>
+<p>Существо становится убедительным не тогда, когда у него больше рогов, а когда у него есть тело, вес и образ жизни. Даже крошечная лягушка-компаньон должна отвечать на вопросы: как прыгает, где сидит, чего боится, почему рядом с героиней. Если ты отвечаешь на них — фантазия начинает дышать.</p></div><div class="prevnext"><a class="prev" href="index.html"><span class="lbl">← назад</span>Существа · Обзор</a><a class="next" href="praktika.html"><span class="lbl">вперёд →</span>Существа · Практика</a></div>
+</div>
+</main>
+</div>
+<script>window.PAGE_TASKS={"00_index": 4, "00_analiz": 0, "00_programmy": 0, "00_raspisanie": 0, "00_praktika_start": 13, "00_razminki": 15, "00_treker": 0, "00_resursy_obshie": 0, "00_glossary": 0, "01_index": 4, "01_teoriya": 0, "01_praktika": 36, "01_resursy": 0, "02_index": 6, "02_teoriya": 0, "02_praktika": 45, "02_resursy": 0, "03_index": 6, "03_teoriya": 0, "03_praktika": 43, "03_resursy": 0, "04_index": 5, "04_teoriya": 0, "04_praktika": 42, "04_resursy": 0, "05_index": 6, "05_teoriya": 0, "05_praktika": 61, "05_resursy": 0, "06_index": 4, "06_teoriya": 0, "06_praktika": 28, "06_resursy": 0, "07_index": 6, "07_teoriya": 0, "07_praktika": 79, "07_resursy": 0, "08_index": 6, "08_teoriya": 0, "08_praktika": 48, "08_resursy": 0, "09_index": 8, "09_teoriya": 0, "09_praktika": 87, "09_resursy": 0, "10_index": 7, "10_teoriya": 0, "10_praktika": 56, "10_resursy": 0, "11_index": 8, "11_teoriya": 0, "11_praktika": 59, "11_resursy": 0, "12_index": 7, "12_teoriya": 0, "12_praktika": 79, "12_resursy": 0};</script>
+<script>
+const LSKEY='kurs_progress_v1';
+function loadProg(){try{return JSON.parse(localStorage.getItem(LSKEY)||'{}')}catch(e){return{}}}
+function saveProg(p){localStorage.setItem(LSKEY,JSON.stringify(p))}
+function pageId(){return document.body.dataset.page}
+function initTasks(){
+  const pid=pageId(),prog=loadProg(),mine=prog[pid]||{};
+  document.querySelectorAll('li.task input[type=checkbox]').forEach(cb=>{
+    const id=cb.dataset.id;
+    if(mine[id]){cb.checked=true;cb.closest('li').classList.add('done')}
+    cb.addEventListener('change',()=>{
+      const p=loadProg();p[pid]=p[pid]||{};
+      if(cb.checked){p[pid][id]=1}else{delete p[pid][id]}
+      saveProg(p);
+      cb.closest('li').classList.toggle('done',cb.checked);
+      updateBars();
+    });
+  });
+  updateBars();
+}
+function updateBars(){
+  // прогресс текущей страницы
+  const boxes=[...document.querySelectorAll('li.task input[type=checkbox]')];
+  const pl=document.querySelector('.progressline');
+  if(pl&&boxes.length){
+    const done=boxes.filter(b=>b.checked).length;
+    pl.querySelector('i').style.width=(done/boxes.length*100)+'%';
+    pl.querySelector('.cnt').textContent=done+' / '+boxes.length;
+  }
+  // прогресс модулей в сайдбаре
+  const prog=loadProg();
+  const totals=window.PAGE_TASKS||{};
+  document.querySelectorAll('.mod').forEach(m=>{
+    const pages=(m.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=m.querySelector('.mod-bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+  // прогресс карточек на главной
+  document.querySelectorAll('.mcard').forEach(c=>{
+    const pages=(c.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=c.querySelector('.bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+}
+function toggleMod(el){el.closest('.mod').classList.toggle('open')}
+function burger(){
+  document.querySelector('.sidebar').classList.toggle('show');
+  document.querySelector('.overlay').classList.toggle('show');
+}
+document.addEventListener('DOMContentLoaded',initTasks);
+</script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портфолио и финальный проект — Теория — Курс концепт-арта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf5f8; --card:#ffffff; --ink:#3a2a33; --ink2:#8d6f7e;
+  --teal:#e0578a; --violet:#a75fc0; --line:#f3dce5; --soft:#fae9f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+/* сайдбар */
+.sidebar{width:290px;flex-shrink:0;background:var(--card);border-right:1px solid var(--line);
+  height:100vh;position:sticky;top:0;overflow-y:auto;padding:18px 14px}
+.sidebar h1{font-size:17px;margin:4px 8px 14px;line-height:1.3}
+.sidebar h1 small{display:block;font-size:12px;color:var(--ink2);font-weight:400}
+.mod{margin-bottom:4px}
+.mod-head{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;
+  cursor:pointer;user-select:none;font-weight:600;font-size:14px}
+.mod-head:hover{background:var(--soft)}
+.mod-num{width:26px;height:26px;flex-shrink:0;border-radius:8px;background:var(--soft);
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2)}
+.mod.open .mod-num{background:var(--teal);color:#fff}
+.mod-bar{height:4px;border-radius:2px;background:var(--soft);margin:3px 8px 6px 42px;overflow:hidden}
+.mod-bar i{display:block;height:100%;width:0%;background:var(--teal);border-radius:2px;transition:width .3s}
+.mod-links{display:none;padding:0 0 6px 42px}
+.mod.open .mod-links{display:block}
+.mod-links a{display:block;padding:4px 8px;font-size:13.5px;color:var(--ink2);border-radius:8px}
+.mod-links a:hover{color:var(--ink);background:var(--soft);text-decoration:none}
+.mod-links a.active{color:var(--violet);font-weight:600;background:#f5e6f8}
+.home-link{display:block;padding:7px 8px;margin-bottom:8px;font-weight:700;font-size:14px;border-radius:10px;color:var(--ink)}
+.home-link:hover{background:var(--soft);text-decoration:none}
+/* контент */
+.content{flex:1;min-width:0;padding:28px 20px 80px}
+.page{max-width:780px;margin:0 auto}
+.crumb{font-size:13px;color:var(--ink2);margin-bottom:10px}
+.crumb a{color:var(--ink2)}
+h1.pagetitle{font-size:28px;line-height:1.25;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 30px;
+  box-shadow:0 1px 4px rgba(60,50,30,.05)}
+/* типографика контента */
+.card h1{font-size:24px;margin:26px 0 12px;line-height:1.3}
+.card h2{font-size:20px;margin:30px 0 10px;line-height:1.35;padding-bottom:6px;border-bottom:2px solid var(--soft)}
+.card h3{font-size:17px;margin:22px 0 8px}
+.card h4{font-size:15px;margin:18px 0 6px}
+.card p{margin:10px 0}
+.card img{max-width:100%;height:auto;border-radius:12px;margin:8px 0;background:#fff}
+.card blockquote{margin:14px 0;padding:12px 16px;border-left:4px solid var(--teal);
+  background:#eef7f5;border-radius:0 12px 12px 0;color:#8a3a5c}
+.card blockquote p{margin:4px 0}
+.card code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px;
+  font-family:'JetBrains Mono',Consolas,monospace}
+.card pre{background:#2e2a35;color:#e8e4f0;padding:14px 16px;border-radius:12px;overflow-x:auto}
+.card pre code{background:none;color:inherit;padding:0}
+.card table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+.card table thead{display:table-header-group}
+.card table.tablefix{display:table}
+.card th,.card td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.card th{background:var(--soft);font-weight:600}
+.card tr:nth-child(even) td{background:#fdf8fa}
+.card hr{border:none;border-top:2px solid var(--soft);margin:26px 0}
+.card ul,.card ol{padding-left:24px}
+.card li{margin:5px 0}
+/* чекбоксы */
+li.task{list-style:none;margin-left:-20px}
+li.task input[type=checkbox]{appearance:none;width:19px;height:19px;border:2px solid #dfb8c9;
+  border-radius:6px;vertical-align:-4px;margin-right:9px;cursor:pointer;position:relative;background:#fff;transition:all .15s}
+li.task input[type=checkbox]:checked{background:var(--teal);border-color:var(--teal)}
+li.task input[type=checkbox]:checked::after{content:'';position:absolute;left:5px;top:1.5px;
+  width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+li.task.done{color:var(--ink2)}
+li.task.done .tasktext{text-decoration:line-through;text-decoration-color:#d0a4b8}
+.progressline{display:flex;align-items:center;gap:10px;margin:14px 0;padding:10px 14px;
+  background:var(--soft);border-radius:12px;font-size:13.5px;color:var(--ink2)}
+.progressline .cnt{white-space:nowrap;min-width:44px}
+.progressline .bar{flex:1;height:6px;border-radius:3px;background:#f0d8e2;overflow:hidden}
+.progressline .bar i{display:block;height:100%;background:var(--teal);width:0%;transition:width .3s}
+/* навигация пред/след */
+.prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.prevnext a{flex:1;max-width:48%;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;font-size:14px;color:var(--ink)}
+.prevnext a:hover{border-color:var(--teal);text-decoration:none}
+.prevnext .lbl{font-size:12px;color:var(--ink2);display:block}
+.prevnext a.next{text-align:right}
+/* главная */
+.hero{background:linear-gradient(135deg,#c05fc5 0%,#e0578a 55%,#f082a8 100%);border-radius:20px;color:#fff;
+  padding:34px 30px;margin-bottom:24px}
+.hero h1{margin:0 0 8px;font-size:27px}
+.hero p{margin:4px 0;opacity:.92;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stats span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:99px;font-size:13px}
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:8px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+  display:flex;flex-direction:column;gap:6px;transition:all .15s;color:var(--ink)}
+.mcard:hover{border-color:var(--teal);box-shadow:0 3px 12px rgba(224,87,138,.15);text-decoration:none;transform:translateY(-2px)}
+.mcard .num{font-size:12px;color:var(--violet);font-weight:700}
+.mcard .ttl{font-weight:700;font-size:15.5px;line-height:1.3}
+.mcard .dsc{font-size:13px;color:var(--ink2);flex:1}
+.mcard .wks{font-size:12px;color:var(--teal);font-weight:600}
+.mcard .bar{height:5px;border-radius:3px;background:var(--soft);overflow:hidden}
+.mcard .bar i{display:block;height:100%;width:0%;background:var(--teal)}
+/* работы Шу в разборе */
+.workrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px}
+.worklink{display:block;flex:1 1 200px;max-width:340px}
+.workimg{width:100%;border-radius:12px;border:1px solid var(--line);display:block;
+  transition:transform .15s, box-shadow .15s}
+.worklink:hover .workimg{transform:scale(1.015);box-shadow:0 4px 14px rgba(60,50,30,.14)}
+/* гамбургер */
+.burger{display:none;position:fixed;top:12px;left:12px;z-index:60;width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;line-height:1;padding:9px}
+.overlay{display:none}
+@media (max-width:900px){
+  .burger{display:block}
+  .sidebar{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);transition:transform .25s;width:300px}
+  .sidebar.show{transform:none}
+  .overlay.show{display:block;position:fixed;inset:0;background:rgba(40,35,50,.35);z-index:40}
+  .content{padding:66px 14px 60px}
+  .card{padding:20px 18px}
+  h1.pagetitle{font-size:23px}
+  .card h1{font-size:21px}
+}
+@media print{.sidebar,.burger,.prevnext,.progressline{display:none}.content{padding:0}}
+</style>
+</head>
+<body data-page="12_teoriya">
+<button class="burger" onclick="burger()" aria-label="меню">☰</button>
+<div class="overlay" onclick="burger()"></div>
+<div class="layout">
+<nav class="sidebar">
+  <h1>Курс концепт-арта<small>от нуля до портфолио · 26 недель</small></h1>
+  <a class="home-link" href="../index.html">⌂ Главная</a>
+<div class="mod" data-pages="00_index 00_analiz 00_programmy 00_raspisanie 00_praktika_start 00_razminki 00_treker 00_resursy_obshie 00_glossary"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">00</span><span>Старт</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../00/index.html">★ Обзор</a><a href="../00/analiz.html">Разбор твоих работ</a><a href="../00/programmy.html">Программы</a><a href="../00/raspisanie.html">Расписание</a><a href="../00/praktika_start.html">Практика старта</a><a href="../00/razminki.html">Разминки</a><a href="../00/treker.html">Трекер прогресса</a><a href="../00/resursy_obshie.html">Ресурсы общие</a><a href="../00/glossary.html">Словарик</a></div></div>
+<div class="mod" data-pages="01_index 01_teoriya 01_praktika 01_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">01</span><span>Конструкция и формы</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../01/index.html">★ Обзор</a><a href="../01/teoriya.html">Теория</a><a href="../01/praktika.html">Практика</a><a href="../01/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="02_index 02_teoriya 02_praktika 02_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">02</span><span>Перспектива</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../02/index.html">★ Обзор</a><a href="../02/teoriya.html">Теория</a><a href="../02/praktika.html">Практика</a><a href="../02/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="03_index 03_teoriya 03_praktika 03_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">03</span><span>Тон и свет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../03/index.html">★ Обзор</a><a href="../03/teoriya.html">Теория</a><a href="../03/praktika.html">Практика</a><a href="../03/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="04_index 04_teoriya 04_praktika 04_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">04</span><span>Цвет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../04/index.html">★ Обзор</a><a href="../04/teoriya.html">Теория</a><a href="../04/praktika.html">Практика</a><a href="../04/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="05_index 05_teoriya 05_praktika 05_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">05</span><span>Анатомия и фигура</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../05/index.html">★ Обзор</a><a href="../05/teoriya.html">Теория</a><a href="../05/praktika.html">Практика</a><a href="../05/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="06_index 06_teoriya 06_praktika 06_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">06</span><span>Композиция</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../06/index.html">★ Обзор</a><a href="../06/teoriya.html">Теория</a><a href="../06/praktika.html">Практика</a><a href="../06/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="07_index 07_teoriya 07_praktika 07_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">07</span><span>Дизайн персонажей</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../07/index.html">★ Обзор</a><a href="../07/teoriya.html">Теория</a><a href="../07/praktika.html">Практика</a><a href="../07/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="08_index 08_teoriya 08_praktika 08_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">08</span><span>Пропсы и оружие</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../08/index.html">★ Обзор</a><a href="../08/teoriya.html">Теория</a><a href="../08/praktika.html">Практика</a><a href="../08/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="09_index 09_teoriya 09_praktika 09_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">09</span><span>Окружение</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../09/index.html">★ Обзор</a><a href="../09/teoriya.html">Теория</a><a href="../09/praktika.html">Практика</a><a href="../09/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="10_index 10_teoriya 10_praktika 10_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">10</span><span>Существа</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../10/index.html">★ Обзор</a><a href="../10/teoriya.html">Теория</a><a href="../10/praktika.html">Практика</a><a href="../10/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="11_index 11_teoriya 11_praktika 11_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">11</span><span>Пайплайн и инструменты</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../11/index.html">★ Обзор</a><a href="../11/teoriya.html">Теория</a><a href="../11/praktika.html">Практика</a><a href="../11/resursy.html">Ресурсы</a></div></div>
+<div class="mod open" data-pages="12_index 12_teoriya 12_praktika 12_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">12</span><span>Портфолио и финальный проект</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="index.html">★ Обзор</a><a class="active" href="teoriya.html">Теория</a><a href="praktika.html">Практика</a><a href="resursy.html">Ресурсы</a></div></div>
+</nav>
+<main class="content">
+<div class="page">
+<div class="crumb"><a href="../index.html">Главная</a> · Портфолио и финальный проект · недели 23–26</div><h1 class="pagetitle">Портфолио и финальный проект — Теория</h1><div class="card"><h1>Теория · 12 · Портфолио и финальный проект</h1>
+<p>Финальный модуль. Он про две вещи: как тебя оценит индустрия и как ты соберёшь всё, что умеешь, в один мир. Читай по одному уроку в день — но в этот раз большую часть времени будешь не читать, а производить.</p>
+<hr>
+<h2>Урок 1 · Что ждут от джуна: разбор вакансий (23.1)</h2>
+<p>«Джун» (junior) — начинающий художник без опыта в студии или с опытом до года. Я собрал типичные требования из реальных вакансий концепт-артистов (игровые студии Европы, Азии, аутсорс-студии). Смотри, как они повторяются:</p>
+<blockquote>
+<p>«Сильное портфолио, демонстрирующее фундаментальные навыки: анатомия, перспектива, композиция, цвет, свет, дизайн»
+«Уверенное владение Photoshop <strong>или аналогичным софтом</strong>»
+«Умение работать с референсами и исследовать тему»
+«Способность адаптироваться к заданному стилю проекта»
+«Умение принимать критику и итерировать (iterate — дорабатывать по кругу)»
+«Коммуникативные навыки, работа в команде»
+«Тайм-менеджмент, соблюдение дедлайнов»
+«3D (Blender, Maya) — <strong>будет плюсом</strong>»
+«Свежие выпускники — добро пожаловать»</p>
+</blockquote>
+<p>Разбор по-честному:</p>
+<p><strong>1. «Фундаменталка» — пункт номер один всегда.</strong> Не «красивые картинки», а конкретно перспектива, композиция, анатомия, свет, цвет. То есть ровно то, чему были посвящены модули 01–06. Это не совпадение — курс строился по этим же требованиям.</p>
+<p><strong>2. «Или аналогичный софт»</strong> — важная фраза. Photoshop упоминают по привычке, но требуют навык, а не программу. Krita и CSP закрывают задачи джуна полностью. Если в вакансии жёстко написано «Photoshop» — бесплатной пробной версии хватит, чтобы за неделю перенести навыки: слои, маски, кисти везде одинаковы.</p>
+<p><strong>3. «Умение принимать критику»</strong> — звучит банально, но это фильтр номер один на испытательном сроке. Студии отсеивают не слабых рисовальщиков, а тех, кто спорит с арт-директором или пропадает после фидбека. Твоя практика переработки <code>14.jpg</code> и <code>bath.jpg</code> по критике — это уже тренировка именно этого навыка.</p>
+<p><strong>4. «Адаптация к стилю»</strong> — в портфолио должен быть твой голос, но джуну важно уметь подстраиваться. Поэтому в портфолио полезны 1–2 работы в стилистике, отличной от основной (например, более реалистичный этюд света).</p>
+<p><strong>5. «3D — плюс»</strong> — читается так: «если у двух равных кандидатов один умеет блокинг в Blender — возьмём его». После модуля 11 у тебя этот плюс есть. Не забудь указать в описании работы: «3D blockout in Blender, overpaint in Krita» — студии любят понимать пайплайн художника.</p>
+<p><strong>Чего НЕ ждут от джуна:</strong> скорости сеньора, знания всего пайплайна игры, анимации, мастерства во всех жанрах сразу. Джуна берут за потенциал и фундамент, а не за универсальность.</p>
+<p><strong>Вывод урока:</strong> ты не «любитель, который мечтает», ты — кандидат со свежим фундаментом, владеющий 2D и базовым 3D-пайплайном. Портфолио должно это доказать, а не заявить.</p>
+<hr>
+<h2>Урок 2 · Структура портфолио (23.2)</h2>
+<p>Суровая правда индустрии: на просмотр портфолио у арт-директора есть <strong>30–60 секунд</strong> на первом этапе. За это время решается — смотреть дальше или закрыть вкладку. Отсюда правила.</p>
+<p><strong>Сколько работ:</strong> 10–15. Меньше 8 — мало материала для выводов. Больше 20 — ты сама размываешь сильное слабым. Каждая слабая работа в портфолио <strong>крадёт</strong> у сильных: запоминают не лучшую, а худшую.</p>
+<p><strong>Порядок — как драматургия:</strong>
+1. Первая работа — <strong>вторая по силе</strong>. Сильная, но не главная: задаёт уровень.
+2. В середине — разнообразие: персонажи, окружение, пропсы, keyframe.
+3. <strong>Самая сильная — последней</strong> (или предпоследней): финальное впечатление — то, что остаётся в памяти. Это правило называют «strong open, strong close».</p>
+<p><img alt="" src="img/poryadok_portfolio.svg"></p>
+<p>Никогда не ставь первой «среднюю, чтобы разогреть» и не прячь лучшее в середину. Арт-директор до середины может не дойти.</p>
+<p><strong>Что именно показывать джуну-концептеру</strong> (примерный состав):
+- 3–4 листа персонажей и существ (с видами/деталями — это показывает мышление дизайнера);
+- 2–3 окружения (хотя бы одно с архитектурой и перспективой);
+- 1–2 keyframe (показывает свет, цвет, настроение на максимуме);
+- 1 лист пропсов (недооценённая вещь — пропсов в играх больше, чем героев);
+- 1–2 «внешних» сильные работы: стилизация, иллюстрация — твой голос.</p>
+<p>Все эти пункты к финалу модуля у тебя будут. Случайные скетчи, старые работы «на память», незаконченное — в портфолио не входят никогда.</p>
+<p><strong>Процесс — да или нет?</strong> Да, но дозированно. На листе персонажа маленькие thumbnails вариантов уместны и ценны: они показывают, что ты думаешь вариантами, а не одной догадкой. Отдельные «сырые» этапы в портфолио — нет.</p>
+<p><strong>Описание работ:</strong> коротко и по делу. Название, проект, техника. Например: <em>«Stazherka (The Intern) — character sheet for personal IP. Krita, Blender blockout»</em>. Никаких «нарисовала ночью, не судите строго» — извиняющиеся подписи убивают впечатление мгновенно. Работа говорит сама; ты подписываешь только факты.</p>
+<p><strong>Частота обновления:</strong> портфолио — живой организм. Правило «одна вошла — одна вышла»: новая сильная работа вытесняет самую слабую старую. Так уровень растёт сам собой.</p>
+<hr>
+<h2>Урок 3 · Мини-IP: что это и зачем (23.3)</h2>
+<p><strong>IP (intellectual property)</strong> — авторский мир: вселенная с персонажами, правилами и визуальным языком. «Arcane», «Genshin Impact», «Hollow Knight» — чужие IP. Мини-IP — это твой собственный маленький мир, оформленный как фрагмент большого проекта: как будто ты — концепт-художник игры, которая (пока) не существует.</p>
+<p>Зачем именно IP, а не просто набор разных красивых работ:</p>
+<ol>
+<li><strong>Связность сильнее суммы частей.</strong> Три персонажа из одного мира выглядят в три раза профессиональнее трёх случайных. Зритель видит мышление дизайнера: «она строит систему, а не рисует картинки».</li>
+<li><strong>Это имитирует реальную работу.</strong> В студии ты никогда не рисуешь «что хочется» — всегда внутри заданного мира и правил. Мини-IP показывает: ты понимаешь, как работает производство.</li>
+<li><strong>У тебя уже есть мир — осталось его признать.</strong> Смотри на свои работы: свинка с тесаком, кудрявая ведьма с тесаком и лягушкой, рогатая девушка в подъезде, зелёная ванная с кровью, ведьмочка, пёс-компаньон. Постсоветская архитектура + нечисть + мрачно-милые девушки + бытовая магия. Это уже вселенная — сильная, узнаваемая, твоя.</li>
+</ol>
+<p><strong>Рамка мира (предлагаю — решать тебе):</strong> в спальных районах обычных городов живёт нечисть — «навь»: мелкие тени, что заводятся в подъездах, ванных, за почтовыми ящиками. С ними работает старая служба: старшие — ведьмы, стажёры — девушки в защитных шлемах-свинках (свинья — оберег от нави), вооружённые рабочими инструментами: тесаками, ножами, крюками. Лягушки-брелоки — живые обереги-напарники. Рогатые — полукровки, наполовину навь, наполовину человек; им не до конца доверяют ни те, ни другие.</p>
+<p>Твои существующие персонажи ложатся в эту рамку как родные. Но рамка — не приказ: хочешь, сдвинь её в другую сторону (хоррор-экспедиция по заброшкам, клиника для нечисти, сказочная ЖЭК-контора). Главное — <strong>одна эстетика, одни правила, одни материалы</strong> во всём мире.</p>
+<p><strong>Масштаб — намеренно маленький.</strong> Не придумывай континенты, тысячелетия истории и пять рас. Мини-IP силён камерностью: один район, одна служба, одна смена. Как в хорошем фильме — чем меньше территория, тем глубже погружение.</p>
+<p><img alt="" src="img/plan_mini_ip.svg"></p>
+<hr>
+<h2>Урок 4 · Библия мира и мудборд (23.4)</h2>
+<p><strong>Библия мира (world bible)</strong> — документ, где записаны правила вселенной. В студиях это сотни страниц. Тебе нужна <strong>одна страница</strong> — но настоящая. Структура:</p>
+<ol>
+<li><strong>Питч в одно предложение.</strong> «Стажёры службы зачистки разбираются с бытовой нечистью в постсоветском спальном районе — и это самая обычная работа на свете». Одно предложение, в которое умещается мир, конфликт и тон. Если не умещается — мир ещё не придуман.</li>
+<li><strong>Тон и настроение</strong> (3–5 слов): мрачно-мило, бытовое, ночное, с юмором, уютная жуть.</li>
+<li><strong>Правила мира</strong> (5–7 пунктов): откуда навь, почему свиньи-шлемы, как работают обереги, что умеют ведьмы, чего не умеют. Правила нужны не для лора, а для дизайна: правило «обереги — живые лягушки» рождает брелоки, аквариумы на поясе, лягушачью символику на плитке.</li>
+<li><strong>Визуальный язык:</strong> ключевые материалы (зелёная плитка, облупленная краска, кафель, брезент), палитра мира (5–7 цветов), ключевые формы (в твоём случае — прямоугольная бытовая геометрия против округлых форм нави).</li>
+<li><strong>Кто здесь живёт:</strong> 2–3 главных персонажа одной строкой каждый.</li>
+</ol>
+<p><strong>Мудборд (moodboard)</strong> — собранная в PureRef доска референсов мира: фото подъездов, кафельных ванных, советские почтовые ящики, лягушки, свиньи, тесаки и ножи, работы художников с похожей атмосферой, кадры из фильмов. 40–80 изображений. Ты это уже умеешь — делала в модуле 07 для персонажей; теперь масштаб — целый мир.</p>
+<p>Важно: мудборд — не коллекция «красивых картинок вообще», а <strong>документ дизайна</strong>. Каждая картинка отвечает на вопрос «как в моём мире выглядит X». Не «красивый закат», а «вот так выглядит ночной подъезд с одной лампой — мне нужна эта атмосфера».</p>
+<p><strong>Проверка цельности:</strong> покажи мудборд другу и попроси описать мир тремя словами. Если его слова совпали с твоим пунктом «тон и настроение» — библия работает. Если нет — мудборд размыт, чисти его.</p>
+<hr>
+<h2>Урок 5 · Персонажи мира: кто уже есть, кого не хватает (23.5)</h2>
+<p>Время инвентаризации. Разложи своих персонажей по ролям мира — как кастинг в кино.</p>
+<p><strong>Уже в касте:</strong>
+- <strong>Стажёрка</strong> (<code>киса2.jpg</code>) — девушка в свином худи-шлеме с тесаком, ножом и розовыми очками. Готовая героиня: новичок, через которого зритель входит в мир. Дизайн силуэта сильный (уши свинки читаются мгновенно).
+- <strong>Кудрявая</strong> (<code>7787tughjb4444.png</code>) — огромный тесак, лягушка-брелок, заколки-кресты, ленточки. Судя по инструменту — не стажёр, а действующий боец с характером. Лягушка намекает на систему оберегов.
+- <strong>Рогатая</strong> (<code>14.jpg</code>) — хвост, рога, телефон, наушники в подъезде. Полукровка-навь? Соседка, которая знает слишком много? Отличный «серый» персонаж — миру нужны не только чистые герои.
+- <strong>Ведьмочка</strong> (<code>fdgdgdggdggdg.jpg</code>) — может стать старшей ведьмой-наставницей после уточнения дизайна.
+- <strong>Пёс-компаньон</strong> (<code>8967еепа.jpeg</code>) — готовый «маскот» команды.</p>
+<p><strong>Кого не хватает</strong> — типовые вакансии мира: антагонист или «крупная навь» (модуль 10 — существа!), обычный житель района «не в теме», техник-снабженец службы. Не обязательно закрывать все вакансии — мини-IP держится на <strong>2–3 проработанных</strong>, а не на толпе.</p>
+<p><strong>Ключевой принцип урока — семья дизайна.</strong> Персонажи одного мира должны выглядеть так, будто их рисовал один художник (тебя это не должно удивлять) по одним правилам:
+- <strong>общая палитра-мостик</strong>: повторяющиеся акцентные цвета (розовый заколок, зелень плитки, рыжая облупленная краска);
+- <strong>общие материалы</strong>: кафель, металл инструментов, ткань спецодежды;
+- <strong>общая система знаков</strong>: кресты-заколки, лягушачья символика, ушные формы шлемов повторяются у разных героев как элементы формы службы;
+- <strong>согласованный силуэтный язык</strong>: у тебя округлое и мягкое (свиньи, лягушки, кудри) противостоит жёсткому прямоугольному (тесаки, подъезды). Держи этот контраст в каждом персонаже.</p>
+<p>Проверка семьи: поставь персонажей в ряд как силуэты. Читаются ли разными? Видно ли, что они из одного мира? Если первое «да», а второе «нет» — нужен мостик: общий элемент экипировки (например, у всех бойцов службы — нашивка-лягушка или одинаковые рабочие перчатки).</p>
+<p><strong>Воронка вариантов — твой рабочий инструмент.</strong> Каждый персонаж и место мира проходят один и тот же фильтр: много дешёвых вариантов → мало дорогих. Не влюбляйся в первую идею — она почти никогда не лучшая, просто первая.</p>
+<p><img alt="" src="img/voronka_variantov.svg"></p>
+<hr>
+<h2>Урок 6 · Лист персонажа: анатомия листа (24.1)</h2>
+<p>В модуле 07 ты уже собирала лист персонажа. Теперь — стандарт качества выше, потому что эти листы идут в портфолио как главное блюдо.</p>
+<p><img alt="" src="img/struktura_lista.svg"></p>
+<p><strong>Что должно быть на листе</strong> (как на схеме):</p>
+<ol>
+<li><strong>Главная поза</strong> — самая большая фигура, в характере, с цветом и рендером. Это то, что цепляет.</li>
+<li><strong>Виды (turnaround)</strong> — анфас и спина (минимум). В студии нужны для 3D-моделлеров. Даже упрощённые плоские виды показывают: ты думаешь о персонаже как об объёме, а не о картинке.</li>
+<li><strong>Эмоции</strong> — 3–4 выражения лица. Персонаж-игрушка у всех получается; персонаж-личность — в эмоциях.</li>
+<li><strong>Детали (callouts)</strong> — увеличенные фрагменты: тесак, шлем, брелок-лягушка, заколки. Именно детали продают продуманность.</li>
+<li><strong>Палитра</strong> — 5–6 квадратиков цветов.</li>
+<li><strong>Материалы</strong> — маленькие кружочки/квадратики: металл, ткань, кафель, волос.</li>
+<li><strong>Thumbnails вариантов</strong> — 4–6 маленьких силуэтов в углу: «вот как я искала дизайн». Самый недооценённый элемент: он превращает картинку в документ мышления.</li>
+<li><strong>Подписи</strong>: имя, роль, одна строка характера.</li>
+</ol>
+<p><strong>Стандарты исполнения:</strong>
+- одинаковый фон у всех листов мира (светло-серый или кремовый — фон не спорит с персонажем);
+- одинаковое расположение элементов — листы выглядят серией;
+- размер: 3000–4000 px по длинной стороне, чтобы детали читались при зуме;
+- фигуры не обрезаны краем листа — обрезка выглядит как случайность.</p>
+<p><strong>Ошибка джунов:</strong> делать лист из одной красивой позы и подписи «character sheet». Лист — это документ для производства. Арт-директор смотрит на него вопросом: «сможет ли моделлер построить по этому 3D?» Если на листе нет вида со спины — не сможет.</p>
+<p><strong>Время на лист:</strong> 8–15 часов чистой работы. Не пугайся: главная поза — это развитие того, что уже нарисовано; виды и эмоции строятся на ней же.</p>
+<hr>
+<h2>Урок 7 · Консистентность и семья персонажей (24.2–24.4)</h2>
+<p>Техника, которая экономит недели и поднимает качество: <strong>рисуй персонажей одного мира как серию, а не по одному.</strong></p>
+<p><strong>Параллельное производство.</strong> Не доводи персонажа 1 до блеска, потом начинай персонажа 2 с нуля. Двигай их слоями: всем — силуэты, всем — конструкция, всем — цвет. Тогда палитра и материалы согласуются сами собой, а «семейное сходство» появляется бесплатно.</p>
+<p><strong>Шаблон листа.</strong> Один раз собери в Krita файл-шаблон: фон, сетка расположения элементов, шрифт подписей, стиль палитры. Каждый новый персонаж — копия шаблона с заменой содержимого. Это то, как работают студии: у серии листов должен быть единый графический дизайн, как у страниц одного артбука.</p>
+<p><strong>Согласованность пропорций.</strong> Выбери «линейку» мира: например, стажёрка — 5,5 голов ростом, кудрявая — 6, наставница — 7. Поставь их в ряд на одном листе-сравнении (это, кстати, отличный бонус-лист портфолио — height chart, таблица роста, студии их обожают).</p>
+<p><strong>Компаньон.</strong> Пёс или ожившая лягушка-оберег — маленький лист, но важный: существа и компаньоны показывают диапазон. На листе компаньона: 2–3 позы в движении, эмоции, размер рядом с хозяином. Модули 08 и 10 — твои референсы знаний здесь.</p>
+<p><strong>Опасность перфекционизма.</strong> На неделе 24 велик соблазн полировать первого персонажа до бесконечности. Правило: лист готов, когда (1) все элементы на месте, (2) главная поза отрендерена, (3) палитра и материалы читаются, (4) силуэт узнаваем. Всё остальное — доводка по остаточному принципу в конце модуля. Незаконченные работы — твоя старая больная тема; здесь лечение такое: <strong>определяй критерий готовности до начала работы</strong>, а не «когда понравится».</p>
+<hr>
+<h2>Урок 8 · Лист пропсов (24.5)</h2>
+<p>Пропсы (props) — предметы мира: оружие, инструменты, бытовые вещи. Вакансий «prop concept artist» почти не бывает — но пропсы рисуют все концептеры, и лист пропсов в портфолио джуна — редкость, которая выделяет.</p>
+<p><strong>Твоя золотая жила — инструменты службы.</strong> Тесаки у тебя — фирменный знак. Сделай лист «Инструменты зачистки»:
+- 4–6 вариантов тесаков/ножей: от «выданного стажёру» до «личного, с историей»;
+- обереги: лягушка-брелок в 3–4 вариациях, аквариум-носитель на пояс;
+- бытовое: фонарик, мешок для нави, перчатки, бейдж стажёра;
+- бонусом — «личные вещи» героини: телефон с трещиной, наушники, заколки.</p>
+<p><strong>Как рисовать пропсы правильно</strong> (и быстро):
+1. Начинай с реального референса (сфотографируй кухонный нож, посмотри складские сайты) — пропс должен быть <strong>функциональным</strong>: где рукоятка, где баланс, как носится.
+2. Покажи функцию: стрелочки, рассечение «рукоять / лезвие / крепление», состояние «в чехле / в работе».
+3. Материалы — главное в пропсах: металл заточки, обмотка рукояти, пластик, износ и царапины (модуль 09, урок про материалы — прямая помощь).
+4. Масштаб — рядом с одним из пропсов поставь ладонь или силуэт персонажа: размер предметов должен быть очевиден.
+5. История износа: новый выданный инструмент vs заточенный, обмотанный изолентой личный — два состояния одного пропса рассказывают больше, чем два разных пропса.</p>
+<p>Лист пропсов делается 3–5 часов — это самая дешёвая по времени и самая убедительная «студийная» страница портфолио.</p>
+<hr>
+<h2>Урок 9 · Окружение мира (25.1–25.2)</h2>
+<p>Окружения — твоя зона роста, и потому самые ценные работы портфолио: они доказывают, что перспектива и фон больше не слабое место. Хорошая новость — половина работы сделана в модулях 09 и 11.</p>
+<p><strong>Какие два окружения брать в мини-IP:</strong></p>
+<ol>
+<li><strong>Переиздание ночного подъезда</strong> (<code>14.jpg</code> → пайплайн модуля 11). Это уже почти готовая работа: Blender-блокинг правит перспективу, рендер даёт свет, оверпейнт — атмосферу. Доведи её до состояния «лист окружения»: главный кадр + 2–3 детали (почтовые ящики, объявления, лампа) + мини-планировка этажа сверху. Детали и планировка превращают картинку в дизайн-документ.</li>
+<li><strong>Новое место мира</strong> — то, чего ещё не было. Варианты под твой мир: кухня-штаб ведьм (бытовое + магическое), двор с гаражами ночью, остановка после дождя, подвал-«питомник» нави. Выбирай то, что добавляет миру <strong>новую грань</strong>: подъезд — тесное вертикальное место работы; второе место пусть контрастирует (открытый двор vs замкнутый подъезд, тёплая кухня-база vs холодная зона зачистки).</li>
+</ol>
+<p><strong>Правило связки:</strong> окружение должно «узнавать» персонажей. В подъезде — ботинки стажёрки у двери, на кухне — её заколка на столе, на стене — лягушачий стикер оберегов. Зритель любит находить такие ниточки; арт-директор — видеть, что ты строишь единый мир, а не набор картинок.</p>
+<p><strong>Пайплайн по модулю 11, напоминаю сжато:</strong> референсы и план → блокинг кубами в Blender → свет и камера → рендер Eevee → оверпейнт в Krita (50–70% ручной живописи поверх) → детали и материалы. Не срезай углы, прыгая сразу к оверпейнту, — именно блокинг держит перспективу, которая в <code>14.jpg</code> «плыла».</p>
+<hr>
+<h2>Урок 10 · Keyframe — кульминация мира (25.3–25.4)</h2>
+<p><strong>Keyframe</strong> — ключевой кадр: иллюстрация момента истории, нарисованная как кадр фильма. Если листы отвечают на вопрос «как устроен мир», то keyframe — «что здесь чувствуется». Это самые красивые и самые «продающие» работы портфолио.</p>
+<p><strong>Как выбрать моменты.</strong> Не «красивая сценка», а <strong>поворотный момент истории</strong>. Метод: сформулируй предложением, что происходит. «Стажёрка первый раз одна в подъезде, а в конце коридора — что-то большое» — keyframe. «Девушка стоит красиво» — нет. Два keyframe для мини-IP:</p>
+<ol>
+<li><strong>Рабочий момент:</strong> зачистка в подъезде — тесаки, фонарик, зелёная плитка, тень нави. Мрачно, динамично.</li>
+<li><strong>Тихий контраст:</strong> после смены — ванная с зелёной плиткой, шлем-свинка на стиральной машине, кудрявая смывает сажу, лягушка-оберег смотрит. Уютная жуть — то, что у тебя получается лучше всего (ты уже доказала это <code>bath.jpg</code>).</li>
+</ol>
+<p>Контраст двух keyframe — это тон мира в одном взгляде: работа и отдых, страх и уют.</p>
+<p><strong>Производство:</strong> полностью пайплайн модуля 06 (композиция) + 09 (окружение и свет): 3–5 thumbnails → выбор → тональная раскладка → цветовой скрипт → рендер. Blender — по необходимости (для подъезда — да, для ванной — можно обойтись, ты её уже строила). Персонаж в кадре обязателен: keyframe без героя — просто пейзаж.</p>
+<p><strong>Время:</strong> 10–20 часов на keyframe — это норма. Они дольше всего делаются и дольше всего смотрятся.</p>
+<p><strong>Частая ошибка</strong> — пытаться запихнуть в кадр весь мир. Keyframe — один момент, одно место, одна эмоция. Всё лишнее из кадра — враг.</p>
+<hr>
+<h2>Урок 11 · Презентация и оформление листов (25.5)</h2>
+<p>Одинаково сильные работы в плохой и хорошей упаковке отличаются как пирог на газете и пирог на блюде. Правила упаковки:</p>
+<p><strong>Единый стиль серии.</strong> Все листы мира — как страницы одного артбука:
+- одинаковый фон (светло-серый <code>#e8e6e3</code> или кремовый — цветные фоны съедают внимание);
+- одинаковая шапка: название мира мелким шрифтом + тип листа («Character / Environment / Props / Keyframe»);
+- один шрифт на всё (простой гротеск — Arial/Helvetica/Inter; декоративные шрифты — нет);
+- одинаковые отступы и размер палитры/материалов.</p>
+<p><strong>Имя мира на каждом листе.</strong> Даже маленькое — оно сшивает серию. Мир с названием выглядит проектом; без названия — домашкой.</p>
+<p><strong>Что подписывать:</strong> только то, что не видно глазами. «Лезвие заточено вручную, обмотка — изолента со склада службы» — да. «Это тесак» — нет. Подпись — информация, а не очевидность.</p>
+<p><strong>Размеры для публикации:</strong> ArtStation показывает до 1920 px в ширину красиво, но загружай 3000–4000 px — зум по клику ценят все. Формат PNG (для листов с текстом) или JPG качества 90+ (для keyframes).</p>
+<p><strong>Проверка «в уменьшении».</strong> Уменьши лист до размера превью (300–400 px) — так его увидят в ленте первым делом. Если в превью ничего не читается — крупные элементы мелки, компоновка шумная. Главная поза должна читаться даже в миниатюре.</p>
+<p><strong>Собери титульную страницу мира</strong> — отдельный лист: название мира, питч-фраза, самый сильный персонаж или keyframe, 5 цветов палитры мира. В портфолио серия открывается титулом — как обложка книги. Это делается за 2 часа, а эффект — «проект», а не «набор».</p>
+<hr>
+<h2>Урок 12 · Работы «ДО» повторно: замер роста (26.1)</h2>
+<p>Помнишь модуль 00? Ты рисовала три вещи «в лоб»: персонажа, свою комнату, фигуру по референсу. Они лежат в папке <code>00_Старт/ДО</code> (или как ты их тогда назвала). Сегодня — тот же бенчмарк: <strong>те же три задания, теми же 1,5–2 часами каждое</strong>.</p>
+<p>Правила честного замера:
+- те же задания, тот же лимит времени, без подглядывания в старые версии до финиша;
+- рисуй так, как рисуешь сейчас, — не «специально хуже для контраста» и не неделю шлифовки;
+- после — положи пары рядом и запиши разбор: что изменилось в конструкции, свете, цвете, композиции, уверенности линии.</p>
+<p>Это не ритуал ради сентиментальности. Это единственный объективный прибор измерения роста, который у тебя есть. Промежуточные ощущения врут («я не расту», «я ничего не умею» — каждый художник думает это раз в месяц); парные работы не врут.</p>
+<p>Сравнение запиши в <code>трекер_прогресса.md</code> — с датами и 3–5 конкретными пунктами («перспектива комнаты не плывёт», «появились полутона», «силуэт читается»). Эти пункты — твой личный список работающих методик.</p>
+<p>Если какое-то из «ДО» покажется недовыполненным тогда — не страшно: нарисуй его сейчас впервые, всё равно сравнение с текущими работами покажет разрыв.</p>
+<hr>
+<h2>Урок 13 · Переименование файлов и архив (26.2)</h2>
+<p>Твоя историческая болезнь — имена <code>fdgdgdggdggdg.jpg</code> и <code>7787tughjb4444.png</code>. Смешно, пока это личная папка. Смертельно, когда ты скидываешь заказчику или арт-директору файл с таким именем — это выглядит как отношение к работе.</p>
+<p><img alt="" src="img/pereimenovanie.svg"></p>
+<p><strong>Стандарт именования</strong> (простой, держи его всегда):</p>
+<pre><code>проект_тип_предмет_версия.расширение
+</code></pre>
+<ul>
+<li>проект — короткое имя мира или <code>personal</code>;</li>
+<li>тип — <code>char</code> / <code>env</code> / <code>prop</code> / <code>keyframe</code> / <code>sheet</code>;</li>
+<li>предмет — имя персонажа или места латиницей;</li>
+<li>версия — <code>v01</code>, <code>v02</code>, <code>final</code>.</li>
+</ul>
+<p>Примеры до/после:
+- <code>fdgdgdggdggdg.jpg</code> → <code>navichar_witch_v02.jpg</code> (или с именем твоего мира)
+- <code>7787tughjb4444.png</code> → <code>navi_char_kudryavaya_sheet_v01.png</code>
+- <code>14.jpg</code> → <code>navi_env_podyezd_night_final.jpg</code></p>
+<p>Почему латиница и подчёркивания: кириллица и пробелы ломаются в почте, облаках и на серверах — файл с именем <code>лист персонажа финальный (2).png</code> у заказчика может превратиться в кракозябры. Профессиональная привычка — латиница, нижний регистр, без пробелов.</p>
+<p><strong>Архив.</strong> Создай структуру:</p>
+<pre><code>Portfolio/
+  01_Sheets/        ← листы персонажей
+  02_Environments/  ← окружения
+  03_Keyframes/
+  04_Props/
+  05_Other/         ← сильные внешние работы
+  99_Archive/       ← всё остальное, что не вошло
+WIP/                ← все рабочие файлы .kra/.clip
+</code></pre>
+<p>Рабочие файлы (<code>.kra</code>, <code>.clip</code> со слоями) и экспортированные картинки — в разных папках. Наружу уходит только экспорт; слои — твоё производство.</p>
+<p><strong>Бэкап.</strong> Один раз настрой копирование папки <code>Portfolio</code> в облако (Google Drive/Яндекс) раз в неделю. Потерянное портфолио за неделю до отклика на вакансию — классическая трагедия, которая случается именно с теми, кто «собирался настроить».</p>
+<hr>
+<h2>Урок 14 · ArtStation и платформы (26.3)</h2>
+<p><strong>ArtStation</strong> — главная и почти единственная обязательная платформа для концептера. Там сидят студии, рекрутеры и арт-директора. Алгоритм заведения:</p>
+<ol>
+<li>Регистрация → выбери адрес <code>artstation.com/имя</code> — латиницей, короткий, тот же ник, что везде (см. ниже про единый ник).</li>
+<li>Профиль: аватар (лучше — твой персонаж или стилизованный автопортрет), короткое bio: «Concept artist. Characters, creatures, environments. Krita / CSP / Blender». Никаких «новичок, учусь» — факты, не оценки.</li>
+<li>Загрузка: кнопка <strong>Upload</strong> → выбирай «Project», а не отдельные картинки. <strong>Проект = серия.</strong> Твой мини-IP — это один проект из 6–8 листов: титул, персонажи, окружения, пропсы, keyframes. Один проект-серия выглядит в разы сильнее восьми разрозненных картинок в ленте.</li>
+<li>Первой картинкой внутри проекта ставь самую сильную — она станет обложкой.</li>
+<li>Теги: concept art, character design, environment design, creature design — они влияют на поиск.</li>
+<li>Не выкладывай всё подряд из архива. На старте: 2–3 проекта (мини-IP + 1–2 сильных одиночных). Пустой профиль с двумя сильными проектами лучше полного — со средними.</li>
+</ol>
+<p><strong>Единый ник везде.</strong> Выбери один ник (например, вариацию «Шебби» латиницей) и держи его на всех платформах: ArtStation, Instagram, X (Twitter), Telegram, Discord. Художника должно быть легко найти по одному слову. Если ник занят — не добавляй кучу цифр, а найди близкую форму и зафиксируй навсегда.</p>
+<p><strong>Behance</strong> — вторая платформа, важна для русскоязычных заказчиков и дизайн-студий. Формат — те же проекты, но с оформлением в длинную страницу. Опционально: если сил хватает только на одну платформу — выбирай ArtStation.</p>
+<p><strong>Pinterest</strong> — не портфолио, а витрина-воронка: там работы находят случайно и оттуда приходят в профиль. Досок «мои работы» достаточно.</p>
+<p><strong>Соцсети (Instagram, X, Telegram-канал)</strong> — про аудиторию и регулярность, а не про найм напрямую. Но комьюнити и первые заказчики приходят именно оттуда. Ритм важнее платформы — см. следующий урок.</p>
+<hr>
+<h2>Урок 15 · Сообщества, фидбек и ритм постинга (26.4)</h2>
+<p>Художник-одиночка растёт медленно и выгорает быстро. Сообщества решают обе проблемы: фидбек ускоряет рост, люди держат на плаву.</p>
+<p><strong>Русскоязычные:</strong>
+- <strong>ruArt Chat</strong> (Telegram, <code>@ruartchat</code>) — большой чат художников, есть хештег <code>#хочукритику</code> — работает именно так, как звучит: постишь работу с тегом, получаешь разбор.
+- <strong>«Остров Художников»</strong> (Discord) — ламповый сервер с критикой без токсичности, ивентами и конкурсами.
+- <strong>ArtCraft Community</strong> (Discord) — сервер при ArtCraft.Media: каналы фидбека, библиотека ресурсов, челленджи с призами, «биржа труда» с вакансиями.
+- <strong>«2D/3D Художники»</strong> (Telegram) — чат плюс отдельный канал вакансий — мониторь его уже сейчас, даже если не готова откликаться: это учебник требований индустрии в реальном времени.</p>
+<p><strong>Международные (английский; пиши простыми фразами — там все так делают):</strong>
+- <strong>CONCEPTCORE</strong> (Discord) — большой сервер концепт-артистов с регулярными челленджами по реальным брифам и жёстко-честным фидбеком.
+- <strong>Mooncolony</strong> (Discord) — комьюнити концепт-студии (работают с Riot, Blizzard): еженедельные разборы портфолио и Q&amp;A. Бесплатный доступ к глазам индустрии.
+- <strong>Resolution Art</strong> (Discord) — vis dev и концепт-художники, дружелюбный вход для новичков.</p>
+<p><strong>Как просить фидбек, чтобы он был полезным</strong> (тут большинство ошибается):
+1. Не «оцените», а конкретный вопрос: «не читается ли силуэт второго персонажа?», «свет из окна убедителен?». Конкретный вопрос → конкретный ответ.
+2. Прикладывай лист референсов/цель: «целюсь вот в такой уровень» — разбирающий понимает куда мерить.
+3. Не спорь и не оправдывайся. Запиши, поблагодари, отложи на день, потом решай — принимать или нет. Фидбек — данные, а не приговор.
+4. Переспроси у двух-трёх человек: один комментарий — мнение, три совпадающих — факт.</p>
+<p><strong>Как давать фидбек другим</strong> — да, ты тоже. Разбор чужих работ учит видеть ошибки быстрее, чем рисование своих. Формула: сначала что работает, потом одна конкретная зона роста, потом как именно улучшить.</p>
+<p><strong>Ритм постинга.</strong> Алгоритмы всех платформ любят регулярность, люди — тоже. Реалистичный минимум: <strong>1 пост в неделю</strong>. Не «готовая картина каждую неделю» — это невозможно, а ротация: финальная работа → лист процесса → thumbnails → деталь крупно → WIP. Одна большая работа — это 3–4 поста материала. Веди примитивный контент-план в заметках: что постишь в эту и следующую неделю.</p>
+<p><img alt="" src="img/ritm_postinga.svg"></p>
+<p>Главный запрет: не исчезать надолго после старта. Алгоритм забывает за месяц; аудитория — за два. Лучше редко, но неизменно, чем рывками.</p>
+<hr>
+<h2>Урок 16 · Фриланс и коммишены базово (26.5)</h2>
+<p>До студии джуну обычно нужно время, и первый опыт оплаченной работы — коммишены (заказы частных лиц: персонажи, аватарки, обложки). База, чтобы не обжечься:</p>
+<p><strong>Цены.</strong> Главная ошибка новичка — демпинг «лишь бы взяли». Считай от времени: прикинь часы на работу × часовую ставку, которая не оскорбляет тебя саму. Для старта ставка 300–600 ₽/час — честно; портрет полного персонажа на 10 часов не может стоить 1000 ₽ — это не услуга, это самопожертвование. Подними цену, когда очередь заказов появится, — рынок сам подскажет потолок.</p>
+<p><strong>Правила безопасности:</strong>
+1. <strong>Предоплата 50%</strong> — до начала работы. Это норма индустрии, а не жадность. Отказывается — не заказчик, а риск.
+2. <strong>Показывай WIP с водяным знаком</strong> или в маленьком размере до полной оплаты. Финал в полном размере — после второй половины.
+3. <strong>Письменно фиксируй</strong>: что рисуешь, сколько правок входит (норма — 2–3 раунда), сроки. Не договор на десяти страницах — переписку, где это прямо сказано. Правки сверх оговоренных — доплата.
+4. <strong>Уточни права</strong>: личное использование заказчиком — обычно да; коммерческое (мерч, обложки книг) — дороже в 2–3 раза.</p>
+<p><strong>Красные флаги заказчиков:</strong> «это займёт у тебя полчаса», «оплачу после, честно», «сделай бесплатно — зато я расскажу о тебе» (это называется «за портфолио и отзыв» — иногда имеет смысл осознанно, но не как норма), бесконечные правки с «а давай ещё вот так».</p>
+<p><strong>Где искать:</strong> те же сообщества (в русскоязычных чатах регулярно ищут художников), Telegram-каналы с заказами, потом — международные площадки. Хороший приём на старте: «открыты 3 слота коммишенов» пост с примерами и ценами — конкретика работает лучше «рисую на заказ».</p>
+<p>И помни: коммишены — мостик и тренировка работы с брифом, а не цель. Цель — расти к студии или сильной личной практике.</p>
+<hr>
+<h2>Урок 17 · Долгосрочный план роста после курса (26.5–26.6)</h2>
+<p>Курс закончился. Самое опасное место — прямо здесь: без структуры рост останавливается за месяц. Поэтому финальный урок — инженерия следующего года.</p>
+<p><strong>Формула роста художника:</strong> <code>навык × объём × фидбек × время</code>. Зануление любого множителя зануляет всё: рисовать много без фидбека — топтаться; получать фидбек без практики — теоретизировать.</p>
+<p><strong>План на год (каркас — адаптируй под себя):</strong></p>
+<p><em>Месяцы 1–3 после курса: закрепление.</em>
+- Повтор модуля 03 (свет) и 05 (фигура) — два столпа, где рост виден быстрее всего. Повтор — не перечитывание: проходи практику заново, сравнивай с прошлыми работами.
+- 1 большая работа в месяц по миру мини-IP (новый лист или keyframe) — серия растёт.
+- Разминки 15–20 минут сохраняются — навсегда, это как чистка зубов.</p>
+<p><em>Месяцы 4–6: расширение.</em>
+- Повтор модуля 09 (окружение) — твоя историческая слабость должна стать нейтральной зоной.
+- Второй мини-проект: маленькая серия в другой стилистике (более реалистичной или, наоборот, плоской) — показать диапазон.
+- Первая цель-заявка: откликнуться на 3–5 junior-вакансий или аутсорс-тестов — даже «не готова» не мешает пробовать: отказ без боли — это бесплатная разведка требований.</p>
+<p><em>Месяцы 7–12: специализация.</em>
+- К этому моменту станет видно, что тянет сильнее: персонажи, окружение, существа. Выбери одну специализацию и углубляйся — индустрия берёт «сильного в чём-то одном» охотнее, чем «среднего во всём».
+- Обновление портфолио по правилу «одна вошла — одна вышла».
+- Участие в 1–2 конкурсах/челленджах (ArtStation challenges, челленджи сообществ) — дедлайн и тема извне имитируют студийную работу лучше всего.</p>
+<p><strong>Еженедельный минимум навсегда:</strong> 5 дней рисования в неделю, из них хотя бы 3 — не развлечение, а работа над слабым; 1 пост в неделю; 1 разбор чужой работы или полученный фидбек в неделю.</p>
+<p><strong>Плато — норма.</strong> Раз в несколько месяцев будет ощущение «я не расту и всё зря». Это фаза накопления: мозг консолидирует навык. Лечение — сравнение работ через 3 месяца и продолжение рутины. Ни один сильный художник не перепрыгивал плато — все просто не останавливались внутри него.</p>
+<p><strong>Зачем всё это.</strong> Помнишь девушку, которая рисовала девочек без фона, не заканчивала работы и называла файлы <code>fdgdgdggdggdg.jpg</code>? Через 26 недель у неё есть мир, пайплайн, портфолио и план. Дальше — просто не останавливайся. Я в тебя верил с самого первого модуля, Шу. Теперь у тебя есть всё, чтобы верить самой.</p>
+<p>Удачи. Напиши, когда выложишь портфолио.</p></div><div class="prevnext"><a class="prev" href="index.html"><span class="lbl">← назад</span>Портфолио и финальный проект · Обзор</a><a class="next" href="praktika.html"><span class="lbl">вперёд →</span>Портфолио и финальный проект · Практика</a></div>
+</div>
+</main>
+</div>
+<script>window.PAGE_TASKS={"00_index": 4, "00_analiz": 0, "00_programmy": 0, "00_raspisanie": 0, "00_praktika_start": 13, "00_razminki": 15, "00_treker": 0, "00_resursy_obshie": 0, "00_glossary": 0, "01_index": 4, "01_teoriya": 0, "01_praktika": 36, "01_resursy": 0, "02_index": 6, "02_teoriya": 0, "02_praktika": 45, "02_resursy": 0, "03_index": 6, "03_teoriya": 0, "03_praktika": 43, "03_resursy": 0, "04_index": 5, "04_teoriya": 0, "04_praktika": 42, "04_resursy": 0, "05_index": 6, "05_teoriya": 0, "05_praktika": 61, "05_resursy": 0, "06_index": 4, "06_teoriya": 0, "06_praktika": 28, "06_resursy": 0, "07_index": 6, "07_teoriya": 0, "07_praktika": 79, "07_resursy": 0, "08_index": 6, "08_teoriya": 0, "08_praktika": 48, "08_resursy": 0, "09_index": 8, "09_teoriya": 0, "09_praktika": 87, "09_resursy": 0, "10_index": 7, "10_teoriya": 0, "10_praktika": 56, "10_resursy": 0, "11_index": 8, "11_teoriya": 0, "11_praktika": 59, "11_resursy": 0, "12_index": 7, "12_teoriya": 0, "12_praktika": 79, "12_resursy": 0};</script>
+<script>
+const LSKEY='kurs_progress_v1';
+function loadProg(){try{return JSON.parse(localStorage.getItem(LSKEY)||'{}')}catch(e){return{}}}
+function saveProg(p){localStorage.setItem(LSKEY,JSON.stringify(p))}
+function pageId(){return document.body.dataset.page}
+function initTasks(){
+  const pid=pageId(),prog=loadProg(),mine=prog[pid]||{};
+  document.querySelectorAll('li.task input[type=checkbox]').forEach(cb=>{
+    const id=cb.dataset.id;
+    if(mine[id]){cb.checked=true;cb.closest('li').classList.add('done')}
+    cb.addEventListener('change',()=>{
+      const p=loadProg();p[pid]=p[pid]||{};
+      if(cb.checked){p[pid][id]=1}else{delete p[pid][id]}
+      saveProg(p);
+      cb.closest('li').classList.toggle('done',cb.checked);
+      updateBars();
+    });
+  });
+  updateBars();
+}
+function updateBars(){
+  // прогресс текущей страницы
+  const boxes=[...document.querySelectorAll('li.task input[type=checkbox]')];
+  const pl=document.querySelector('.progressline');
+  if(pl&&boxes.length){
+    const done=boxes.filter(b=>b.checked).length;
+    pl.querySelector('i').style.width=(done/boxes.length*100)+'%';
+    pl.querySelector('.cnt').textContent=done+' / '+boxes.length;
+  }
+  // прогресс модулей в сайдбаре
+  const prog=loadProg();
+  const totals=window.PAGE_TASKS||{};
+  document.querySelectorAll('.mod').forEach(m=>{
+    const pages=(m.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=m.querySelector('.mod-bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+  // прогресс карточек на главной
+  document.querySelectorAll('.mcard').forEach(c=>{
+    const pages=(c.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=c.querySelector('.bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+}
+function toggleMod(el){el.closest('.mod').classList.toggle('open')}
+function burger(){
+  document.querySelector('.sidebar').classList.toggle('show');
+  document.querySelector('.overlay').classList.toggle('show');
+}
+document.addEventListener('DOMContentLoaded',initTasks);
+</script>
+</body>
+</html>

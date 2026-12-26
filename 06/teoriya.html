@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Композиция — Теория — Курс концепт-арта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf5f8; --card:#ffffff; --ink:#3a2a33; --ink2:#8d6f7e;
+  --teal:#e0578a; --violet:#a75fc0; --line:#f3dce5; --soft:#fae9f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+/* сайдбар */
+.sidebar{width:290px;flex-shrink:0;background:var(--card);border-right:1px solid var(--line);
+  height:100vh;position:sticky;top:0;overflow-y:auto;padding:18px 14px}
+.sidebar h1{font-size:17px;margin:4px 8px 14px;line-height:1.3}
+.sidebar h1 small{display:block;font-size:12px;color:var(--ink2);font-weight:400}
+.mod{margin-bottom:4px}
+.mod-head{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;
+  cursor:pointer;user-select:none;font-weight:600;font-size:14px}
+.mod-head:hover{background:var(--soft)}
+.mod-num{width:26px;height:26px;flex-shrink:0;border-radius:8px;background:var(--soft);
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2)}
+.mod.open .mod-num{background:var(--teal);color:#fff}
+.mod-bar{height:4px;border-radius:2px;background:var(--soft);margin:3px 8px 6px 42px;overflow:hidden}
+.mod-bar i{display:block;height:100%;width:0%;background:var(--teal);border-radius:2px;transition:width .3s}
+.mod-links{display:none;padding:0 0 6px 42px}
+.mod.open .mod-links{display:block}
+.mod-links a{display:block;padding:4px 8px;font-size:13.5px;color:var(--ink2);border-radius:8px}
+.mod-links a:hover{color:var(--ink);background:var(--soft);text-decoration:none}
+.mod-links a.active{color:var(--violet);font-weight:600;background:#f5e6f8}
+.home-link{display:block;padding:7px 8px;margin-bottom:8px;font-weight:700;font-size:14px;border-radius:10px;color:var(--ink)}
+.home-link:hover{background:var(--soft);text-decoration:none}
+/* контент */
+.content{flex:1;min-width:0;padding:28px 20px 80px}
+.page{max-width:780px;margin:0 auto}
+.crumb{font-size:13px;color:var(--ink2);margin-bottom:10px}
+.crumb a{color:var(--ink2)}
+h1.pagetitle{font-size:28px;line-height:1.25;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 30px;
+  box-shadow:0 1px 4px rgba(60,50,30,.05)}
+/* типографика контента */
+.card h1{font-size:24px;margin:26px 0 12px;line-height:1.3}
+.card h2{font-size:20px;margin:30px 0 10px;line-height:1.35;padding-bottom:6px;border-bottom:2px solid var(--soft)}
+.card h3{font-size:17px;margin:22px 0 8px}
+.card h4{font-size:15px;margin:18px 0 6px}
+.card p{margin:10px 0}
+.card img{max-width:100%;height:auto;border-radius:12px;margin:8px 0;background:#fff}
+.card blockquote{margin:14px 0;padding:12px 16px;border-left:4px solid var(--teal);
+  background:#eef7f5;border-radius:0 12px 12px 0;color:#8a3a5c}
+.card blockquote p{margin:4px 0}
+.card code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px;
+  font-family:'JetBrains Mono',Consolas,monospace}
+.card pre{background:#2e2a35;color:#e8e4f0;padding:14px 16px;border-radius:12px;overflow-x:auto}
+.card pre code{background:none;color:inherit;padding:0}
+.card table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+.card table thead{display:table-header-group}
+.card table.tablefix{display:table}
+.card th,.card td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.card th{background:var(--soft);font-weight:600}
+.card tr:nth-child(even) td{background:#fdf8fa}
+.card hr{border:none;border-top:2px solid var(--soft);margin:26px 0}
+.card ul,.card ol{padding-left:24px}
+.card li{margin:5px 0}
+/* чекбоксы */
+li.task{list-style:none;margin-left:-20px}
+li.task input[type=checkbox]{appearance:none;width:19px;height:19px;border:2px solid #dfb8c9;
+  border-radius:6px;vertical-align:-4px;margin-right:9px;cursor:pointer;position:relative;background:#fff;transition:all .15s}
+li.task input[type=checkbox]:checked{background:var(--teal);border-color:var(--teal)}
+li.task input[type=checkbox]:checked::after{content:'';position:absolute;left:5px;top:1.5px;
+  width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+li.task.done{color:var(--ink2)}
+li.task.done .tasktext{text-decoration:line-through;text-decoration-color:#d0a4b8}
+.progressline{display:flex;align-items:center;gap:10px;margin:14px 0;padding:10px 14px;
+  background:var(--soft);border-radius:12px;font-size:13.5px;color:var(--ink2)}
+.progressline .cnt{white-space:nowrap;min-width:44px}
+.progressline .bar{flex:1;height:6px;border-radius:3px;background:#f0d8e2;overflow:hidden}
+.progressline .bar i{display:block;height:100%;background:var(--teal);width:0%;transition:width .3s}
+/* навигация пред/след */
+.prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.prevnext a{flex:1;max-width:48%;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;font-size:14px;color:var(--ink)}
+.prevnext a:hover{border-color:var(--teal);text-decoration:none}
+.prevnext .lbl{font-size:12px;color:var(--ink2);display:block}
+.prevnext a.next{text-align:right}
+/* главная */
+.hero{background:linear-gradient(135deg,#c05fc5 0%,#e0578a 55%,#f082a8 100%);border-radius:20px;color:#fff;
+  padding:34px 30px;margin-bottom:24px}
+.hero h1{margin:0 0 8px;font-size:27px}
+.hero p{margin:4px 0;opacity:.92;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stats span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:99px;font-size:13px}
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:8px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+  display:flex;flex-direction:column;gap:6px;transition:all .15s;color:var(--ink)}
+.mcard:hover{border-color:var(--teal);box-shadow:0 3px 12px rgba(224,87,138,.15);text-decoration:none;transform:translateY(-2px)}
+.mcard .num{font-size:12px;color:var(--violet);font-weight:700}
+.mcard .ttl{font-weight:700;font-size:15.5px;line-height:1.3}
+.mcard .dsc{font-size:13px;color:var(--ink2);flex:1}
+.mcard .wks{font-size:12px;color:var(--teal);font-weight:600}
+.mcard .bar{height:5px;border-radius:3px;background:var(--soft);overflow:hidden}
+.mcard .bar i{display:block;height:100%;width:0%;background:var(--teal)}
+/* работы Шу в разборе */
+.workrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px}
+.worklink{display:block;flex:1 1 200px;max-width:340px}
+.workimg{width:100%;border-radius:12px;border:1px solid var(--line);display:block;
+  transition:transform .15s, box-shadow .15s}
+.worklink:hover .workimg{transform:scale(1.015);box-shadow:0 4px 14px rgba(60,50,30,.14)}
+/* гамбургер */
+.burger{display:none;position:fixed;top:12px;left:12px;z-index:60;width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;line-height:1;padding:9px}
+.overlay{display:none}
+@media (max-width:900px){
+  .burger{display:block}
+  .sidebar{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);transition:transform .25s;width:300px}
+  .sidebar.show{transform:none}
+  .overlay.show{display:block;position:fixed;inset:0;background:rgba(40,35,50,.35);z-index:40}
+  .content{padding:66px 14px 60px}
+  .card{padding:20px 18px}
+  h1.pagetitle{font-size:23px}
+  .card h1{font-size:21px}
+}
+@media print{.sidebar,.burger,.prevnext,.progressline{display:none}.content{padding:0}}
+</style>
+</head>
+<body data-page="06_teoriya">
+<button class="burger" onclick="burger()" aria-label="меню">☰</button>
+<div class="overlay" onclick="burger()"></div>
+<div class="layout">
+<nav class="sidebar">
+  <h1>Курс концепт-арта<small>от нуля до портфолио · 26 недель</small></h1>
+  <a class="home-link" href="../index.html">⌂ Главная</a>
+<div class="mod" data-pages="00_index 00_analiz 00_programmy 00_raspisanie 00_praktika_start 00_razminki 00_treker 00_resursy_obshie 00_glossary"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">00</span><span>Старт</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../00/index.html">★ Обзор</a><a href="../00/analiz.html">Разбор твоих работ</a><a href="../00/programmy.html">Программы</a><a href="../00/raspisanie.html">Расписание</a><a href="../00/praktika_start.html">Практика старта</a><a href="../00/razminki.html">Разминки</a><a href="../00/treker.html">Трекер прогресса</a><a href="../00/resursy_obshie.html">Ресурсы общие</a><a href="../00/glossary.html">Словарик</a></div></div>
+<div class="mod" data-pages="01_index 01_teoriya 01_praktika 01_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">01</span><span>Конструкция и формы</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../01/index.html">★ Обзор</a><a href="../01/teoriya.html">Теория</a><a href="../01/praktika.html">Практика</a><a href="../01/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="02_index 02_teoriya 02_praktika 02_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">02</span><span>Перспектива</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../02/index.html">★ Обзор</a><a href="../02/teoriya.html">Теория</a><a href="../02/praktika.html">Практика</a><a href="../02/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="03_index 03_teoriya 03_praktika 03_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">03</span><span>Тон и свет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../03/index.html">★ Обзор</a><a href="../03/teoriya.html">Теория</a><a href="../03/praktika.html">Практика</a><a href="../03/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="04_index 04_teoriya 04_praktika 04_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">04</span><span>Цвет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../04/index.html">★ Обзор</a><a href="../04/teoriya.html">Теория</a><a href="../04/praktika.html">Практика</a><a href="../04/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="05_index 05_teoriya 05_praktika 05_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">05</span><span>Анатомия и фигура</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../05/index.html">★ Обзор</a><a href="../05/teoriya.html">Теория</a><a href="../05/praktika.html">Практика</a><a href="../05/resursy.html">Ресурсы</a></div></div>
+<div class="mod open" data-pages="06_index 06_teoriya 06_praktika 06_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">06</span><span>Композиция</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="index.html">★ Обзор</a><a class="active" href="teoriya.html">Теория</a><a href="praktika.html">Практика</a><a href="resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="07_index 07_teoriya 07_praktika 07_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">07</span><span>Дизайн персонажей</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../07/index.html">★ Обзор</a><a href="../07/teoriya.html">Теория</a><a href="../07/praktika.html">Практика</a><a href="../07/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="08_index 08_teoriya 08_praktika 08_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">08</span><span>Пропсы и оружие</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../08/index.html">★ Обзор</a><a href="../08/teoriya.html">Теория</a><a href="../08/praktika.html">Практика</a><a href="../08/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="09_index 09_teoriya 09_praktika 09_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">09</span><span>Окружение</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../09/index.html">★ Обзор</a><a href="../09/teoriya.html">Теория</a><a href="../09/praktika.html">Практика</a><a href="../09/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="10_index 10_teoriya 10_praktika 10_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">10</span><span>Существа</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../10/index.html">★ Обзор</a><a href="../10/teoriya.html">Теория</a><a href="../10/praktika.html">Практика</a><a href="../10/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="11_index 11_teoriya 11_praktika 11_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">11</span><span>Пайплайн и инструменты</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../11/index.html">★ Обзор</a><a href="../11/teoriya.html">Теория</a><a href="../11/praktika.html">Практика</a><a href="../11/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="12_index 12_teoriya 12_praktika 12_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">12</span><span>Портфолио и финальный проект</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../12/index.html">★ Обзор</a><a href="../12/teoriya.html">Теория</a><a href="../12/praktika.html">Практика</a><a href="../12/resursy.html">Ресурсы</a></div></div>
+</nav>
+<main class="content">
+<div class="page">
+<div class="crumb"><a href="../index.html">Главная</a> · Композиция · неделя 12</div><h1 class="pagetitle">Композиция — Теория</h1><div class="card"><h1>Модуль 06. Композиция — теория</h1>
+<blockquote>
+<p>Самый короткий модуль — одна неделя — но с самым быстрым эффектом. Книга модуля: Marcos Mateu-Mestre «Framed Ink» — художник раскадровок, который объясняет композицию через чёрно-белые пятна. Второй учитель — кино: каждый кадр фильма это композиция, за которую заплатили миллионы, чтобы она работала. Смотри кино как художник: ставь на паузу и спрашивай «почему я смотрю именно туда?»</p>
+</blockquote>
+<hr>
+<h2>Урок 1. Формат, обрезка и правило третей</h2>
+<h3>Кадр — первое решение, а не последнее</h3>
+<p>Прежде чем рисовать, ты выбираешь <strong>формат</strong>: вертикальный, горизонтальный, квадрат, и какое соотношение сторон. Это не техническая мелочь — это часть истории:
+- <strong>Горизонтальный (пейзажный)</strong> — спокойствие, пространство, мир вокруг персонажа. Кино — 16:9 или шире, потому что историям нужен воздух по бокам.
+- <strong>Вертикальный (портретный)</strong> — напряжение, рост, одиночество фигуры. Твоя <code>14.jpg</code> вертикальная — и это правильно: лестница давит сверху, персонаж маленький.
+- <strong>Квадрат</strong> — статичен, «аватарный». Удобен для соцсетей, но композиционно самый скучный: все стороны равны, направления нет.</p>
+<p>Твоя привычка — квадрат 3000×3000 и фигура в центре. Не потому что задумано, а потому что так открылся холст. Первое правило модуля: <strong>формат выбирается под историю до первого мазка</strong>.</p>
+<h3>Обрезка (cropping): что за кадром — работает на кадр</h3>
+<p>Кадр — это ножницы. Всё, что внутри, — история; всё, что снаружи, зритель домысливает. Приёмы:
+- <strong>Обрежь неважное жёстко.</strong> Ноги по колено не нужны для портрета — обрезай. Пустые две трети холста «для фона» — не фон, а пустота.
+- <strong>Обрезка по важному создаёт близость.</strong> Крупный план с обрезанной макушкой — интимность, как в селфи. Фигура целиком с полями — дистанция.
+- <strong>Не режь по суставам.</strong> Обрезка ровно по колену, локтю, запястью или шее «ампутирует» конечность — глаз спотыкается. Режь по середине бедра, середине плеча, середине лба — или не режь вовсе.</p>
+<h3>Правило третей</h3>
+<p>Раздели кадр на трети по горизонтали и вертикали — получится сетка 3×3. <strong>Точки пересечения линий — самые сильные места кадра.</strong> Туда кладётся главное: лицо, фигура, объект интереса. Линии третей — место для горизонтов, стен, крупных разделений.</p>
+<p><img alt="" src="img/01_treti.svg"></p>
+<p>Почему это работает: центр кадра — точка покоя, глаз прибит туда гвоздём и никуда не идёт дальше. Смещённый объект создаёт <strong>напряжение и путь</strong>: между объектом и пустым пространством возникает отношение, история. Смотри схему «плохо/хорошо»:</p>
+<p><img alt="" src="img/02_ploho_horosho.svg"></p>
+<p>Твоя <code>14.jpg</code> — уже почти хороший пример: персонаж в нижней трети, пространство работает. Теперь представь её же, но смещённой влево на треть, с лестницей, уходящей вправо вверх, — одиночества станет вдвое больше, потому что пустоты вокруг неё станет осмысленно больше.</p>
+<h3>Откуда взялись трети (и можно ли их нарушать)</h3>
+<p>Трети — упрощённая версия <strong>золотого сечения</strong>, пропорции примерно 1:1,618, которую художники находят в природе и используют со времён Ренессанса. Точная сетка золотого сечения сложна, поэтому практики округлили её до третей — разница для глаза почти незаметна, а строить легко. Важно понимание, а не буква: правило третей — не закон, а <strong>признак того, что смещённое расположение интереснее центрального</strong>. Когда ты однажды поставишь фокус точно в центр <em>осознанно, ради эффекта</em> — это будет не нарушение, а решение. Пока же считай трети твоей опорой по умолчанию: они не дают холсту «застыть».</p>
+<h3>Когда центр можно</h3>
+<p>Центр — не запрещён, он <strong>дорого стоит</strong> и тратится на конкретные эффекты:
+- <strong>Иконность, мощь, взгляд в душу.</strong> Персонаж по центру фронтально смотрит в камеру — это постер, обложка, «босс перед финальной дракой». Твоя ведьмочка в <code>fdgdgdggdggdg.jpg</code> — именно такой случай, и там центр уместен! Но это выжимает всё напряжение в один статичный момент — так можно делать <em>намеренно</em>, а не <em>по умолчанию</em>.
+- <strong>Симметрия как смысл</strong> (Уэс Андерсон построил на этом карьеру).</p>
+<p>Правило: центр — для икон и портретов-в-лицо, смещение — для историй и сцен. Твои работы почти все про истории и характеры — значит, твой инструмент смещение.</p>
+<hr>
+<h2>Урок 2. Фокус и контраст: куда смотрит зритель</h2>
+<h3>Фокусная точка (focal point)</h3>
+<p><strong>Фокус</strong> — место, куда глаз зрителя приходит первым. Вопрос, который надо задавать себе в начале работы: «куда я хочу, чтобы смотрели?» Ответ почти всегда один: лицо/глаза персонажа или главное действие. Всё остальное в кадре — подчинено доставке взгляда туда.</p>
+<p>Что создаёт фокус — по убыванию силы:
+1. <strong>Контраст тона.</strong> Самый тёмный на самом светлом или наоборот. Сильнейший магнит. Лицо в тёмном капюшоне, светлое пятно в тёмной комнате.
+2. <strong>Насыщенность цвета.</strong> Единственное яркое пятно в приглушённой гамме (красное в сером — зритель там мгновенно).
+3. <strong>Детальность.</strong> Где больше всего мелких контрастных деталей — туда глаз. Поэтому рендерить до блеска нужно фокус, а не всё подряд.
+4. <strong>Резкость краёв.</strong> Жёсткие края притягивают, мягкие отпускают.
+5. <strong>Линии, взгляды, жесты.</strong> Всё, что указывает: перила лестницы, рука персонажа, взгляд второго героя.
+6. <strong>Аномалия.</strong> Одно сломанное правило: единственный круг среди квадратов, единственный смотрящий в камеру среди смотрящих в сторону.</p>
+<p><img alt="" src="img/03_fokus.svg"></p>
+<h3>Один фокус — одна картинка</h3>
+<p>Два одинаково сильных фокуса разрывают картинку пополам: глаз бегает между ними, устаёт, уходит. Если в работе два важных элемента (лицо + тесак), один из них — главный, второй — <strong>второстепенный фокус</strong>, приглушённый. Иерархия как в тексте: заголовок — подзаголовок — текст.</p>
+<h3>Проверка фокуса</h3>
+<ul>
+<li><strong>Прищурься.</strong> Глаза полузакрыты — детали исчезают, остаются пятна. Фокус должен читаться мгновенно.</li>
+<li><strong>Отойди на два метра от монитора</strong> или уменьши зум до размера почтовой марки. Работает ли всё ещё?</li>
+<li>В Krita/CSP: уменьши холст до 5–10% — если фокус не виден даже так, его нет.</li>
+</ul>
+<p>Упражнение на разбор своих работ покажет: в <code>3.jpg</code> контраст лица с серым фоном слабый, а самое контрастное место — тёмные волосы на светлой коже у шеи, плюс яркая розовая прядь. Это случайность, а не решение. В этой работе фокус должен быть на лице и сигарете (история!), а они проигрывают пятну волос.</p>
+<h3>Путь взгляда (visual path)</h3>
+<p>Зритель не просто «приходит в фокус и сидит там» — он <strong>путешествует по картинке</strong>. Исследования движения глаз показывают: взгляд входит в кадр обычно слева (мы читаем слева направо), прыгает на самое контрастное пятно, затем — на второе по силе, потом по цепочке убывающих акцентов, и в итоге «отдыхает» на спокойных участках. Эту цепочку называют <strong>путём взгляда</strong>. Хорошая композиция строит его как маршрут экскурсии: вошёл — увидел главное — заметил второстепенное — рассмотрел детали — вернулся к главному. Плохая — оставляет взгляд сбившимся с пути: прыгнул на случайное яркое пятно, не нашёл ничего, ушёл из картинки.</p>
+<p>Как это используют в индустрии: обложки комиксов Майка Миньолы («Хеллбой») — эталон. Огромное тёмное пятно фигуры, одна яркая деталь (красная рука, огонь), и взгляд невозможно увести мимо. Кадры студии Ghibli строят цепочку «герой — деталь — мир»: сначала персонаж, потом второй план, потом фактура травы и неба — и зритель «прогуливается» по кадру секунды, а не мельтешит. Открой film-grab.com (есть в ресурсах), остановись на любом кадре и проследи, куда прыгают твои глаза в первые три секунды. Это упражнение будет в практике.</p>
+<hr>
+<h2>Урок 3. Направляющие линии и планы</h2>
+<h3>Линии — провода для взгляда</h3>
+<p>Взгляд зрителя скользит вдоль контрастных линий, как поезд по рельсам. Перила, стены, дороги, руки, взгляды, лучи света — всё это рельсы. Вопрос композиции: <strong>куда они ведут?</strong></p>
+<ul>
+<li>Хорошо: все главные линии сходятся к фокусу или огибают его. Зритель входит в кадр, едет по линиям, приезжает к главному. В <code>14.jpg</code> перила и ступени уже почти ведут к девушке — стоит сделать это осознанно.</li>
+<li>Плохо: линии уводят ЗА кадр или в пустой угол. Зритель уезжает из картинки, не вернувшись. Классика ошибки: яркая диагональ в угол, где ничего нет.</li>
+<li>Опасно: линия, которая «тычет» в фокус, но пересекает его насквозь и уводит дальше. Линия должна <em>подводить</em>, а не <em>пронизывать</em>.</li>
+</ul>
+<p><img alt="" src="img/04_linii_plany.svg"></p>
+<p><strong>Диагонали — энергия, вертикали — достоинство, горизонтали — покой.</strong> Меш динамики твоих работ (тесак, сигарета, злой взгляд) просит диагоналей — а у тебя почти всё горизонтально-вертикально, фронтально. Отсюда статичность.</p>
+<h3>Схемы линий: треугольник, кривые, радиус</h3>
+<p>У композиционных линий есть классические конфигурации, которые работают веками:
+- <strong>Треугольник</strong> — устойчивость и монументальность. Классические портреты и групповые сцены эпохи Возрождения построены треугольниками: вершина вверху — голова главного героя, основание — внизу. Перевернутый треугольник — наоборот, неустойчивость и тревога.
+- <strong>S-кривая</strong> — изящество и текучее движение. Дорога, извивающаяся к горизонту; дым сигареты; изгиб тела. Забавный факт: твои кудри у девушек — это уже природные S-кривые, ты интуитивно любишь эту линию, просто пока она живёт только в волосах. Вынеси её в масштаб всего кадра.
+- <strong>C-кривая</strong> — объятие, кадрирование: линия огибает фокус, как рука, и не даёт взгляду выскочить.
+- <strong>Радиальная</strong> — все линии из одной точки или в одну точку. Взрыв, туннель, улица в перспективе. Максимально агрессивная доставка взгляда в фокус: уклониться невозможно, зато быстро надоедает — специя, а не блюдо.
+- <strong>Кольцевая/замкнутая</strong> — массы образуют почти круг: взгляд ходит по кругу внутри картинки и не уходит наружу. Отлично для сцен у костра, сборищ, «компании в комнате».</p>
+<p>Не нужно строить кадр по линейке под одну схему — но когда композиция «не клеится», проверь: а есть ли вообще какая-то доминирующая линейная идея? Чаще всего её нет, и в этом причина.</p>
+<h3>Планы: передний, средний, задний</h3>
+<p>Самый быстрый способ сделать картинку глубокой — три слоя реальности:
+- <strong>Задний план</strong> — самый далёкий, самый светлый/холодный/бледный (атмосфера, модуль 09), самый простой по деталям.
+- <strong>Средний план</strong> — обычно там живёт персонаж и действие. Самый контрастный и детальный.
+- <strong>Передний план</strong> — рамка для глаза: ветка, край стены, плечо прохожего, занавеска — тёмное, размытое или крупное пятно на краю кадра, за которым открывается сцена. Передний план делает зрителя «подглядывающим» — кадр становится окном, а не открыткой.</p>
+<p>Даже в работе без полноценного фона намёк на планы (тень переднего плана внизу кадра, лёгкая дымка за спиной) даёт глубину бесплатно. Твои персонажи часто висят на плоском фоне — добавь один передний элемент и один задний, и картинка станет сценой.</p>
+<h3>Масштаб</h3>
+<p>Большое рядом с маленьким — вот как показывают размер. Девушка маленькая на фоне огромной лестницы в <code>14.jpg</code> — сильный ход. Закрепи: один и тот же предмет можно сделать гигантским или крошечным только соседством. Это пригодится в модулях 09–10 (окружение, существа).</p>
+<hr>
+<h2>Урок 4. Силуэт, негативное пространство, масштаб</h2>
+<h3>Силуэт — тест читаемости</h3>
+<p>Залей свою фигуру чёрным. Читается ли, что она делает? Поза, настроение, предмет в руке — всё должно читаться силуэтом, без единой внутренней линии. Это тест аниматоров и концептеров персонажей, он же — композиционный тест: <strong>сцена тоже должна читаться силуэтом</strong> на уровне больших масс.</p>
+<p>Проблема поз «руки у тела»: руки сливаются с туловищем в один столб — силуэт мёртв. Разведи руки от тела, создай «окна» негативного пространства между рукой и торсом, между ногами — и фигура оживает ещё до деталей.</p>
+<p>Как это используют в индустрии: разработчики Team Fortress 2 тестировали персонажей именно заливкой — десять классов должны различаться силуэтом через всю карту в дыму боя, и различаются. В Disney аниматоры проверяют каждый ключевой кадр чёрной заливкой: если действие не читается — меняют позу, а не добавляют деталей. Хорошая новость для тебя: твоя девочка из <code>киса2.jpg</code> силуэтный тест проходит — уши свинки-костюма и тесак читаются мгновенно, ты это уже интуитивно умеешь. Задача модуля — сделать это не интуицией, а проверяемым шагом перед рендером.</p>
+<h3>Негативное пространство</h3>
+<p><strong>Позитивное пространство</strong> — сами объекты. <strong>Негативное</strong> — пустота вокруг них. Но пустота — тоже форма! Она может быть красивой или уродливой, сбалансированной или случайной. Профи рисуют негативное пространство так же осознанно, как объекты:
+- Пустота вокруг фигуры должна иметь <strong>разные размеры</strong> — не одинаковые поля со всех сторон (это снова «всё в центре»).
+- Крупная пустота может быть смыслом: одиночество, ожидание, взгляд вдаль. Вспомни: куда смотрит персонаж — туда должно быть больше места.</p>
+<h3>Воздух и куда смотреть</h3>
+<p>Персонаж, смотрящий влево, с пустотой справа — упирается взглядом в край кадра, зрителю тесно. Тот же персонаж с пустотой по направлению взгляда — кадр дышит, есть куда мысленно шагнуть. То же с движением: бегущему нужно пространство впереди, падающему — внизу. Правило: <strong>«воздух» кладут перед лицом и перед движением, а не позади.</strong></p>
+<p><img alt="" src="img/07_vozduh_kadr.svg"></p>
+<hr>
+<h2>Урок 5. Notan и thumbnails — инструменты профи</h2>
+<h3>Notan: композиция в 2–3 тонах</h3>
+<p><strong>Notan</strong> (из японской традиции) — сведение картинки к 2–3 плоским тонам: светлое, среднее, тёмное. Без деталей, без цвета, без формы — только пятна. Если картинка интересна как набор пятен — она будет интересна и в деталях. Если в нотане серая каша или хаотичная рябь — никакой рендер не спасёт.</p>
+<p><img alt="" src="img/05_notan.svg"></p>
+<p>Как пользоваться: перед работой сделай мини-нотан размером со спичечный коробок. Три значения:
+- <strong>Фокус</strong> — самый контрастный переход (тёмное на светлом).
+- <strong>Большие массы</strong> объединены в крупные пятна, а не раздроблены.
+- Баланс: тёмное не сгущено в одном углу (если это не задумано), пятна перекликаются по кадру.</p>
+<p>Знаменитый тест Матеу-Местре из «Framed Ink»: любую хорошую сцену можно уменьшить до нотана из трёх значений, и она всё ещё рассказывает историю.</p>
+<h3>Thumbnails — маленькие эскизы, большая экономия</h3>
+<p><strong>Thumbnail</strong> — эскиз размером с миниатюру (в цифре: 400–600 px шириной), 2–10 минут на штуку, без деталей. Это главная рабочая привычка концепт-художника, и вот почему:</p>
+<blockquote>
+<p>Ошибка композиции стоит 5 минут на этапе thumbnail и 5 часов на этапе рендера.</p>
+</blockquote>
+<p><img alt="" src="img/06_thumbnails.svg"></p>
+<p>Правила thumbnails:
+1. <strong>Маленький размер — закон.</strong> Нельзя залезть в детали физически, работают только пятна и линии.
+2. <strong>Количество &gt; качества.</strong> Серия из 10–20 штук на один сюжет. Первые 3 будут штампами из головы — идеи начинаются с 4-й. Это нормально: штампы надо «выписать».
+3. <strong>Меняй по одной переменной:</strong> ракурс (сверху/снизу/вровень), крупность (лицо/по пояс/в рост), положение фокуса в третях, соотношение светлого и тёмного, формат.
+4. Никакого стирания и перерисовки — не нравится, рисуй следующий. Это про идеи, не про красоту.</p>
+<p>Из 20 thumbnails выбираешь 2–3 лучших, из них один — и только теперь начинаешь большую работу. Впереди мини-проект — пройдёшь это руками.</p>
+<h3>Как это выглядит в производстве</h3>
+<p>В реальном пайплайне концепт-отдела thumbnails — обязательный первый шаг, за которым следят арт-директора. Схема примерно такая: художник приносит не один «выстраданный» вариант, а серию из 20–30 миниатюр; арт-директор тычет пальцем в три; те прорабатываются в тональных эскизах (нотан + форма); один уходит в финал — и только тогда подключаются 3D-блокинг, фотобаш и рендер. В школе FZD (Сингапур, одна из самых известных концепт-школ мира) студентов в первые месяцы вообще не пускают к деталям: только композиционные миниатюры, десятками за занятие. Логика простая: рендер — это дешёвая механическая работа плюс время, а композиция — единственная часть, которую нельзя «нарендерить» в конце. Если идея мертва на уровне пятен — она мертва навсегда. Поэтому серия thumbnails это не «подготовка к настоящей работе», это и есть настоящая работа художника.</p>
+<hr>
+<h2>Урок 6. Композиция как рассказ</h2>
+<h3>Всё вместе: один кадр — одна история</h3>
+<p>Соберём модуль в одну цепочку решений, которую проходит художник за 10 минут до большой работы:
+1. <strong>Что за история?</strong> Одно предложение: «девушка прячется в подъезде от чего-то снаружи». Не «девушка сидит» — а что она ЧУВСТВУЕТ и что зритель должен почувствовать.
+2. <strong>Куда смотреть?</strong> Фокус — лицо/глаза. Всё подчинено.
+3. <strong>Формат и обрезка</strong> под историю: давящая вертикаль? напряжённый широкий кадр?
+4. <strong>Крупные массы</strong> по третям, фокус в точке силы.
+5. <strong>Линии</strong> ведут к фокусу, ничего не уводит из кадра.
+6. <strong>Планы</strong> создают глубину, передний план делает зрителя свидетелем.
+7. <strong>Нотан</strong> проверен: читается в трёх тонах.
+8. <strong>Воздух</strong> перед взглядом и движением.</p>
+<h3>Баланс и визуальный вес</h3>
+<p>Последняя деталь механики — <strong>вес</strong>. Пятна в кадре «весят» по-разному: тёмное тяжелее светлого, насыщенное тяжелее блёклого, детализированное тяжелее простого, а объект у самого края кадра тяжелее такого же в середине — как груз на конце рычага. Композиция сбалансирована, когда веса уравновешены — но не обязательно <strong>симметрично</strong>. Симметричный баланс (зеркальные половины) — это снова иконность и статика. Асимметричный баланс интереснее: <strong>маленькое тёмное пятно у края уравновешивает большую светлую массу у центра</strong>, как маленькая гиря на длинном плече весов. Когда картинка «кренится» — всё тёмное слева, справа пусто — зритель чувствует это телом, даже не понимая почему. Иногда крен — задумка (тревога, мир опрокидывается), но чаще это просто непроверенный вес. Проверка простая: переверните холст по горизонтали (в Krita View → Mirror Canvas, клавиша M; в CSP есть кнопка отражения на панели навигатора) — в зеркальном виде все перекосы веса видны мгновенно. Это, кстати, универсальный тест и для анатомии, и для цвета — делай его частью рутины.</p>
+<h3>Пример разбора — твоя <code>14.jpg</code> через эту линзу</h3>
+<ul>
+<li>История: одиночество, укрытие. Работает уже сейчас.</li>
+<li>Фокус должен быть на лице/руках у воротника — но сейчас самое контрастное место это светлое пятно света на стене за спиной. Решение: усилить контраст лица, приглушить пятно.</li>
+<li>Линии перил ведут вверх за кадр — можно направить их взглядом вниз к фигуре.</li>
+<li>Фигура в центре горизонтали — сместить на треть влево, пустоту дать вправо-вверх по диагонали лестницы.</li>
+<li>Передний план пуст — перила крупно справа внизу в полутемноте дадут эффект «подглядывания».</li>
+</ul>
+<p>Ты сделаешь этот разбор руками в практике — и увидишь, что композиция это не талант, а чек-лист.</p>
+<h3>Инструменты в Krita и CSP</h3>
+<ul>
+<li><strong>Продли холст перед обрезкой:</strong> не режь раньше времени — рисуй с запасом по краям и пробуй разные обрезки инструментом Crop (Krita: Инструмент «Кадрирование»; CSP: тоже Crop). Сохраняй 2–3 варианта обрезки одной работы — увидишь разницу настроения.</li>
+<li><strong>Шаблон третей:</strong> в Krita Вид → Помощники рисования → сетка композиции (Compositional grid) можно включить отображение третей прямо на холсте (View → Show Composition Guides или через Assistant Tool). В CSP: Вид → Сетка/линейка → настройка разделения на трети (View → Grid settings).</li>
+<li>Для thumbnails: один холст 3000×2000, расчерти на 20 клеток — все миниатюры в одном файле, удобно сравнивать.</li>
+</ul>
+<hr>
+<h2>Типичные ошибки модуля (шпаргалка)</h2>
+<table>
+<thead>
+<tr>
+<th>Ошибка</th>
+<th>Признак</th>
+<th>Лечение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Всё в центре</td>
+<td>фигура по середине, поля равные</td>
+<td>смещение в трети, пустота со смыслом</td>
+</tr>
+<tr>
+<td>Центр по умолчанию</td>
+<td>«так получилось», а не задумано</td>
+<td>центр только для икон-портретов, осознанно</td>
+</tr>
+<tr>
+<td>Нет фокуса</td>
+<td>всё одинаково контрастное/детальное</td>
+<td>одна точка силы, остальное приглушить</td>
+</tr>
+<tr>
+<td>Фокус не там</td>
+<td>самое контрастное — случайное пятно</td>
+<td>тест прищуром + марка, контраст к лицу</td>
+</tr>
+<tr>
+<td>Линии мимо</td>
+<td>перила/стены уводят за кадр</td>
+<td>поверни массы, линии к фокусу</td>
+</tr>
+<tr>
+<td>Обрезка по суставам</td>
+<td>ровно по шее/колену/запястью</td>
+<td>резать по серединам частей или не резать</td>
+</tr>
+<tr>
+<td>Кукушка без воздуха</td>
+<td>взгляд/движение упирается в край</td>
+<td>пустота перед лицом и движением</td>
+</tr>
+<tr>
+<td>Один план</td>
+<td>фигура на плоском фоне</td>
+<td>передний «занавес» + задняя дымка</td>
+</tr>
+<tr>
+<td>Одинаковая пустота</td>
+<td>поля одинаковы со всех сторон</td>
+<td>размеры негативного пространства различаются</td>
+</tr>
+<tr>
+<td>Детали вместо пятен</td>
+<td>картинка рассыпается на мелочи</td>
+<td>нотан-тест в 3 тонах перед работой</td>
+</tr>
+<tr>
+<td>Одна попытка</td>
+<td>первая идея сразу в работу</td>
+<td>10–20 thumbnails до большой работы</td>
+</tr>
+</tbody>
+</table></div><div class="prevnext"><a class="prev" href="index.html"><span class="lbl">← назад</span>Композиция · Обзор</a><a class="next" href="praktika.html"><span class="lbl">вперёд →</span>Композиция · Практика</a></div>
+</div>
+</main>
+</div>
+<script>window.PAGE_TASKS={"00_index": 4, "00_analiz": 0, "00_programmy": 0, "00_raspisanie": 0, "00_praktika_start": 13, "00_razminki": 15, "00_treker": 0, "00_resursy_obshie": 0, "00_glossary": 0, "01_index": 4, "01_teoriya": 0, "01_praktika": 36, "01_resursy": 0, "02_index": 6, "02_teoriya": 0, "02_praktika": 45, "02_resursy": 0, "03_index": 6, "03_teoriya": 0, "03_praktika": 43, "03_resursy": 0, "04_index": 5, "04_teoriya": 0, "04_praktika": 42, "04_resursy": 0, "05_index": 6, "05_teoriya": 0, "05_praktika": 61, "05_resursy": 0, "06_index": 4, "06_teoriya": 0, "06_praktika": 28, "06_resursy": 0, "07_index": 6, "07_teoriya": 0, "07_praktika": 79, "07_resursy": 0, "08_index": 6, "08_teoriya": 0, "08_praktika": 48, "08_resursy": 0, "09_index": 8, "09_teoriya": 0, "09_praktika": 87, "09_resursy": 0, "10_index": 7, "10_teoriya": 0, "10_praktika": 56, "10_resursy": 0, "11_index": 8, "11_teoriya": 0, "11_praktika": 59, "11_resursy": 0, "12_index": 7, "12_teoriya": 0, "12_praktika": 79, "12_resursy": 0};</script>
+<script>
+const LSKEY='kurs_progress_v1';
+function loadProg(){try{return JSON.parse(localStorage.getItem(LSKEY)||'{}')}catch(e){return{}}}
+function saveProg(p){localStorage.setItem(LSKEY,JSON.stringify(p))}
+function pageId(){return document.body.dataset.page}
+function initTasks(){
+  const pid=pageId(),prog=loadProg(),mine=prog[pid]||{};
+  document.querySelectorAll('li.task input[type=checkbox]').forEach(cb=>{
+    const id=cb.dataset.id;
+    if(mine[id]){cb.checked=true;cb.closest('li').classList.add('done')}
+    cb.addEventListener('change',()=>{
+      const p=loadProg();p[pid]=p[pid]||{};
+      if(cb.checked){p[pid][id]=1}else{delete p[pid][id]}
+      saveProg(p);
+      cb.closest('li').classList.toggle('done',cb.checked);
+      updateBars();
+    });
+  });
+  updateBars();
+}
+function updateBars(){
+  // прогресс текущей страницы
+  const boxes=[...document.querySelectorAll('li.task input[type=checkbox]')];
+  const pl=document.querySelector('.progressline');
+  if(pl&&boxes.length){
+    const done=boxes.filter(b=>b.checked).length;
+    pl.querySelector('i').style.width=(done/boxes.length*100)+'%';
+    pl.querySelector('.cnt').textContent=done+' / '+boxes.length;
+  }
+  // прогресс модулей в сайдбаре
+  const prog=loadProg();
+  const totals=window.PAGE_TASKS||{};
+  document.querySelectorAll('.mod').forEach(m=>{
+    const pages=(m.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=m.querySelector('.mod-bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+  // прогресс карточек на главной
+  document.querySelectorAll('.mcard').forEach(c=>{
+    const pages=(c.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=c.querySelector('.bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+}
+function toggleMod(el){el.closest('.mod').classList.toggle('open')}
+function burger(){
+  document.querySelector('.sidebar').classList.toggle('show');
+  document.querySelector('.overlay').classList.toggle('show');
+}
+document.addEventListener('DOMContentLoaded',initTasks);
+</script>
+</body>
+</html>

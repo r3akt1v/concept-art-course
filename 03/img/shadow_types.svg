@@ -1,0 +1,74 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420">
+  <rect width="900" height="420" fill="#f7f5f2"/>
+  <text x="450" y="40" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#222" text-anchor="middle">Три тени у каждого объекта — и тень, которая сажает его на землю</text>
+
+  <defs>
+    <radialGradient id="ballGrad" cx="38%" cy="32%" r="75%">
+      <stop offset="0%" stop-color="#f4f4f4"/>
+      <stop offset="35%" stop-color="#d5d5d5"/>
+      <stop offset="62%" stop-color="#8a8a8a"/>
+      <stop offset="85%" stop-color="#4c4c4c"/>
+      <stop offset="100%" stop-color="#5c5c5c"/>
+    </radialGradient>
+    <marker id="arrS" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#666"/>
+    </marker>
+  </defs>
+
+  <!-- левая панель -->
+  <rect x="30" y="64" width="420" height="330" rx="10" fill="#ffffff" stroke="#d8d4cc"/>
+  <text x="240" y="92" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#333" text-anchor="middle">Собственная · падающая · контактная</text>
+
+  <!-- земля -->
+  <line x1="55" y1="270" x2="425" y2="270" stroke="#bbb" stroke-width="1.5"/>
+
+  <!-- падающая тень куба -->
+  <path d="M 120 270 L 220 270 L 345 295 L 245 295 Z" fill="#4a4a4a" opacity="0.75"/>
+  <!-- куб -->
+  <path d="M 120 170 L 220 170 L 220 270 L 120 270 Z" fill="#e0e0e0" stroke="#888" stroke-width="1"/>
+  <path d="M 120 170 L 150 140 L 250 140 L 220 170 Z" fill="#f0f0f0" stroke="#888" stroke-width="1"/>
+  <path d="M 220 170 L 250 140 L 250 240 L 220 270 Z" fill="#5a5a5a" stroke="#888" stroke-width="1"/>
+  <!-- контактная тень у основания -->
+  <path d="M 120 270 L 220 270 L 228 278 L 128 278 Z" fill="#2a2a2a"/>
+
+  <!-- подписи с лидерами -->
+  <g font-family="Arial, sans-serif" font-size="12.5" fill="#333">
+    <!-- собственная: справа от куба, стрелка указывает на тёмную грань -->
+    <text x="288" y="130" font-weight="bold">собственная тень</text>
+    <text x="288" y="146" fill="#555" font-size="11.5">тёмная сторона объекта</text>
+    <line x1="300" y1="150" x2="242" y2="195" stroke="#666" stroke-width="1" marker-end="url(#arrS)"/>
+
+    <!-- падающая: справа внизу -->
+    <text x="316" y="330" font-weight="bold">падающая тень</text>
+    <text x="316" y="346" fill="#555" font-size="11.5">на другой поверхности,</text>
+    <text x="316" y="360" fill="#555" font-size="11.5">повторяет её форму</text>
+    <line x1="320" y1="322" x2="292" y2="290" stroke="#666" stroke-width="1" marker-end="url(#arrS)"/>
+
+    <!-- контактная: слева внизу -->
+    <text x="58" y="330" font-weight="bold">контактная тень</text>
+    <text x="58" y="346" fill="#555" font-size="11.5">самый тёмный акцент —</text>
+    <text x="58" y="360" fill="#555" font-size="11.5">в точке касания</text>
+    <line x1="130" y1="318" x2="165" y2="276" stroke="#666" stroke-width="1" marker-end="url(#arrS)"/>
+  </g>
+
+  <!-- правая панель -->
+  <rect x="460" y="64" width="410" height="330" rx="10" fill="#ffffff" stroke="#d8d4cc"/>
+  <text x="665" y="92" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#333" text-anchor="middle">Без контактной тени предмет парит</text>
+
+  <!-- виньетка 1: парит -->
+  <line x1="520" y1="205" x2="640" y2="205" stroke="#ccc" stroke-width="1"/>
+  <ellipse cx="580" cy="214" rx="44" ry="8" fill="#7a7a7a" opacity="0.55"/>
+  <circle cx="580" cy="150" r="42" fill="url(#ballGrad)"/>
+  <circle cx="580" cy="150" r="42" fill="none" stroke="#999" stroke-width="1"/>
+  <text x="580" y="245" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#c0392b" text-anchor="middle">✗ тень оторвана — шар парит</text>
+
+  <!-- виньетка 2: стоит -->
+  <line x1="680" y1="320" x2="800" y2="320" stroke="#ccc" stroke-width="1"/>
+  <ellipse cx="740" cy="321" rx="48" ry="9" fill="#5a5a5a" opacity="0.8"/>
+  <ellipse cx="740" cy="320" rx="22" ry="5" fill="#2a2a2a"/>
+  <circle cx="740" cy="278" r="42" fill="url(#ballGrad)"/>
+  <circle cx="740" cy="278" r="42" fill="none" stroke="#999" stroke-width="1"/>
+  <text x="740" y="352" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1e7d4f" text-anchor="middle">✓ тень у касания — шар стоит</text>
+
+  <text x="665" y="384" font-family="Arial, sans-serif" font-size="12" fill="#555" text-anchor="middle">Помни 3.jpg: фигура висела в воздухе именно без этой тени</text>
+</svg>

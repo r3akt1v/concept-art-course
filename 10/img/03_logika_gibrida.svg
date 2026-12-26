@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="Arial, sans-serif">
+  <rect width="960" height="620" fill="#f7f5f2"/>
+  <text x="480" y="36" text-anchor="middle" font-size="26" font-weight="bold" fill="#222">Логика гибрида: как убедить, что существо может жить</text>
+  <text x="480" y="62" text-anchor="middle" font-size="15" fill="#555">Крылья, рога, чешуя и лишние конечности не приклеиваются — они перестраивают тело</text>
+
+  <!-- wrong -->
+  <rect x="30" y="90" width="430" height="315" rx="14" fill="#fbeaea" stroke="#d68b8b" stroke-width="2"/>
+  <text x="245" y="118" text-anchor="middle" font-size="20" font-weight="bold" fill="#a33">НЕ ТАК: кот + декоративные крылья</text>
+  <g stroke="#333" stroke-width="5" stroke-linecap="round" fill="none">
+    <ellipse cx="270" cy="210" rx="75" ry="34" fill="#f2e4e4"/>
+    <circle cx="180" cy="190" r="28" fill="#f2e4e4"/>
+    <path d="M330 205 C365 195 390 175 410 145"/>
+    <path d="M225 235 L210 300"/>
+    <path d="M300 235 L320 300"/>
+    <path d="M205 300 L175 305" stroke-width="3"/>
+    <path d="M320 300 L290 305" stroke-width="3"/>
+    <!-- glued tiny wings -->
+    <path d="M255 195 C225 130 165 130 120 165" stroke="#7c4dbb" fill="none"/>
+    <path d="M255 195 C290 130 355 130 410 165" stroke="#7c4dbb" fill="none"/>
+    <path d="M120 165 C160 178 205 190 255 198" stroke="#7c4dbb" fill="#d9c7f2" opacity="0.6"/>
+    <path d="M410 165 C370 180 320 192 255 198" stroke="#7c4dbb" fill="#d9c7f2" opacity="0.6"/>
+  </g>
+  <g fill="#d8232a">
+    <circle cx="255" cy="198" r="5"/>
+  </g>
+  <text x="55" y="335" font-size="13" fill="#a33">• крылья растут из одной точки на боку</text>
+  <text x="55" y="355" font-size="13" fill="#a33">• нет грудных мышц для взмаха</text>
+  <text x="55" y="375" font-size="13" fill="#a33">• передние ноги и крылья занимают одно место</text>
+  <text x="55" y="395" font-size="13" fill="#a33">• масса тела не изменилась — существо не полетит</text>
+
+  <!-- right -->
+  <rect x="500" y="90" width="430" height="315" rx="14" fill="#eaf6ef" stroke="#88be92" stroke-width="2"/>
+  <text x="715" y="118" text-anchor="middle" font-size="20" font-weight="bold" fill="#2e7d45">ТАК: тело перестроено под полёт</text>
+  <g stroke="#333" stroke-width="5" stroke-linecap="round" fill="none">
+    <!-- body slimmer/deeper chest -->
+    <ellipse cx="710" cy="212" rx="60" ry="38" fill="#e4efe8"/>
+    <circle cx="635" cy="190" r="27" fill="#e4efe8"/>
+    <path d="M765 205 C800 195 820 175 838 150"/>
+    <!-- deep sternum/keel -->
+    <path d="M690 218 Q710 278 735 220" stroke="#2e7d45" stroke-width="4"/>
+    <!-- legs smaller/back -->
+    <path d="M720 240 L700 300"/>
+    <path d="M748 235 L765 295"/>
+    <path d="M700 300 L672 305" stroke-width="3"/>
+    <path d="M765 295 L737 300" stroke-width="3"/>
+    <!-- integrated wings: shoulder + arm + finger/membrane -->
+    <path d="M705 192 L650 135 L580 150" stroke="#2e7d45"/>
+    <path d="M650 135 C620 205 610 250 630 285" stroke="#2e7d45" fill="#cfe8d4" opacity="0.65"/>
+    <path d="M705 192 L780 128 L855 145" stroke="#2e7d45"/>
+    <path d="M780 128 C825 198 845 240 835 282" stroke="#2e7d45" fill="#cfe8d4" opacity="0.65"/>
+  </g>
+  <circle cx="705" cy="192" r="5" fill="#d8232a"/>
+  <text x="525" y="335" font-size="13" fill="#2e7d45">• крыло — это видоизменённая передняя конечность</text>
+  <text x="525" y="355" font-size="13" fill="#2e7d45">• у неё есть плечо, «рука», суставы и поверхность</text>
+  <text x="525" y="375" font-size="13" fill="#2e7d45">• грудная клетка глубже: есть крепление мышц</text>
+  <text x="525" y="395" font-size="13" fill="#2e7d45">• ноги/таз легче, хвост помогает балансу</text>
+
+  <!-- principles bottom -->
+  <rect x="70" y="435" width="820" height="145" rx="14" fill="#fff4d6" stroke="#e0b84a" stroke-width="2"/>
+  <text x="100" y="466" font-size="18" font-weight="bold" fill="#7a5a00">Проверка гибрида</text>
+  <text x="100" y="494" font-size="14" fill="#5f4b18">1. Откуда растёт часть? Какие кости и мышцы её держат?</text>
+  <text x="100" y="518" font-size="14" fill="#5f4b18">2. Что существо потеряло или ослабило ради этой способности?</text>
+  <text x="100" y="542" font-size="14" fill="#5f4b18">3. Как изменились масса, баланс, походка, питание и поведение?</text>
+  <text x="100" y="566" font-size="14" fill="#5f4b18">4. Если крылья есть — где сила взмаха? Если броня есть — как сгибаются суставы?</text>
+</svg>

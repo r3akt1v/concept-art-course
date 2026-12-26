@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" font-family="Arial, sans-serif">
+  <rect width="760" height="480" fill="#f7f5f2"/>
+  <text x="380" y="30" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">Пропорции в головах: реализм 7.5 vs стилизация 6.5</text>
+
+  <!-- реалистичная фигура -->
+  <g transform="translate(90,52)">
+    <!-- линейка слева -->
+    <g font-size="11" fill="#555">
+      <line x1="-30" y1="10" x2="-30" y2="385" stroke="#999"/>
+      <line x1="-36" y1="10" x2="-24" y2="10" stroke="#999"/><line x1="-36" y1="385" x2="-24" y2="385" stroke="#999"/>
+      <text x="-20" y="60">1</text><text x="-20" y="110">2</text><text x="-20" y="160">3</text>
+      <text x="-20" y="210">4</text><text x="-20" y="260">5</text><text x="-20" y="310">6</text>
+      <text x="-20" y="360">7</text>
+      <line x1="-26" y1="55" x2="-10" y2="55" stroke="#c0392b" stroke-width="1.5"/>
+      <line x1="-26" y1="105" x2="-10" y2="105" stroke="#bbb"/>
+      <line x1="-26" y1="155" x2="-10" y2="155" stroke="#bbb"/>
+      <line x1="-26" y1="205" x2="-10" y2="205" stroke="#c0392b" stroke-width="1.5"/>
+      <line x1="-26" y1="255" x2="-10" y2="255" stroke="#bbb"/>
+      <line x1="-26" y1="305" x2="-10" y2="305" stroke="#c0392b" stroke-width="1.5"/>
+      <line x1="-26" y1="355" x2="-10" y2="355" stroke="#bbb"/>
+    </g>
+    <!-- фигура -->
+    <g stroke="#333" stroke-width="2" fill="none">
+      <ellipse cx="60" cy="34" rx="17" ry="24"/>
+      <line x1="60" y1="58" x2="60" y2="66"/>
+      <path d="M40,70 C36,110 38,150 48,168 L72,168 C82,150 84,110 80,70 C70,64 50,64 40,70 Z"/>
+      <path d="M46,170 C44,186 46,198 50,205 L70,205 C74,198 76,186 74,170 Z"/>
+      <!-- руки -->
+      <path d="M42,74 C30,95 24,120 26,150"/>
+      <path d="M26,150 C25,170 28,186 34,195"/>
+      <path d="M78,74 C90,95 96,120 94,150"/>
+      <path d="M94,150 C95,170 92,186 86,195"/>
+      <!-- ноги -->
+      <path d="M52,205 C48,240 50,270 54,300"/>
+      <path d="M54,300 C52,330 52,355 54,380"/>
+      <path d="M68,205 C72,240 70,270 66,300"/>
+      <path d="M66,300 C68,330 68,355 66,380"/>
+    </g>
+    <!-- засечки-ориентиры -->
+    <g stroke="#c0392b" stroke-width="1.4" stroke-dasharray="4,3">
+      <line x1="20" y1="105" x2="100" y2="105"/>
+      <line x1="20" y1="205" x2="100" y2="205"/>
+      <line x1="20" y1="305" x2="100" y2="305"/>
+    </g>
+    <g font-size="10.5" fill="#333">
+      <text x="108" y="40">1 — голова</text>
+      <text x="108" y="108">2 — соски/низ груди</text>
+      <text x="108" y="158">3 — пупок</text>
+      <text x="108" y="208" font-weight="bold" fill="#c0392b">4 — лобок = СЕРЕДИНА роста</text>
+      <text x="108" y="258">5 — середина бедра</text>
+      <text x="108" y="308">6 — колено</text>
+      <text x="108" y="358">7 — середина голени</text>
+      <text x="108" y="388">7.5 — стопа</text>
+    </g>
+    <text x="60" y="410" font-size="13" text-anchor="middle" fill="#333" font-weight="bold">Реализм — 7.5 голов</text>
+  </g>
+
+  <!-- стилизованная фигура -->
+  <g transform="translate(470,52)">
+    <g stroke="#333" stroke-width="2" fill="none">
+      <ellipse cx="60" cy="38" rx="22" ry="28"/>
+      <line x1="60" y1="66" x2="60" y2="72"/>
+      <path d="M42,76 C38,110 40,146 50,160 L70,160 C80,146 82,110 78,76 C68,71 52,71 42,76 Z"/>
+      <path d="M48,162 C46,178 48,190 52,196 L68,196 C72,190 74,178 72,162 Z"/>
+      <path d="M44,80 C34,98 28,120 30,146"/>
+      <path d="M30,146 C29,164 32,178 37,186"/>
+      <path d="M76,80 C86,98 92,120 90,146"/>
+      <path d="M90,146 C91,164 88,178 83,186"/>
+      <path d="M54,196 C51,236 53,282 56,322"/>
+      <path d="M56,322 C54,345 54,362 56,378"/>
+      <path d="M66,196 C69,236 67,282 64,322"/>
+      <path d="M64,322 C66,345 66,362 64,378"/>
+    </g>
+    <line x1="20" y1="188" x2="100" y2="188" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="4,3"/>
+    <text x="108" y="192" font-size="10.5" font-weight="bold" fill="#c0392b">лобок всё равно ~середина!</text>
+    <text x="60" y="410" font-size="13" text-anchor="middle" fill="#333" font-weight="bold">Стилизация — ~6.5–7 голов</text>
+    <text x="60" y="428" font-size="11" text-anchor="middle" fill="#555">голова крупнее, ноги могут быть длиннее,</text>
+    <text x="60" y="443" font-size="11" text-anchor="middle" fill="#555">но система ориентиров та же</text>
+  </g>
+
+  <!-- правила-связки внизу -->
+  <rect x="60" y="446" width="640" height="26" rx="6" fill="#eef3e8" stroke="#8aa87f"/>
+  <text x="380" y="464" text-anchor="middle" font-size="12.5" fill="#2c3e22">Связки: размах рук = рост · локоть = пупок · запястье = лобок · кисть = лицо · стопа = предплечье</text>
+</svg>

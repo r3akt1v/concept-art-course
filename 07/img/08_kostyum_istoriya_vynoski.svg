@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="Arial, sans-serif">
+  <rect x="0" y="0" width="960" height="600" fill="#fbfaf7"/>
+  <text x="480" y="36" text-anchor="middle" font-size="26" font-weight="bold" fill="#222">Костюм рассказывает историю + выноски (callouts)</text>
+  <text x="480" y="62" text-anchor="middle" font-size="15" fill="#555">Каждая деталь отвечает на вопрос: «Кто она? Откуда? Что делает?»</text>
+
+  <!-- фигура -->
+  <g stroke="#222" stroke-width="2.5">
+    <path d="M440 120 Q410 170 424 230 L536 230 Q550 170 520 120 Z" fill="#2b2633"/>
+    <ellipse cx="480" cy="160" rx="36" ry="42" fill="#f7e0d2"/>
+    <path d="M432 150 Q480 90 528 150 L532 170 Q480 120 428 170 Z" fill="#f2a7bd"/>
+    <polygon points="440,130 432,96 460,116" fill="#f2a7bd"/>
+    <polygon points="500,116 528,96 522,130" fill="#f2a7bd"/>
+    <path d="M420 215 Q480 195 540 215 L556 340 L404 340 Z" fill="#f2a7bd"/>
+    <ellipse cx="480" cy="295" rx="26" ry="17" fill="#e98aa7"/>
+    <path d="M540 220 L590 300 L578 310 L532 250" fill="#f2a7bd"/>
+    <path d="M420 220 L380 300 L394 308 L428 250" fill="#f2a7bd"/>
+    <rect x="416" y="340" width="128" height="40" fill="#2b2633"/>
+    <rect x="428" y="380" width="30" height="120" fill="#f7e0d2"/>
+    <rect x="502" y="380" width="30" height="120" fill="#f7e0d2"/>
+    <rect x="420" y="500" width="44" height="34" rx="6" fill="#3d3d3d"/>
+    <rect x="496" y="500" width="44" height="34" rx="6" fill="#3d3d3d"/>
+    <rect x="586" y="300" width="12" height="44" fill="#5a3a2a"/>
+    <polygon points="575,230 650,230 650,300 575,300" fill="#c9ccd1"/>
+    <path d="M590 300 Q598 280 612 292 Q628 270 650 288 L650 300 Z" fill="#d8232a"/>
+    <rect x="589" y="315" width="6" height="12" fill="#e7d24a" stroke="none"/>
+    <line x1="388" y1="306" x2="388" y2="336" stroke-width="2"/>
+    <ellipse cx="388" cy="348" rx="14" ry="11" fill="#7fc97f"/>
+  </g>
+  <!-- синяки, пластырь -->
+  <ellipse cx="466" cy="168" rx="9" ry="4" fill="#9a8bb5" opacity="0.7"/>
+  <ellipse cx="494" cy="168" rx="9" ry="4" fill="#9a8bb5" opacity="0.7"/>
+  <rect x="510" y="410" width="18" height="9" fill="#f0d4a0" stroke="#222" stroke-width="1" transform="rotate(-20 519 414)"/>
+  <circle cx="440" cy="236" r="4" fill="#d8232a"/>
+
+  <!-- выноски -->
+  <g stroke="#555" stroke-width="1.5" fill="none">
+    <polyline points="450,110 330,90 200,90"/>
+    <polyline points="480,168 330,170 200,170"/>
+    <polyline points="480,295 330,270 200,270"/>
+    <polyline points="388,348 300,380 200,380"/>
+    <polyline points="440,520 330,510 200,510"/>
+    <polyline points="620,240 700,110 760,110"/>
+    <polyline points="592,320 700,250 760,250"/>
+    <polyline points="519,414 700,390 760,390"/>
+    <polyline points="440,236 700,520 760,520"/>
+  </g>
+  <g fill="#555"><circle cx="450" cy="110" r="4"/><circle cx="480" cy="168" r="4"/><circle cx="480" cy="295" r="4"/><circle cx="388" cy="348" r="4"/><circle cx="440" cy="520" r="4"/><circle cx="620" cy="240" r="4"/><circle cx="592" cy="320" r="4"/><circle cx="519" cy="414" r="4"/><circle cx="440" cy="236" r="4"/></g>
+
+  <g font-size="13" fill="#222">
+    <text x="20" y="85" font-weight="bold">Капюшон-свинка</text>
+    <text x="20" y="102">любит милое, прячет лицо</text>
+    <text x="20" y="165" font-weight="bold">Синяки под глазами</text>
+    <text x="20" y="182">не спит, ночная работа</text>
+    <text x="20" y="265" font-weight="bold">Карман-пятачок</text>
+    <text x="20" y="282">хлопок, растянут, мягкий</text>
+    <text x="20" y="375" font-weight="bold">Брелок-лягушка</text>
+    <text x="20" y="392">подарок, единственная «нежность»</text>
+    <text x="20" y="505" font-weight="bold">Тяжёлые ботинки</text>
+    <text x="20" y="522">кожа, стёртые носы — много ходит</text>
+    <text x="770" y="105" font-weight="bold">Тесак мясника</text>
+    <text x="770" y="122">сталь, сколы на кромке</text>
+    <text x="770" y="245" font-weight="bold">Изолента на рукояти</text>
+    <text x="770" y="262">чинила сама — бедность</text>
+    <text x="770" y="385" font-weight="bold">Пластырь</text>
+    <text x="770" y="402">дерётся, но не жалуется</text>
+    <text x="770" y="515" font-weight="bold">Пятно крови</text>
+    <text x="770" y="532">не её. Наверное…</text>
+  </g>
+  <text x="480" y="580" text-anchor="middle" font-size="14" fill="#555">Выноска = линия + точка + 1–2 строки: ЧТО это, ИЗ ЧЕГО сделано, ЗАЧЕМ (функция или история)</text>
+</svg>

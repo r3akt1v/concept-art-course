@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Arial, sans-serif">
+  <rect x="0" y="0" width="960" height="540" fill="#fbfaf7"/>
+  <text x="480" y="36" text-anchor="middle" font-size="26" font-weight="bold" fill="#222">Правило 60 / 30 / 10 для цвета персонажа</text>
+  <text x="480" y="62" text-anchor="middle" font-size="15" fill="#555">Пример: девушка в худи-свинке с тесаком (развитие «киса2»)</text>
+
+  <!-- полоса -->
+  <rect x="60" y="90" width="504" height="70" fill="#f2a7bd" stroke="#333" stroke-width="2"/>
+  <rect x="564" y="90" width="252" height="70" fill="#2b2633" stroke="#333" stroke-width="2"/>
+  <rect x="816" y="90" width="84" height="70" fill="#d8232a" stroke="#333" stroke-width="2"/>
+  <text x="312" y="133" text-anchor="middle" font-size="22" font-weight="bold" fill="#5a1f33">60% — основной</text>
+  <text x="690" y="133" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff">30% — второй</text>
+  <text x="858" y="133" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">10%</text>
+
+  <g font-size="14" fill="#333">
+    <text x="60" y="190">розовый худи, ушки капюшона</text>
+    <text x="60" y="208">→ задаёт «милое» настроение</text>
+    <text x="564" y="190">волосы, шорты, ботинки, металл</text>
+    <text x="564" y="208">→ контраст и «мрачность»</text>
+    <text x="800" y="190">кровь, бант,</text>
+    <text x="800" y="208">глаза → фокус</text>
+  </g>
+
+  <!-- фигура -->
+  <g stroke="#222" stroke-width="2.5">
+    <!-- волосы -->
+    <path d="M210 250 Q180 300 196 360 L300 360 Q316 300 286 250 Z" fill="#2b2633"/>
+    <!-- лицо -->
+    <ellipse cx="248" cy="290" rx="36" ry="40" fill="#f7e0d2"/>
+    <!-- капюшон -->
+    <path d="M200 280 Q248 220 296 280 L300 300 Q248 250 196 300 Z" fill="#f2a7bd"/>
+    <polygon points="208,262 200,228 228,248" fill="#f2a7bd"/>
+    <polygon points="268,248 296,228 290,262" fill="#f2a7bd"/>
+    <!-- худи -->
+    <path d="M190 340 Q248 320 306 340 L320 450 L176 450 Z" fill="#f2a7bd"/>
+    <!-- карман-пятачок -->
+    <ellipse cx="248" cy="410" rx="26" ry="17" fill="#e98aa7"/>
+    <!-- шорты -->
+    <rect x="186" y="450" width="124" height="34" fill="#2b2633"/>
+    <!-- ноги -->
+    <rect x="200" y="484" width="26" height="40" fill="#f7e0d2"/>
+    <rect x="270" y="484" width="26" height="40" fill="#f7e0d2"/>
+    <!-- тесак -->
+    <rect x="320" y="400" width="14" height="48" fill="#2b2633"/>
+    <polygon points="312,330 382,330 382,402 312,402" fill="#c9ccd1"/>
+    <!-- кровь (акцент) -->
+    <path d="M330 402 Q338 380 352 392 Q366 370 380 388 L382 402 Z" fill="#d8232a"/>
+    <circle cx="300" cy="438" r="5" fill="#d8232a"/>
+    <!-- бантик -->
+    <polygon points="232,330 248,338 232,346" fill="#d8232a"/>
+    <polygon points="264,330 248,338 264,346" fill="#d8232a"/>
+  </g>
+  <circle cx="234" cy="292" r="5" fill="#d8232a"/>
+  <circle cx="262" cy="292" r="5" fill="#d8232a"/>
+
+  <!-- пояснения справа -->
+  <g font-size="15" fill="#333">
+    <text x="450" y="270" font-weight="bold">Как пользоваться:</text>
+    <text x="450" y="298">1. Выбери ОДИН главный цвет — он занимает больше всего места.</text>
+    <text x="450" y="322">2. Второй цвет поддерживает и даёт контраст (часто тёмный</text>
+    <text x="466" y="342">или нейтральный: чёрный, серый, бежевый).</text>
+    <text x="450" y="366">3. Акцент (10%) — самый яркий/насыщенный. Ставь его туда,</text>
+    <text x="466" y="386">куда должен смотреть зритель: лицо, оружие, символ.</text>
+    <text x="450" y="410">4. Кожа и мелочи в расчёт почти не идут.</text>
+    <text x="450" y="444" font-weight="bold" fill="#b33a3a">Ошибка: 5 цветов поровну по 20% = «попугай».</text>
+    <text x="450" y="468" fill="#2f7d45" font-weight="bold">Проверка: уменьши персонажа до иконки 64 px —</text>
+    <text x="450" y="488" fill="#2f7d45" font-weight="bold">виден ли главный цвет и акцент?</text>
+  </g>
+</svg>

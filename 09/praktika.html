@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Окружение — Практика — Курс концепт-арта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf5f8; --card:#ffffff; --ink:#3a2a33; --ink2:#8d6f7e;
+  --teal:#e0578a; --violet:#a75fc0; --line:#f3dce5; --soft:#fae9f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+/* сайдбар */
+.sidebar{width:290px;flex-shrink:0;background:var(--card);border-right:1px solid var(--line);
+  height:100vh;position:sticky;top:0;overflow-y:auto;padding:18px 14px}
+.sidebar h1{font-size:17px;margin:4px 8px 14px;line-height:1.3}
+.sidebar h1 small{display:block;font-size:12px;color:var(--ink2);font-weight:400}
+.mod{margin-bottom:4px}
+.mod-head{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;
+  cursor:pointer;user-select:none;font-weight:600;font-size:14px}
+.mod-head:hover{background:var(--soft)}
+.mod-num{width:26px;height:26px;flex-shrink:0;border-radius:8px;background:var(--soft);
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2)}
+.mod.open .mod-num{background:var(--teal);color:#fff}
+.mod-bar{height:4px;border-radius:2px;background:var(--soft);margin:3px 8px 6px 42px;overflow:hidden}
+.mod-bar i{display:block;height:100%;width:0%;background:var(--teal);border-radius:2px;transition:width .3s}
+.mod-links{display:none;padding:0 0 6px 42px}
+.mod.open .mod-links{display:block}
+.mod-links a{display:block;padding:4px 8px;font-size:13.5px;color:var(--ink2);border-radius:8px}
+.mod-links a:hover{color:var(--ink);background:var(--soft);text-decoration:none}
+.mod-links a.active{color:var(--violet);font-weight:600;background:#f5e6f8}
+.home-link{display:block;padding:7px 8px;margin-bottom:8px;font-weight:700;font-size:14px;border-radius:10px;color:var(--ink)}
+.home-link:hover{background:var(--soft);text-decoration:none}
+/* контент */
+.content{flex:1;min-width:0;padding:28px 20px 80px}
+.page{max-width:780px;margin:0 auto}
+.crumb{font-size:13px;color:var(--ink2);margin-bottom:10px}
+.crumb a{color:var(--ink2)}
+h1.pagetitle{font-size:28px;line-height:1.25;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 30px;
+  box-shadow:0 1px 4px rgba(60,50,30,.05)}
+/* типографика контента */
+.card h1{font-size:24px;margin:26px 0 12px;line-height:1.3}
+.card h2{font-size:20px;margin:30px 0 10px;line-height:1.35;padding-bottom:6px;border-bottom:2px solid var(--soft)}
+.card h3{font-size:17px;margin:22px 0 8px}
+.card h4{font-size:15px;margin:18px 0 6px}
+.card p{margin:10px 0}
+.card img{max-width:100%;height:auto;border-radius:12px;margin:8px 0;background:#fff}
+.card blockquote{margin:14px 0;padding:12px 16px;border-left:4px solid var(--teal);
+  background:#eef7f5;border-radius:0 12px 12px 0;color:#8a3a5c}
+.card blockquote p{margin:4px 0}
+.card code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px;
+  font-family:'JetBrains Mono',Consolas,monospace}
+.card pre{background:#2e2a35;color:#e8e4f0;padding:14px 16px;border-radius:12px;overflow-x:auto}
+.card pre code{background:none;color:inherit;padding:0}
+.card table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+.card table thead{display:table-header-group}
+.card table.tablefix{display:table}
+.card th,.card td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.card th{background:var(--soft);font-weight:600}
+.card tr:nth-child(even) td{background:#fdf8fa}
+.card hr{border:none;border-top:2px solid var(--soft);margin:26px 0}
+.card ul,.card ol{padding-left:24px}
+.card li{margin:5px 0}
+/* чекбоксы */
+li.task{list-style:none;margin-left:-20px}
+li.task input[type=checkbox]{appearance:none;width:19px;height:19px;border:2px solid #dfb8c9;
+  border-radius:6px;vertical-align:-4px;margin-right:9px;cursor:pointer;position:relative;background:#fff;transition:all .15s}
+li.task input[type=checkbox]:checked{background:var(--teal);border-color:var(--teal)}
+li.task input[type=checkbox]:checked::after{content:'';position:absolute;left:5px;top:1.5px;
+  width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+li.task.done{color:var(--ink2)}
+li.task.done .tasktext{text-decoration:line-through;text-decoration-color:#d0a4b8}
+.progressline{display:flex;align-items:center;gap:10px;margin:14px 0;padding:10px 14px;
+  background:var(--soft);border-radius:12px;font-size:13.5px;color:var(--ink2)}
+.progressline .cnt{white-space:nowrap;min-width:44px}
+.progressline .bar{flex:1;height:6px;border-radius:3px;background:#f0d8e2;overflow:hidden}
+.progressline .bar i{display:block;height:100%;background:var(--teal);width:0%;transition:width .3s}
+/* навигация пред/след */
+.prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.prevnext a{flex:1;max-width:48%;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;font-size:14px;color:var(--ink)}
+.prevnext a:hover{border-color:var(--teal);text-decoration:none}
+.prevnext .lbl{font-size:12px;color:var(--ink2);display:block}
+.prevnext a.next{text-align:right}
+/* главная */
+.hero{background:linear-gradient(135deg,#c05fc5 0%,#e0578a 55%,#f082a8 100%);border-radius:20px;color:#fff;
+  padding:34px 30px;margin-bottom:24px}
+.hero h1{margin:0 0 8px;font-size:27px}
+.hero p{margin:4px 0;opacity:.92;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stats span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:99px;font-size:13px}
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:8px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+  display:flex;flex-direction:column;gap:6px;transition:all .15s;color:var(--ink)}
+.mcard:hover{border-color:var(--teal);box-shadow:0 3px 12px rgba(224,87,138,.15);text-decoration:none;transform:translateY(-2px)}
+.mcard .num{font-size:12px;color:var(--violet);font-weight:700}
+.mcard .ttl{font-weight:700;font-size:15.5px;line-height:1.3}
+.mcard .dsc{font-size:13px;color:var(--ink2);flex:1}
+.mcard .wks{font-size:12px;color:var(--teal);font-weight:600}
+.mcard .bar{height:5px;border-radius:3px;background:var(--soft);overflow:hidden}
+.mcard .bar i{display:block;height:100%;width:0%;background:var(--teal)}
+/* работы Шу в разборе */
+.workrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px}
+.worklink{display:block;flex:1 1 200px;max-width:340px}
+.workimg{width:100%;border-radius:12px;border:1px solid var(--line);display:block;
+  transition:transform .15s, box-shadow .15s}
+.worklink:hover .workimg{transform:scale(1.015);box-shadow:0 4px 14px rgba(60,50,30,.14)}
+/* гамбургер */
+.burger{display:none;position:fixed;top:12px;left:12px;z-index:60;width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;line-height:1;padding:9px}
+.overlay{display:none}
+@media (max-width:900px){
+  .burger{display:block}
+  .sidebar{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);transition:transform .25s;width:300px}
+  .sidebar.show{transform:none}
+  .overlay.show{display:block;position:fixed;inset:0;background:rgba(40,35,50,.35);z-index:40}
+  .content{padding:66px 14px 60px}
+  .card{padding:20px 18px}
+  h1.pagetitle{font-size:23px}
+  .card h1{font-size:21px}
+}
+@media print{.sidebar,.burger,.prevnext,.progressline{display:none}.content{padding:0}}
+</style>
+</head>
+<body data-page="09_praktika">
+<button class="burger" onclick="burger()" aria-label="меню">☰</button>
+<div class="overlay" onclick="burger()"></div>
+<div class="layout">
+<nav class="sidebar">
+  <h1>Курс концепт-арта<small>от нуля до портфолио · 26 недель</small></h1>
+  <a class="home-link" href="../index.html">⌂ Главная</a>
+<div class="mod" data-pages="00_index 00_analiz 00_programmy 00_raspisanie 00_praktika_start 00_razminki 00_treker 00_resursy_obshie 00_glossary"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">00</span><span>Старт</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../00/index.html">★ Обзор</a><a href="../00/analiz.html">Разбор твоих работ</a><a href="../00/programmy.html">Программы</a><a href="../00/raspisanie.html">Расписание</a><a href="../00/praktika_start.html">Практика старта</a><a href="../00/razminki.html">Разминки</a><a href="../00/treker.html">Трекер прогресса</a><a href="../00/resursy_obshie.html">Ресурсы общие</a><a href="../00/glossary.html">Словарик</a></div></div>
+<div class="mod" data-pages="01_index 01_teoriya 01_praktika 01_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">01</span><span>Конструкция и формы</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../01/index.html">★ Обзор</a><a href="../01/teoriya.html">Теория</a><a href="../01/praktika.html">Практика</a><a href="../01/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="02_index 02_teoriya 02_praktika 02_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">02</span><span>Перспектива</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../02/index.html">★ Обзор</a><a href="../02/teoriya.html">Теория</a><a href="../02/praktika.html">Практика</a><a href="../02/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="03_index 03_teoriya 03_praktika 03_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">03</span><span>Тон и свет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../03/index.html">★ Обзор</a><a href="../03/teoriya.html">Теория</a><a href="../03/praktika.html">Практика</a><a href="../03/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="04_index 04_teoriya 04_praktika 04_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">04</span><span>Цвет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../04/index.html">★ Обзор</a><a href="../04/teoriya.html">Теория</a><a href="../04/praktika.html">Практика</a><a href="../04/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="05_index 05_teoriya 05_praktika 05_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">05</span><span>Анатомия и фигура</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../05/index.html">★ Обзор</a><a href="../05/teoriya.html">Теория</a><a href="../05/praktika.html">Практика</a><a href="../05/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="06_index 06_teoriya 06_praktika 06_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">06</span><span>Композиция</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../06/index.html">★ Обзор</a><a href="../06/teoriya.html">Теория</a><a href="../06/praktika.html">Практика</a><a href="../06/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="07_index 07_teoriya 07_praktika 07_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">07</span><span>Дизайн персонажей</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../07/index.html">★ Обзор</a><a href="../07/teoriya.html">Теория</a><a href="../07/praktika.html">Практика</a><a href="../07/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="08_index 08_teoriya 08_praktika 08_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">08</span><span>Пропсы и оружие</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../08/index.html">★ Обзор</a><a href="../08/teoriya.html">Теория</a><a href="../08/praktika.html">Практика</a><a href="../08/resursy.html">Ресурсы</a></div></div>
+<div class="mod open" data-pages="09_index 09_teoriya 09_praktika 09_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">09</span><span>Окружение</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="index.html">★ Обзор</a><a href="teoriya.html">Теория</a><a class="active" href="praktika.html">Практика</a><a href="resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="10_index 10_teoriya 10_praktika 10_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">10</span><span>Существа</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../10/index.html">★ Обзор</a><a href="../10/teoriya.html">Теория</a><a href="../10/praktika.html">Практика</a><a href="../10/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="11_index 11_teoriya 11_praktika 11_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">11</span><span>Пайплайн и инструменты</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../11/index.html">★ Обзор</a><a href="../11/teoriya.html">Теория</a><a href="../11/praktika.html">Практика</a><a href="../11/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="12_index 12_teoriya 12_praktika 12_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">12</span><span>Портфолио и финальный проект</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../12/index.html">★ Обзор</a><a href="../12/teoriya.html">Теория</a><a href="../12/praktika.html">Практика</a><a href="../12/resursy.html">Ресурсы</a></div></div>
+</nav>
+<main class="content">
+<div class="page">
+<div class="crumb"><a href="../index.html">Главная</a> · Окружение · недели 17–19</div><h1 class="pagetitle">Окружение — Практика</h1><div class="progressline"><span class="cnt">0 / 68</span><div class="bar"><i></i></div><span>отмечай выполненное — сохраняется в браузере</span></div><div class="card"><h1>Модуль 09. Окружение — практика</h1>
+<p>Разминка каждый день: <strong>набор Е + А</strong> из <a href="../00/razminki.html">ежедневных разминок</a> — этюд кадра в 3–4 тонах + уверенные прямые (перспектива любит твёрдую руку). 10–15 минут, потом — упражнения дня.</p>
+<p>Правило модуля: <strong>сначала большое, потом маленькое.</strong> Планы → тон → свет → материалы → детали. Если поймала себя на том, что прорисовываешь кафельную плитку, а горизонт ещё не стоит, — стоп, вернись на шаг назад.</p>
+<p>Где время указано — это ориентир, а не экзамен. Но если этюд на 20 минут занял полтора часа, значит, ты рисуешь иллюстрацию, а не концепт. Возвращайся к крупным мазкам.</p>
+<hr>
+<h2>Неделя 17 — Пространство, планы, глубина</h2>
+<h3>День 17.1 — Что такое концепт окружения (урок 1)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t1"><span class="tasktext"><strong>1.1</strong> Разбор работ (30–40 мин). Открой ArtStation по тегу <code>environment concept art</code> (ссылки в <a href="resursy.html">ресурсы.md</a>) и сохрани 10 работ в PureRef. К каждой письменно (прямо в трекере или в заметке) ответь на 3 вопроса: это концепт, keyframe или иллюстрация? Что здесь главное — дизайн, свет или красота? Для кого эта картинка — для команды или для зрителя?</span></li>
+<li class="task"><input type="checkbox" data-id="t2"><span class="tasktext"><strong>1.2</strong> 5 мини-зарисовок «интерьер за 5 минут» (25 мин). Холст 2000×1200, 5 прямоугольников в ряд. Темы: <strong>твоя кухня, коридор в подъезд, ванная, магазин у дома, лифт</strong>. Только пятна, 3 тона, без линий. Не смотрись в референсы — рисуй по памяти. Это контрольная точка: в конце модуля повторишь то же самое и сравнишь.</span></li>
+<li class="task"><input type="checkbox" data-id="t3"><span class="tasktext">Запись в трекер: что удивило в разборе чужих работ?</span></li>
+</ul>
+<h3>День 17.2 — Интерьер и экстерьер (урок 2)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t4"><span class="tasktext"><strong>2.1</strong> 6 thumbnails (маленьких эскизов) 16:9, по 8–10 минут: 3 интерьера (<strong>подъезд, ванная, кухня</strong>) и 3 экстерьера (<strong>двор с гаражами, остановка ночью, детская площадка в тумане</strong>). Только пятна. Интерьеры начинай с «коробки» комнаты: сначала стены-пол-потолок, потом всё остальное.</span></li>
+<li class="task"><input type="checkbox" data-id="t5"><span class="tasktext"><strong>2.2</strong> К каждому thumbnail подпиши одним словом: <strong>высокий или низкий горизонт?</strong> (это решает, смотрим ли мы сверху или снизу — вспомни урок 2).</span></li>
+<li class="task"><input type="checkbox" data-id="t6"><span class="tasktext"><strong>2.3</strong> Выбери из шести один подъезд и дорисуй до 20 минут: добавь потолок (важно!), двери с толщиной стены, окно или лампу — источник света. Сохрани как <code>09_окружение_подъезд_эскиз1.kra</code>.</span></li>
+</ul>
+<h3>День 17.3 — Планы и масштаб (урок 4)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t7"><span class="tasktext"><strong>3.1</strong> Упражнение «3 плана в 3 тонах» ×6 (40–50 мин). Холст 2400×1350, сетка 2×3. В каждой рамке — сцена, собранная <strong>строго из трёх плоских тонов</strong>: передний план — почти чёрный, средний — средне-серый, задний — светлый. Темы: коридор, лесная дорога, улица с домами, лестница, двор, берег. Никаких деталей — только тон и силуэты. Применила — прищурься: должны читаться 3 слоя.</span></li>
+<li class="task"><input type="checkbox" data-id="t8"><span class="tasktext"><strong>3.2</strong> 2 сцены с человечком для масштаба (30 мин): огромное пространство (заброшенный цех, мост) и маленькое (чулан, кабина лифта). Человечек — силуэт на 5 линий. Проверь: голова стоящего человечка — <strong>на линии горизонта</strong>.</span></li>
+<li class="task"><input type="checkbox" data-id="t9"><span class="tasktext"><strong>3.3</strong> Сделай и сохрани <strong>слой-фильтр ЧБ</strong> в Krita по инструкции из урока 4 (Слой → Добавить слой-фильтр → Обесцвечивание, на самый верх). Проверь им все сегодняшние работы. Этот слой теперь живёт в каждом твоём файле до конца курса.</span></li>
+</ul>
+<h3>День 17.4 — Атмосферная перспектива (урок 5)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t10"><span class="tasktext"><strong>4.1</strong> «Слои гор» в ЧБ (20 мин): 5–6 силуэтов холмов один за другим, каждый дальний светлее и мягче. Края ближних — чёткие, дальних — размытые (мягкая кисть или фильтр Размытие).</span></li>
+<li class="task"><input type="checkbox" data-id="t11"><span class="tasktext"><strong>4.2</strong> То же в цвете ×2 (30 мин): дневная версия (даль уходит в голубое) и закатная (даль уходит в розово-оранжевое). Каждый план — отдельный слой, туман — слоем поверх с «наследованием альфа» (иконка α у слоя) или на клиппинг-маске.</span></li>
+<li class="task"><input type="checkbox" data-id="t12"><span class="tasktext"><strong>4.3</strong> «Туман в коридоре» (40 мин): длинный коридор подъезда или школьный коридор в 1-точечной перспективе. Дальний конец — в полумраке/пыльной дымке, контраст уходит. Один источник света в глубине (дверной проём, окно). Это первый серьёзный этюд модуля — сохрани.</span></li>
+</ul>
+<h3>День 17.5 — Архитектура из простых форм (урок 9)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t13"><span class="tasktext"><strong>5.1</strong> 10 домиков из коробок (30–40 мин): каждый — одна большая коробка + 2–3 добавления/вычитания (крыша-призма, пристройка, балкон, арка). Разные пропорции: высокий-узкий, низкий-широкий, сдвинутый. Без деталей!</span></li>
+<li class="task"><input type="checkbox" data-id="t14"><span class="tasktext"><strong>5.2</strong> К трём домикам добавь окна <strong>с толщиной стены</strong> (откосы!) и по одному «сбою ритма»: одно горящее окно, один застеклённый балкон, один кондиционер (15 мин).</span></li>
+<li class="task"><input type="checkbox" data-id="t15"><span class="tasktext"><strong>5.3</strong> Подъезд-«коробка» в 2-точечной перспективе по ассистенту Krita (40–50 мин): Инструмент «Помощник рисования» → «Параллельная линейка» или две «Точки схода»; кисть + привязка к помощникам. Ступени — повторяющиеся коробки, перила — клин. Это заготовка к мини-проекту, не выбрасывай.</span></li>
+</ul>
+<h3>День 17.6 — ДЗ-1: «Мой подъезд» (2–3 часа)</h3>
+<p>Твой первый осознанный концепт окружения. Реальный подъезд — твой или соседский, сходи посмотри на него глазами художника (или по фото с телефона, если снимала на дне отдыха).</p>
+<ul>
+<li class="task"><input type="checkbox" data-id="t16"><span class="tasktext">Собери 5–10 референсов в PureRef: фото подъездов (свои + Pinterest по запросам <code>soviet staircase interior</code>, <code>подъезд хрущёвки</code>), работы художников.</span></li>
+<li class="task"><input type="checkbox" data-id="t17"><span class="tasktext"><strong>3 thumbnails</strong> 16:9 разных ракурсов одного и того же подъезда: снизу вверх по лестнице, сверху вниз, у двери лифта (по 10–15 мин).</span></li>
+<li class="task"><input type="checkbox" data-id="t18"><span class="tasktext">Выбери лучший и сделай <strong>проработанный ЧБ-эскиз 1920×1080</strong> (1.5–2 ч): 3 плана разными тонами, ассистент перспективы, один источник света, падающие тени, окклюзия в углах. Цвет — НЕ нужен, только тон.</span></li>
+<li class="task"><input type="checkbox" data-id="t19"><span class="tasktext">Проверь фильтром ЧБ… шутка, он и так чёрно-белый. Проверь <strong>зеркалом (M)</strong> и уменьши до размера марки: читается ли место за 2 секунды?</span></li>
+<li class="task"><input type="checkbox" data-id="t20"><span class="tasktext">Запись в трекер: что было сложнее — перспектива или тон?</span></li>
+</ul>
+<h3>День 17.7 — Отдых</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t21"><span class="tasktext">Не рисуем. Бонус-миссия (по желанию): прогуляйся и сфотографируй на телефон 5–10 подъездов, дворов, остановок. Складывай в <code>Референсы\подъезды\</code>. Это твоя личная библиотека — в модуле 11 ты поймёшь, зачем она (фотобаш!).</span></li>
+</ul>
+<hr>
+<h2>Неделя 18 — Свет, материалы, природа</h2>
+<h3>День 18.1 — Свет и время суток (урок 6)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t22"><span class="tasktext"><strong>1.1</strong> «Один дом в 4 времени суток» (1.5 ч). Нарисуй простой домик-двор (можно взять домик из дня 17.5) и скопируй его на 4 кадра 16:9 в одном файле. Раскрась одну и ту же сцену в: <strong>утро</strong> (низкое тёплое солнце, длинные тени), <strong>полдень</strong> (свет сверху, короткие тени), <strong>закат</strong> (боковой тёплый свет, фиолетовые тени), <strong>ночь</strong> (холодный общий + тёплые пятна окон). Порядок тот же: тень → Multiply → Add-свет.</span></li>
+<li class="task"><input type="checkbox" data-id="t23"><span class="tasktext"><strong>1.2</strong> Подпиши под каждым кадром одно слово-настроение. Совпало с таблицей из урока 6?</span></li>
+<li class="task"><input type="checkbox" data-id="t24"><span class="tasktext">Сравни ночной кадр со своей <code>14.jpg</code> — там у тебя как раз ночь с искусственным светом. Что бы ты теперь поменяла?</span></li>
+</ul>
+<h3>День 18.2 — Источник и отскок (урок 6, продолжение)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t25"><span class="tasktext"><strong>2.1</strong> «Комната с окном и лампой» ×3 (1 ч): одна и та же простая комната (коробка, стол, окно). Вариант А — светит только окно (холодный свет). Вариант Б — только тёплая настольная лампа. Вариант В — оба сразу: окно ключевое, лампа вторичная. Смотри, как меняются тени и настроение.</span></li>
+<li class="task"><input type="checkbox" data-id="t26"><span class="tasktext"><strong>2.2</strong> Этюд зелёного отскока (30 мин): сфера или простая голова-шар рядом с большой зелёной поверхностью (та самая плитка из <code>bath.jpg</code>!). В тени со стороны плитки — зеленоватый рефлекс. Это прямая подготовка к ДЗ-2.</span></li>
+<li class="task"><input type="checkbox" data-id="t27"><span class="tasktext"><strong>2.3</strong> Разбор чужого: найди на ArtStation 3 ночных интерьера, сохрани и пипеткой (Ctrl в Krita) проверь: какого цвета тени? (Спойлер: они не серые и не чёрные.)</span></li>
+</ul>
+<h3>День 18.3 — Материалы ч.1: плитка, бетон, дерево (урок 7)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t28"><span class="tasktext"><strong>3.1</strong> Три «материальных кубика» (45 мин): три куба в ряд на одном холсте, один источник света на всех. Куб-плитка (глянец, резкий блик, швы), куб-бетон (матовый, поры, трещина), куб-дерево (волокна вдоль доски, мягкий блик). Рядом подпиши, в чём разница бликов.</span></li>
+<li class="task"><input type="checkbox" data-id="t29"><span class="tasktext"><strong>3.2</strong> Полоса плитки в перспективе (40 мин): стена ванной в 1-точечной перспективе по ассистенту. Швы сходятся к точке, поперечные швы сжимаются к горизонту. Одинаковый маленький блик на каждой плитке — ярче у источника. Грязь в швах внизу и в углу.</span></li>
+<li class="task"><input type="checkbox" data-id="t30"><span class="tasktext">Это прямая тренировка к переделке <code>bath.jpg</code> — сохрани файл.</span></li>
+</ul>
+<h3>День 18.4 — Материалы ч.2: металл, стекло (урок 7)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t31"><span class="tasktext"><strong>4.1</strong> Металлическая труба и перила (40 мин): перила подъезда (те самые, бирюзовая краска по металлу!). Свой цвет + резкие блики + сколы с ржавчиной. Помни правило: металл — это в основном отражения того, что вокруг.</span></li>
+<li class="task"><input type="checkbox" data-id="t32"><span class="tasktext"><strong>4.2</strong> Окно днём и ночью ×2 (40 мин): одно и то же окно. Днём — видно улицу, блик-диагональ от солнца. Ночью изнутри — окно работает как тёмное зеркало с отражением комнаты. Рама и края — чёткие.</span></li>
+<li class="task"><input type="checkbox" data-id="t33"><span class="tasktext"><strong>4.3</strong> Бонус, если осталось время: ржавая детская горка во дворе — металл + износ + история.</span></li>
+</ul>
+<h3>День 18.5 — Растительность и природа (урок 10)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t34"><span class="tasktext">4 этюда по 20 минут, крупной кистью, 4 тона:</span></li>
+<li class="task"><input type="checkbox" data-id="t35"><span class="tasktext"><strong>Дерево из 3 масс</strong>: ствол + 3–5 шаров-облаков листвы, дырки неба по краям, тень кроны на земле.</span></li>
+<li class="task"><input type="checkbox" data-id="t36"><span class="tasktext"><strong>Куст и трава</strong>: куст — масса со своим светом и тенью; трава — пятно + травинки только на краю.</span></li>
+<li class="task"><input type="checkbox" data-id="t37"><span class="tasktext"><strong>Камни</strong>: 3 камня (крупный, средний, мелкий), плоскости чётко разделены: верх — свет, бок — полутень, низ — тень.</span></li>
+<li class="task"><input type="checkbox" data-id="t38"><span class="tasktext"><strong>Облака</strong>: 3–4 облака, светлый верх к солнцу, тёмный низ, мягкие края; у горизонта — мельче и плотнее.</span></li>
+<li class="task"><input type="checkbox" data-id="t39"><span class="tasktext">Собери все 4 в одну мини-сцену «двор с тополем» (20 мин). Не доводи до блеска — задача, чтобы массы работали вместе.</span></li>
+</ul>
+<h3>День 18.6 — ДЗ-2: переделка bath.jpg (2–3 часа)</h3>
+<p>Новая версия твоей ванной. <strong>Не замазывай старую</strong> — нарисуй рядом, с нуля, новым файлом <code>09_bath_v2.kra</code>. Старую оставь нетронутой для сравнения «до/после».</p>
+<ul>
+<li class="task"><input type="checkbox" data-id="t40"><span class="tasktext">Ответь письменно на 5 вопросов из урока 3: кто здесь живёт? что случилось 5 минут назад? что сейчас произойдёт? время суток? одно слово-настроение?</span></li>
+<li class="task"><input type="checkbox" data-id="t41"><span class="tasktext">Поставь ассистент перспективы (1 точка схода) и построй комнату-коробку: стена с плиткой, угол, ванна — всё к одной точке.</span></li>
+<li class="task"><input type="checkbox" data-id="t42"><span class="tasktext">Плитка — по уроку 7: швы в перспективе, блики от одного источника, грязь в швах, 2–3 сколотые/отвалившиеся плитки.</span></li>
+<li class="task"><input type="checkbox" data-id="t43"><span class="tasktext">Свет: реши, где ОДИН главный источник (лампа над зеркалом? окно?). Противоположный угол — заметно темнее. Multiply-тени, Add-свет.</span></li>
+<li class="task"><input type="checkbox" data-id="t44"><span class="tasktext">Зелёный отскок от плитки на девушку и ванну (слой Normal, низкая непрозрачность).</span></li>
+<li class="task"><input type="checkbox" data-id="t45"><span class="tasktext">Кровь — по логике: откуда, куда потекла, где уже засохла (темнее и матовее). 3 уровня деталей из урока 3.</span></li>
+<li class="task"><input type="checkbox" data-id="t46"><span class="tasktext">Персонажа можно упростить до силуэта с бликами — фокус этого задания на помещении.</span></li>
+<li class="task"><input type="checkbox" data-id="t47"><span class="tasktext">Финальная проверка: ЧБ-фильтр, зеркало (M), уменьшить до марки. Потом поставь рядом старую и новую версии на одном холсте — сохрани сравнение, оно пойдёт в модуль 12!</span></li>
+</ul>
+<h3>День 18.7 — Отдых</h3>
+<hr>
+<h2>Неделя 19 — История, thumbnails, keyframe, персонаж</h2>
+<h3>День 19.1 — Рассказ через окружение (урок 3)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t48"><span class="tasktext"><strong>1.1</strong> «Что здесь произошло?» — 5 мини-сцен по 15 минут, БЕЗ персонажа, только предметы и место. Зритель должен угадать историю. Темы на выбор (или свои):
+  1. кухня после ночного «происшествия»;
+  2. школьный коридор, где кто-то прячется;
+  3. балкон с сушёными травами и странными знаками;
+  4. лестничная площадка с брошенным тапком и следами;
+  5. ванная, которую давно не открывали.</span></li>
+<li class="task"><input type="checkbox" data-id="t49"><span class="tasktext"><strong>1.2</strong> К каждой сцене подпиши 3 уровня деталей: место / кто здесь бывает / что случилось. Не больше 5 точных деталей на сцену — проверь себя на переизбыток.</span></li>
+<li class="task"><input type="checkbox" data-id="t50"><span class="tasktext"><strong>1.3</strong> Покажи лучшую сцену кому-нибудь (подруге, в чат) и спроси, не подсказывая: «что тут произошло?» Угадали — приём работает.</span></li>
+</ul>
+<h3>День 19.2 — Марафон thumbnails (урок 11)</h3>
+<p>Сегодня работаешь по <strong>Брифу №1</strong> (он ниже, в разделе «Студийные брифы»). Прочитай его как настоящее задание от заказчика.</p>
+<ul>
+<li class="task"><input type="checkbox" data-id="t51"><span class="tasktext"><strong>2.1</strong> Подготовь лист: холст 3840×2160, 12–15 рамок 16:9 (как в схеме <code>thumbnails_setka.svg</code> из теории). Палитра из 4 серых тонов — в докер «Набор цветов».</span></li>
+<li class="task"><input type="checkbox" data-id="t52"><span class="tasktext"><strong>2.2</strong> 15 thumbnails по 3–5 минут = 60–75 минут чистого рисования. Только пятна, лассо-заливки, никаких линий и деталей. <strong>Меняй одну вещь</strong> между эскизами: горизонт, ракурс, источник света, время суток, где стоит камера.</span></li>
+<li class="task"><input type="checkbox" data-id="t53"><span class="tasktext">Правило железное: не исправлять. Плохой thumbnail не существует — он просто отвечает на вопрос «так не надо».</span></li>
+</ul>
+<h3>День 19.3 — Ещё thumbnails + выбор (урок 11)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t54"><span class="tasktext"><strong>3.1</strong> Ещё 10–15 thumbnails по тому же брифу (40–60 мин). Теперь сознательно ищи странное: вид сквозь пролёт перил, отражение в окне, из-за двери, сверху с последнего этажа.</span></li>
+<li class="task"><input type="checkbox" data-id="t55"><span class="tasktext"><strong>3.2</strong> Выбери 3 лучших (уменьши лист — что читается первым? где один ясный фокус? где глубина?). Обведи их рамкой другого цвета.</span></li>
+<li class="task"><input type="checkbox" data-id="t56"><span class="tasktext"><strong>3.3</strong> Каждому из трёх — по 2 цветовые версии маленькими (по 10 мин): слой в режиме «Цвет» (Color) поверх ЧБ или ручная заливка. Итого 6 цветных вариантов. Выбери один финальный — по настроению, а не по «красивости».</span></li>
+</ul>
+<h3>День 19.4 — Keyframe: перенос и тон (урок 12)</h3>
+<p>Начинаем мини-проект. Весь пайплайн — в уроке 12, держи его открытым и отмечай шаги.</p>
+<ul>
+<li class="task"><input type="checkbox" data-id="t57"><span class="tasktext"><strong>4.1</strong> Новый файл 1920×1080 (если RTX и 16 ГБ тянут — можно 2560×1440). Вставь выбранный thumbnail первым слоем, увеличь на весь холст (<strong>Ctrl+T</strong>), прозрачность 30% — это подложка.</span></li>
+<li class="task"><input type="checkbox" data-id="t58"><span class="tasktext"><strong>4.2</strong> Поверх — ассистенты перспективы по подложке. Построй коробки заново: стены, ступени, перила, двери. Вертикали — строго вертикальные (Shift).</span></li>
+<li class="task"><input type="checkbox" data-id="t59"><span class="tasktext"><strong>4.3</strong> Тон: 3–4 тоновые группы на отдельных слоях (небо/окно, задний план, средний, передний). Проверка ЧБ-фильтром: прищурок = 3–4 пятна.</span></li>
+<li class="task"><input type="checkbox" data-id="t60"><span class="tasktext">Сегодня можно закончить на этом. Файл: <code>09_keyframe_podezd.kra</code>. И не забудь сохраняться (<strong>Ctrl+S</strong>) каждые 15 минут.</span></li>
+</ul>
+<h3>День 19.5 — Персонаж в окружении (урок 8)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t61"><span class="tasktext"><strong>5.1</strong> Доведи цвет и свет сцены: локальные цвета (зелёная дверь лифта, двухцветные стены, бирюзовые перила — из твоей 14.jpg!), Multiply-тени, Add-свет от лампы/окна, отскок.</span></li>
+<li class="task"><input type="checkbox" data-id="t62"><span class="tasktext"><strong>5.2</strong> Впиши героиню. Это может быть девушка с рожками из <code>14.jpg</code> — или твоя свинка из <code>киса2.jpg</code>, если брифу так больше идёт. Пройди все 5 проверок «наклейки» из урока 8: общий горизонт, общий свет, отскок на коже/одежде, контактная тень (самое тёмное место — где она касается ступеней), атмосфера.</span></li>
+<li class="task"><input type="checkbox" data-id="t63"><span class="tasktext"><strong>5.3</strong> Ведущие линии: перила, швы, край лестницы должны указывать на неё. Если не указывают — подвинь либо героиню, либо камеру (это нормально, так делают все).</span></li>
+</ul>
+<h3>День 19.6 — Мини-проект: финал (2–3 часа)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t64"><span class="tasktext">Детали и материалы — только в фокусе (вокруг героини и двери). Дальше от фокуса — намёк.</span></li>
+<li class="task"><input type="checkbox" data-id="t65"><span class="tasktext">История: 3–5 точных деталей из твоих ответов на 5 вопросов (мел на стене? чей-то тапок? объявление? свежая надпись?).</span></li>
+<li class="task"><input type="checkbox" data-id="t66"><span class="tasktext">Финалка: лёгкий шум/зерно, коррекция уровней, проверка зеркалом (M) и ЧБ. Экспорт PNG: <code>09_keyframe_podezd_final.png</code>.</span></li>
+<li class="task"><input type="checkbox" data-id="t67"><span class="tasktext"><strong>Лист процесса</strong> (обязательная часть!): новый холст ~3000×2000, собери на него: 4–6 лучших thumbnails → выбранный тоновой эскиз → цветовая версия → финал. Подпиши этапы одной строкой. Это твой первый «process sheet» — в портфолио такие ценятся не меньше финалок.</span></li>
+<li class="task"><input type="checkbox" data-id="t68"><span class="tasktext">Заполни трекер и чек-лист самопроверки ниже.</span></li>
+</ul>
+<h3>День 19.7 — Отдых. Ты закончила модуль про окружение — а когда-то фонов не было вообще.</h3>
+<hr>
+<h2>Мини-проект модуля (сводка)</h2>
+<p><strong>«Подъезд ночью» — новая версия 14.jpg как keyframe.</strong></p>
+<p>Твоя <code>14.jpg</code> — лучшее доказательство того, что ты умеешь настроение. Теперь пересобери её заново, с учётом перспективы и света: та же идея (девушка с рожками одна в подъезде ночью), но построенная как у профи. Что должно измениться по сравнению с оригиналом:</p>
+<table>
+<thead>
+<tr>
+<th>Было в 14.jpg</th>
+<th>Стало в keyframe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>перила и ступени под разными углами</td>
+<td>одна система точек схода, один горизонт</td>
+</tr>
+<tr>
+<td>луч света висит в воздухе</td>
+<td>источник света освещает ступени, перила и героиню, тени падают от него</td>
+</tr>
+<tr>
+<td>стены и тени одного тона</td>
+<td>3–4 тоновые группы, планы разделены</td>
+</tr>
+<tr>
+<td>персонаж «наклеен»</td>
+<td>контактная тень, отскок, общий свет — она живёт в этом подъезде</td>
+</tr>
+<tr>
+<td>история намекает</td>
+<td>3–5 точных деталей рассказывают её</td>
+</tr>
+</tbody>
+</table>
+<p>Ограничение по времени: <strong>максимум 6–8 часов суммарно</strong> (дни 19.4–19.6). Потом — стоп, экспорт, лист процесса. «Доведено до конца» важнее «идеально».</p>
+<blockquote>
+<p>В модуле 11 ты соберёшь этот же подъезд в Blender за один вечер и сделаешь оверпейнт поверх 3D — и сама увидишь разницу в подходах. Но именно поэтому сейчас важно построить его руками: чтобы понимать, что 3D делает за тебя.</p>
+</blockquote>
+<hr>
+<h2>Студийные брифы</h2>
+<p>Так выглядят реальные задания. В них всегда есть: контекст, что нужно, техтребования, что сдать и срок. <strong>Бриф №1 — рабочий для мини-проекта. Брифы №2 и №3 — бонусные:</strong> сделай их после модуля (или вместо повторного прохождения), они отлично лягут в портфолио в модуле 12.</p>
+<h3>Бриф №1 — «Лестница» (рабочий, для мини-проекта)</h3>
+<blockquote>
+<p><strong>От:</strong> арт-директор анимационного сериала «Дом у реки» (мрачно-мистическая повседневность, 12+)
+<strong>Контекст:</strong> В 4-й серии героиня впервые убегает из дома ночью и прячется в чужом подъезде. Это ключевая сцена: зритель должен почувствовать, что подъезд — одновременно убежище и ловушка.
+<strong>Задача:</strong> keyframe 16:9 — лестничный пролёт ночью, героиня (девушка-подросток с рожками) сидит на ступенях. Советский подъезд: двухцветные стены, лифт, почтовые ящики. Искусственный свет — мерцающая лампа или окно на площадке.
+<strong>Важно:</strong> место должно быть узнаваемо «нашим», без клише вроде разбитых окон и кирпичей. Подъезд жилой — в нём живут люди.
+<strong>Что сдать:</strong> 15+ thumbnails, 1 keyframe 1920×1080, лист процесса.
+<strong>Срок:</strong> 3 дня.</p>
+</blockquote>
+<h3>Бриф №2 — «Остановка» (бонусный, экстерьер)</h3>
+<blockquote>
+<p><strong>От:</strong> геймдев-студия, мобильный хоррор-квест «Северный автобус»
+<strong>Контекст:</strong> Игрок ждёт последний автобус. Локация — автобусная остановка на трассе за городом, глубокая ночь, туман. По сюжету к остановке подходит «не тот» пассажир.
+<strong>Задача:</strong> keyframe экстерьера: остановка, дорога, лесополоса. Источники света: рекламный… то есть световой короб остановки и далёкие фары. Персонаж — маленькая фигура для масштаба (можно силуэт).
+<strong>Важно:</strong> нужны 2 варианта погоды (туман / после дождя, мокрый асфальт с отражениями) — арт-директор выберет. Мокрый асфальт = те же отражения, что ты учила в материалах.
+<strong>Что сдать:</strong> 10+ thumbnails, keyframe в 2 погодных версиях (можно один блокинг, разный свет).
+<strong>Срок:</strong> 2 вечера.</p>
+</blockquote>
+<h3>Бриф №3 — «Мастерская свинки» (бонусный, под твоего персонажа)</h3>
+<blockquote>
+<p><strong>От:</strong> инди-студия, игра в жанре «мрачно-мило» (референсы заказчика: Little Nightmares, Cult of the Lamb)
+<strong>Контекст:</strong> Главная героиня — девушка в шлеме-свинке (заказчик видел твою <code>киса2.jpg</code> и хочет «в этом духе»). Нужна её база: кухня-мастерская, где она точит тесаки и готовит что-то, о чём лучше не спрашивать.
+<strong>Задача:</strong> концепт интерьера + маленькая keyframe-версия с героиней внутри. Интерьер должен рассказывать о ней без слов: что за коллекция на стене? почему плитка как в ванной? откуда лягушачий брелок?
+<strong>Важно:</strong> это «концепт окружения» в чистом виде — нужны не только красивый кадр, но и ответы для 3D-моделлера: из чего сделана мебель, где что висит. Добавь выноски (callouts) 3–5 ключевых зон.
+<strong>Что сдать:</strong> 10+ thumbnails, 1 концепт интерьера с выносками, 1 keyframe с героиней.
+<strong>Срок:</strong> 3–4 вечера.</p>
+</blockquote>
+<hr>
+<h2>Чек-лист самопроверки</h2>
+<p>Пройди его после мини-проекта. Честно — это для тебя, а не для отчёта.</p>
+<p><strong>Пространство:</strong>
+- [ ] Я могу показать пальцем, где в моей работе горизонт, и все линии сходятся к точкам на нём.
+- [ ] Вертикали — вертикальные (проверь линейкой/ассистентом).
+- [ ] У комнаты есть потолок, а у окон и дверей — толщина стены.
+- [ ] Есть минимум 3 плана, и каждый — своей тоновой группой (проверка прищурком и ЧБ-слоем).</p>
+<p><strong>Свет:</strong>
+- [ ] В сцене один главный источник света, и я могу его назвать.
+- [ ] Тени падают в одну сторону — от источника.
+- [ ] Самое тёмное место — там, где предметы соприкасаются (окклюзия).
+- [ ] В тенях есть отскок цвета больших поверхностей (плитка → зелень, дерево → теплота).
+- [ ] Свет не плоский: одна сторона комнаты заметно темнее другой.</p>
+<p><strong>Материалы и история:</strong>
+- [ ] Плитка, металл и стекло отличаются бликами, а не только цветом.
+- [ ] Есть 3–5 деталей, которые рассказывают историю — и у каждой есть логика (откуда, почему здесь).
+- [ ] Ни одна деталь не спорит с фокусом.</p>
+<p><strong>Персонаж и процесс:</strong>
+- [ ] Персонаж проходит 5 проверок «наклейки» (урок 8).
+- [ ] Голова персонажа не «растёт» из линии перил или стыка стен.
+- [ ] 25+ thumbnails суммарно за модуль — есть.
+- [ ] Лист процесса собран.
+- [ ] Я остановилась по чек-листу завершения из урока 12, а не когда «надоело».</p>
+<p><strong>Сравнение:</strong>
+- [ ] Я положила рядом <code>14.jpg</code> и новый keyframe / старую <code>bath.jpg</code> и <code>bath_v2</code> — и вижу разницу собственными глазами.
+- [ ] Я записала в трекер, что было самым сложным.</p>
+<blockquote>
+<p>Если какой-то пункт не закрыт — это не провал, это карта: именно этот урок стоит перечитать и повторить упражнение на следующей неделе поверх новых модулей. Окружение — навык-марафон, он дозревает ещё пару месяцев после самого модуля.</p>
+</blockquote></div><div class="prevnext"><a class="prev" href="teoriya.html"><span class="lbl">← назад</span>Окружение · Теория</a><a class="next" href="resursy.html"><span class="lbl">вперёд →</span>Окружение · Ресурсы</a></div>
+</div>
+</main>
+</div>
+<script>window.PAGE_TASKS={"00_index": 4, "00_analiz": 0, "00_programmy": 0, "00_raspisanie": 0, "00_praktika_start": 13, "00_razminki": 15, "00_treker": 0, "00_resursy_obshie": 0, "00_glossary": 0, "01_index": 4, "01_teoriya": 0, "01_praktika": 36, "01_resursy": 0, "02_index": 6, "02_teoriya": 0, "02_praktika": 45, "02_resursy": 0, "03_index": 6, "03_teoriya": 0, "03_praktika": 43, "03_resursy": 0, "04_index": 5, "04_teoriya": 0, "04_praktika": 42, "04_resursy": 0, "05_index": 6, "05_teoriya": 0, "05_praktika": 61, "05_resursy": 0, "06_index": 4, "06_teoriya": 0, "06_praktika": 28, "06_resursy": 0, "07_index": 6, "07_teoriya": 0, "07_praktika": 79, "07_resursy": 0, "08_index": 6, "08_teoriya": 0, "08_praktika": 48, "08_resursy": 0, "09_index": 8, "09_teoriya": 0, "09_praktika": 87, "09_resursy": 0, "10_index": 7, "10_teoriya": 0, "10_praktika": 56, "10_resursy": 0, "11_index": 8, "11_teoriya": 0, "11_praktika": 59, "11_resursy": 0, "12_index": 7, "12_teoriya": 0, "12_praktika": 79, "12_resursy": 0};</script>
+<script>
+const LSKEY='kurs_progress_v1';
+function loadProg(){try{return JSON.parse(localStorage.getItem(LSKEY)||'{}')}catch(e){return{}}}
+function saveProg(p){localStorage.setItem(LSKEY,JSON.stringify(p))}
+function pageId(){return document.body.dataset.page}
+function initTasks(){
+  const pid=pageId(),prog=loadProg(),mine=prog[pid]||{};
+  document.querySelectorAll('li.task input[type=checkbox]').forEach(cb=>{
+    const id=cb.dataset.id;
+    if(mine[id]){cb.checked=true;cb.closest('li').classList.add('done')}
+    cb.addEventListener('change',()=>{
+      const p=loadProg();p[pid]=p[pid]||{};
+      if(cb.checked){p[pid][id]=1}else{delete p[pid][id]}
+      saveProg(p);
+      cb.closest('li').classList.toggle('done',cb.checked);
+      updateBars();
+    });
+  });
+  updateBars();
+}
+function updateBars(){
+  // прогресс текущей страницы
+  const boxes=[...document.querySelectorAll('li.task input[type=checkbox]')];
+  const pl=document.querySelector('.progressline');
+  if(pl&&boxes.length){
+    const done=boxes.filter(b=>b.checked).length;
+    pl.querySelector('i').style.width=(done/boxes.length*100)+'%';
+    pl.querySelector('.cnt').textContent=done+' / '+boxes.length;
+  }
+  // прогресс модулей в сайдбаре
+  const prog=loadProg();
+  const totals=window.PAGE_TASKS||{};
+  document.querySelectorAll('.mod').forEach(m=>{
+    const pages=(m.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=m.querySelector('.mod-bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+  // прогресс карточек на главной
+  document.querySelectorAll('.mcard').forEach(c=>{
+    const pages=(c.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=c.querySelector('.bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+}
+function toggleMod(el){el.closest('.mod').classList.toggle('open')}
+function burger(){
+  document.querySelector('.sidebar').classList.toggle('show');
+  document.querySelector('.overlay').classList.toggle('show');
+}
+document.addEventListener('DOMContentLoaded',initTasks);
+</script>
+</body>
+</html>

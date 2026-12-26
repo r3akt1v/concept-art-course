@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Перспектива — Теория — Курс концепт-арта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf5f8; --card:#ffffff; --ink:#3a2a33; --ink2:#8d6f7e;
+  --teal:#e0578a; --violet:#a75fc0; --line:#f3dce5; --soft:#fae9f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+/* сайдбар */
+.sidebar{width:290px;flex-shrink:0;background:var(--card);border-right:1px solid var(--line);
+  height:100vh;position:sticky;top:0;overflow-y:auto;padding:18px 14px}
+.sidebar h1{font-size:17px;margin:4px 8px 14px;line-height:1.3}
+.sidebar h1 small{display:block;font-size:12px;color:var(--ink2);font-weight:400}
+.mod{margin-bottom:4px}
+.mod-head{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;
+  cursor:pointer;user-select:none;font-weight:600;font-size:14px}
+.mod-head:hover{background:var(--soft)}
+.mod-num{width:26px;height:26px;flex-shrink:0;border-radius:8px;background:var(--soft);
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2)}
+.mod.open .mod-num{background:var(--teal);color:#fff}
+.mod-bar{height:4px;border-radius:2px;background:var(--soft);margin:3px 8px 6px 42px;overflow:hidden}
+.mod-bar i{display:block;height:100%;width:0%;background:var(--teal);border-radius:2px;transition:width .3s}
+.mod-links{display:none;padding:0 0 6px 42px}
+.mod.open .mod-links{display:block}
+.mod-links a{display:block;padding:4px 8px;font-size:13.5px;color:var(--ink2);border-radius:8px}
+.mod-links a:hover{color:var(--ink);background:var(--soft);text-decoration:none}
+.mod-links a.active{color:var(--violet);font-weight:600;background:#f5e6f8}
+.home-link{display:block;padding:7px 8px;margin-bottom:8px;font-weight:700;font-size:14px;border-radius:10px;color:var(--ink)}
+.home-link:hover{background:var(--soft);text-decoration:none}
+/* контент */
+.content{flex:1;min-width:0;padding:28px 20px 80px}
+.page{max-width:780px;margin:0 auto}
+.crumb{font-size:13px;color:var(--ink2);margin-bottom:10px}
+.crumb a{color:var(--ink2)}
+h1.pagetitle{font-size:28px;line-height:1.25;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 30px;
+  box-shadow:0 1px 4px rgba(60,50,30,.05)}
+/* типографика контента */
+.card h1{font-size:24px;margin:26px 0 12px;line-height:1.3}
+.card h2{font-size:20px;margin:30px 0 10px;line-height:1.35;padding-bottom:6px;border-bottom:2px solid var(--soft)}
+.card h3{font-size:17px;margin:22px 0 8px}
+.card h4{font-size:15px;margin:18px 0 6px}
+.card p{margin:10px 0}
+.card img{max-width:100%;height:auto;border-radius:12px;margin:8px 0;background:#fff}
+.card blockquote{margin:14px 0;padding:12px 16px;border-left:4px solid var(--teal);
+  background:#eef7f5;border-radius:0 12px 12px 0;color:#8a3a5c}
+.card blockquote p{margin:4px 0}
+.card code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px;
+  font-family:'JetBrains Mono',Consolas,monospace}
+.card pre{background:#2e2a35;color:#e8e4f0;padding:14px 16px;border-radius:12px;overflow-x:auto}
+.card pre code{background:none;color:inherit;padding:0}
+.card table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+.card table thead{display:table-header-group}
+.card table.tablefix{display:table}
+.card th,.card td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.card th{background:var(--soft);font-weight:600}
+.card tr:nth-child(even) td{background:#fdf8fa}
+.card hr{border:none;border-top:2px solid var(--soft);margin:26px 0}
+.card ul,.card ol{padding-left:24px}
+.card li{margin:5px 0}
+/* чекбоксы */
+li.task{list-style:none;margin-left:-20px}
+li.task input[type=checkbox]{appearance:none;width:19px;height:19px;border:2px solid #dfb8c9;
+  border-radius:6px;vertical-align:-4px;margin-right:9px;cursor:pointer;position:relative;background:#fff;transition:all .15s}
+li.task input[type=checkbox]:checked{background:var(--teal);border-color:var(--teal)}
+li.task input[type=checkbox]:checked::after{content:'';position:absolute;left:5px;top:1.5px;
+  width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+li.task.done{color:var(--ink2)}
+li.task.done .tasktext{text-decoration:line-through;text-decoration-color:#d0a4b8}
+.progressline{display:flex;align-items:center;gap:10px;margin:14px 0;padding:10px 14px;
+  background:var(--soft);border-radius:12px;font-size:13.5px;color:var(--ink2)}
+.progressline .cnt{white-space:nowrap;min-width:44px}
+.progressline .bar{flex:1;height:6px;border-radius:3px;background:#f0d8e2;overflow:hidden}
+.progressline .bar i{display:block;height:100%;background:var(--teal);width:0%;transition:width .3s}
+/* навигация пред/след */
+.prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.prevnext a{flex:1;max-width:48%;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;font-size:14px;color:var(--ink)}
+.prevnext a:hover{border-color:var(--teal);text-decoration:none}
+.prevnext .lbl{font-size:12px;color:var(--ink2);display:block}
+.prevnext a.next{text-align:right}
+/* главная */
+.hero{background:linear-gradient(135deg,#c05fc5 0%,#e0578a 55%,#f082a8 100%);border-radius:20px;color:#fff;
+  padding:34px 30px;margin-bottom:24px}
+.hero h1{margin:0 0 8px;font-size:27px}
+.hero p{margin:4px 0;opacity:.92;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stats span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:99px;font-size:13px}
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:8px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+  display:flex;flex-direction:column;gap:6px;transition:all .15s;color:var(--ink)}
+.mcard:hover{border-color:var(--teal);box-shadow:0 3px 12px rgba(224,87,138,.15);text-decoration:none;transform:translateY(-2px)}
+.mcard .num{font-size:12px;color:var(--violet);font-weight:700}
+.mcard .ttl{font-weight:700;font-size:15.5px;line-height:1.3}
+.mcard .dsc{font-size:13px;color:var(--ink2);flex:1}
+.mcard .wks{font-size:12px;color:var(--teal);font-weight:600}
+.mcard .bar{height:5px;border-radius:3px;background:var(--soft);overflow:hidden}
+.mcard .bar i{display:block;height:100%;width:0%;background:var(--teal)}
+/* работы Шу в разборе */
+.workrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px}
+.worklink{display:block;flex:1 1 200px;max-width:340px}
+.workimg{width:100%;border-radius:12px;border:1px solid var(--line);display:block;
+  transition:transform .15s, box-shadow .15s}
+.worklink:hover .workimg{transform:scale(1.015);box-shadow:0 4px 14px rgba(60,50,30,.14)}
+/* гамбургер */
+.burger{display:none;position:fixed;top:12px;left:12px;z-index:60;width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;line-height:1;padding:9px}
+.overlay{display:none}
+@media (max-width:900px){
+  .burger{display:block}
+  .sidebar{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);transition:transform .25s;width:300px}
+  .sidebar.show{transform:none}
+  .overlay.show{display:block;position:fixed;inset:0;background:rgba(40,35,50,.35);z-index:40}
+  .content{padding:66px 14px 60px}
+  .card{padding:20px 18px}
+  h1.pagetitle{font-size:23px}
+  .card h1{font-size:21px}
+}
+@media print{.sidebar,.burger,.prevnext,.progressline{display:none}.content{padding:0}}
+</style>
+</head>
+<body data-page="02_teoriya">
+<button class="burger" onclick="burger()" aria-label="меню">☰</button>
+<div class="overlay" onclick="burger()"></div>
+<div class="layout">
+<nav class="sidebar">
+  <h1>Курс концепт-арта<small>от нуля до портфолио · 26 недель</small></h1>
+  <a class="home-link" href="../index.html">⌂ Главная</a>
+<div class="mod" data-pages="00_index 00_analiz 00_programmy 00_raspisanie 00_praktika_start 00_razminki 00_treker 00_resursy_obshie 00_glossary"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">00</span><span>Старт</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../00/index.html">★ Обзор</a><a href="../00/analiz.html">Разбор твоих работ</a><a href="../00/programmy.html">Программы</a><a href="../00/raspisanie.html">Расписание</a><a href="../00/praktika_start.html">Практика старта</a><a href="../00/razminki.html">Разминки</a><a href="../00/treker.html">Трекер прогресса</a><a href="../00/resursy_obshie.html">Ресурсы общие</a><a href="../00/glossary.html">Словарик</a></div></div>
+<div class="mod" data-pages="01_index 01_teoriya 01_praktika 01_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">01</span><span>Конструкция и формы</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../01/index.html">★ Обзор</a><a href="../01/teoriya.html">Теория</a><a href="../01/praktika.html">Практика</a><a href="../01/resursy.html">Ресурсы</a></div></div>
+<div class="mod open" data-pages="02_index 02_teoriya 02_praktika 02_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">02</span><span>Перспектива</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="index.html">★ Обзор</a><a class="active" href="teoriya.html">Теория</a><a href="praktika.html">Практика</a><a href="resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="03_index 03_teoriya 03_praktika 03_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">03</span><span>Тон и свет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../03/index.html">★ Обзор</a><a href="../03/teoriya.html">Теория</a><a href="../03/praktika.html">Практика</a><a href="../03/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="04_index 04_teoriya 04_praktika 04_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">04</span><span>Цвет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../04/index.html">★ Обзор</a><a href="../04/teoriya.html">Теория</a><a href="../04/praktika.html">Практика</a><a href="../04/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="05_index 05_teoriya 05_praktika 05_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">05</span><span>Анатомия и фигура</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../05/index.html">★ Обзор</a><a href="../05/teoriya.html">Теория</a><a href="../05/praktika.html">Практика</a><a href="../05/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="06_index 06_teoriya 06_praktika 06_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">06</span><span>Композиция</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../06/index.html">★ Обзор</a><a href="../06/teoriya.html">Теория</a><a href="../06/praktika.html">Практика</a><a href="../06/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="07_index 07_teoriya 07_praktika 07_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">07</span><span>Дизайн персонажей</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../07/index.html">★ Обзор</a><a href="../07/teoriya.html">Теория</a><a href="../07/praktika.html">Практика</a><a href="../07/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="08_index 08_teoriya 08_praktika 08_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">08</span><span>Пропсы и оружие</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../08/index.html">★ Обзор</a><a href="../08/teoriya.html">Теория</a><a href="../08/praktika.html">Практика</a><a href="../08/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="09_index 09_teoriya 09_praktika 09_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">09</span><span>Окружение</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../09/index.html">★ Обзор</a><a href="../09/teoriya.html">Теория</a><a href="../09/praktika.html">Практика</a><a href="../09/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="10_index 10_teoriya 10_praktika 10_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">10</span><span>Существа</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../10/index.html">★ Обзор</a><a href="../10/teoriya.html">Теория</a><a href="../10/praktika.html">Практика</a><a href="../10/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="11_index 11_teoriya 11_praktika 11_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">11</span><span>Пайплайн и инструменты</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../11/index.html">★ Обзор</a><a href="../11/teoriya.html">Теория</a><a href="../11/praktika.html">Практика</a><a href="../11/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="12_index 12_teoriya 12_praktika 12_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">12</span><span>Портфолио и финальный проект</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../12/index.html">★ Обзор</a><a href="../12/teoriya.html">Теория</a><a href="../12/praktika.html">Практика</a><a href="../12/resursy.html">Ресурсы</a></div></div>
+</nav>
+<main class="content">
+<div class="page">
+<div class="crumb"><a href="../index.html">Главная</a> · Перспектива · недели 3–4</div><h1 class="pagetitle">Перспектива — Теория</h1><div class="card"><h1>Модуль 02. Перспектива — теория</h1>
+<blockquote>
+<p>Один урок = один день. Прочитала — сразу рисуй в <a href="praktika.html">практика.md</a>. Перспектива пугает многих, но по сути это одна идея, повторённая в разных вариациях: <strong>параллельные линии, уходящие от тебя, сходятся в точке на линии горизонта</strong>. Всё остальное — следствия. Смотри на схемы в <code>img/</code> — они построены честной проекцией, можешь проверять линейкой прямо на экране.</p>
+</blockquote>
+<hr>
+<h2>Урок 1. Линия горизонта и точки схода</h2>
+<h3>Главная линия в твоей картинке</h3>
+<p>Встань и посмотри вдаль. Где-то там земля встречается с небом — это горизонт. А теперь фокус, который меняет всё: <strong>линия горизонта в рисунке находится ровно на уровне глаз зрителя</strong>. Не «где-то вверху», не «где красиво» — а точно там, где глаза того, кто смотрит на сцену.</p>
+<ul>
+<li>Зритель стоит — горизонт на высоте его глаз (~160–170 см от пола).</li>
+<li>Зритель сидит на корточках — горизонт низко.</li>
+<li>Зритель — птица над городом — горизонт вообще может быть за пределами кадра сверху, а то и внизу, если смотрим вниз.</li>
+</ul>
+<p>Внутри помещения работает то же правило: проведи мысленно линию от своих глаз параллельно полу — она упрётся в стену. Вот там и проходит горизонт. В твоей <code>14.jpg</code> мы смотрим на девушку чуть сверху и стоя — значит, горизонт проходит выше её головы, примерно на уровне верха двери. Когда будешь переделывать — сама решишь, где он, и это решение изменит настроение сцены.</p>
+<h3>Точка схода</h3>
+<p>Вторая идея: <strong>параллельные линии, уходящие в глубину, на рисунке сходятся в одной точке</strong>. Эта точка называется точка схода (vanishing point, сокращённо VP). Классический пример — рельсы: они параллельны, но у горизонта «встречаются».</p>
+<p>Почему так? Представь лучи света от объектов к твоему глазу как конус. Чем дальше объект, тем уже угол, под которым ты его видишь, — поэтому вещи «сжимаются» с расстоянием, а сжатие всегда идёт в одну и ту же точку для данного направления линий.</p>
+<p>Важные следствия:
+1. <strong>Точка схода всегда лежит на горизонте</strong> — если линии горизонтальны в реальности (края ступеней, подоконники, крыши).
+2. У каждого семейства параллельных линий — <strong>своя</strong> точка схода. У рельсов одна, у перпендикулярной им дороги — другая.
+3. Линии, параллельные картинной плоскости (экрану), вообще не сходятся — они остаются горизонтальными или вертикальными. Поэтому передняя кромка ступени — горизонтальна, а её боковые рёбра — уходят в точку схода.</p>
+<p><img alt="" src="img/gorizont_vp.svg"></p>
+<h3>Самое полезное следствие для тебя</h3>
+<p>Ты рисуешь людей. Запомни раз и навсегда: <strong>у всех стоящих на одной плоскости людей одинакового роста глаза оказываются на линии горизонта</strong> — на любом расстоянии! Хочешь посадить персонажа в сцену — найди горизонт, и ты сразу знаешь, где у него голова и какого он размера. Мы вернёмся к этому в уроке 9.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Ставить горизонт «на глаз» не задумываясь — а потом мебель в комнате живёт каждая в своём пространстве.</li>
+<li>Думать, что горизонт всегда в кадре. Часто он далеко за холстом — и это нормально, точки схода тоже обычно за холстом.</li>
+<li>Рисовать глаза персонажей на разной высоте в одной сцене — люди «тонут» и «взлетают».</li>
+</ul>
+<hr>
+<h2>Урок 2. Перспектива с одной точкой схода</h2>
+<p>Когда объект повёрнут к тебе одной гранью «в лоб», все его линии глубины сходятся в <strong>одну</strong> точку, а фронтальная грань рисуется без искажений — просто квадрат или прямоугольник. Это перспектива с одной точкой схода (one-point perspective).</p>
+<p><img alt="" src="img/kub_1tochka.svg"></p>
+<p>Строится так:
+1. Проведи линию горизонта, отметь VP.
+2. Нарисуй фронтальную грань — обычный прямоугольник.
+3. Соедини все его углы с VP лёгкими линиями.
+4. Отрежь на этих линиях глубину — задняя грань будет <strong>уменьшенной копией</strong> передней, сжатой к VP.</p>
+<p>Проверка правильности: задняя грань обязана быть подобна передней (та же форма, меньше масштаб). Если она перекошена — где-то линия не дошла до VP.</p>
+<h3>Где в жизни 1-точечная</h3>
+<ul>
+<li>Коридоры, комнаты, переходы, туннели метро.</li>
+<li>Улица, уходящая прямо от тебя (почти все кадры «дороги вдаль» в кино).</li>
+<li>Ж/д пути и платформы — вспомни сцены на станциях в «Твоём имени» или «5 сантиметрах в секунду»: мангаки и фонщики обожают 1-точечную за простоту и глубину.</li>
+</ul>
+<p>В концепт-арте 1-точечная — рабочая лошадка для интерьеров. Твой подъезд в <code>14.jpg</code> по сути и есть 1-точечная сцена: мы смотрим прямо на стену с дверью, лестница спускается к нам. Вся геометрия там должна была сходиться в одну точку.</p>
+<h3>В Krita и CSP</h3>
+<p>Даже если не пользуешься помощниками (урок 11), делай так: горизонт и VP — <strong>на отдельном слое</strong> контрастным цветом. Не бойся выносить линии за край холста: холст можно временно расширить (Image → Resize Canvas) или просто принять, что VP за кадром — тогда прикинь её положение по направлению двух линий.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Задняя грань не подобна передней (нарисована «на глаз»).</li>
+<li>Рёбра глубины сходятся в <em>разные</em> точки — куб «плывёт».</li>
+<li>Строить в 1-точечной объект, который на самом деле повёрнут углом — тогда нужны две точки (урок 3).</li>
+</ul>
+<hr>
+<h2>Урок 3. Перспектива с двумя точками схода</h2>
+<p>Стоит повернуть коробку углом — и ты видишь уже две грани. Появляются два семейства горизонтальных линий: одни уходят влево-вглубь, другие вправо-вглубь. У каждого семейства своя точка схода: <strong>VP1 и VP2, обе на одном горизонте</strong>. Вертикали при этом остаются вертикальными.</p>
+<p><img alt="" src="img/kub_2tochki.svg"></p>
+<p>Порядок построения коробки:
+1. Горизонт, две точки VP1 и VP2 (чем они дальше друг от друга, тем спокойнее картинка; близкие VP дают сильное, «широкоугольное» искажение).
+2. Нарисуй ближнее вертикальное ребро — это единственная линия, которую ты выбираешь свободно.
+3. Из его вершины и основания проведи линии к <strong>обеим</strong> точкам схода.
+4. Отметь на них боковые вертикальные рёбра (высоту переноси вертикально).
+5. Дострой дальние рёбра — они пойдут к противоположным точкам схода. Проверь: верхние задние линии должны сойтись в одной точке — дальнем верхнем углу.</p>
+<h3>На что обратить внимание</h3>
+<ul>
+<li><strong>Точки схода почти всегда за пределами холста.</strong> Это нормально! В индустрии крепят линейки на стол вокруг бумаги. В цифре — либо помощники (урок 11), либо привычка «чувствовать» направление.</li>
+<li>Верхняя грань видна только если объект <strong>ниже</strong> горизонта. Выше горизонта — видишь низ (потолки, карнизы). Объект, пересекающий горизонт, почти не показывает ни верх, ни низ у линии глаз.</li>
+<li>Чем ближе объект к краю кадра при сильном ракурсе, тем больше искажение. Для спокойных сцен VP ставь далеко.</li>
+</ul>
+<h3>Из индустрии</h3>
+<p>Посмотри концепты городов для игр вроде Zenless Zone Zero или улицы в «Аркейне»: большинство архитектурных скетчей — чистая 2-точечная, потому что улица и здания почти всегда повернуты к зрителю углом. Feng Zhu в своих уроках (канал FZDSCHOOL) строит машины и здания именно так: сначала ближнее ребро, потом «сетка к двум точкам».</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Вертикали заваливаются (в 2-точечной они вертикальны! сходятся только горизонтальные направления).</li>
+<li>Левая линия идёт к правой точке схода и наоборот — куб «выворачивается».</li>
+<li>Близко поставленные VP дают «рыбий глаз» там, где не нужно.</li>
+</ul>
+<hr>
+<h2>Урок 4. Три точки схода и ракурс</h2>
+<p>Вертикали в реальности тоже параллельны друг другу — а значит, если камера наклонена (смотрим вверх на небоскрёб или вниз с крыши), они тоже начинают сходиться — в <strong>третьей точке схода VP3</strong>, которая лежит не на горизонте, а далеко над или под ним.</p>
+<p><img alt="" src="img/kub_3tochki.svg"></p>
+<ul>
+<li>Смотришь <strong>вниз</strong> (вид с высоты птичьего полёта, bird's eye view) — вертикали сходятся в точке <strong>внизу</strong>.</li>
+<li>Смотришь <strong>вверх</strong> (вид снизу, worm's eye view) — вертикали сходятся в точке <strong>вверху</strong>.</li>
+</ul>
+<p>Важная оговорка: в спокойных сценах VP3 находится так далеко, что вертикали почти параллельны — и вполне можно рисовать их вертикальными. 3-точечная нужна для <strong>драматичных ракурсов</strong>: падающий персонаж, вид с крыши, гигантское существо над героиней. Вспомни свой скетч <code>76867uhhhg.psd</code> — девушка вверх ногами: там как раз просится 3-точечная, чтобы зритель почувствовал полёт.</p>
+<h3>Ракурс и масштаб искажения</h3>
+<p>Чем ближе VP3 к сцене, тем сильнее «заваливание» — эффект широкоугольного объектива. В аниме и комиксах это любимый приём для экшена. Но в концепте окружения чаще нужна сдержанность: сильный ракурс применяй осознанно, когда нужен драматизм.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Использовать 3-точечную «потому что круто» в спокойной сцене — всё выглядит падающим.</li>
+<li>Вертикали сходятся вверх, хотя камера смотрит вниз (и наоборот).</li>
+</ul>
+<hr>
+<h2>Урок 5. Деление плоскостей и повторение в глубину</h2>
+<p>Вот умение, которое отличает «примерно похоже» от «построено». Две задачи: <strong>разделить</strong> плоскость на равные части и <strong>повторить</strong> объект через равные промежутки в глубину.</p>
+<h3>Деление пополам: диагонали</h3>
+<p>У любого прямоугольника — даже сплющенного перспективой — диагонали пересекаются в центре. Это верно и в перспективе! Значит:
+1. Проведи обе диагонали плоскости (стены, пола, плитки).
+2. Точка пересечения — <strong>точный центр</strong> этой плоскости в перспективе.
+3. Через центр проведи линию к точке схода (если делишь по глубине) или параллельно кромкам (если поперёк) — плоскость разделена на равные половины.</p>
+<p>Нужно больше частей — дели половины тем же способом: 2 → 4 → 8. Так размечают плитку на стене, доски пола, кессоны потолка.</p>
+<h3>Повторение в глубину: метод диагонали</h3>
+<p>Задача из жизни: балясины лестницы, окна фасада, фонари вдоль улицы. Первые два объекта ты ставишь сама, а дальше работает геометрия:</p>
+<ol>
+<li>Поставь первый и второй столб одинаковой высоты (верхи и основания — на линиях, сходящихся к VP).</li>
+<li>Проведи диагональ от <strong>верха первого</strong> через <strong>середину второго</strong> до линии оснований.</li>
+<li>Где она упёрлась — там основание <strong>третьего</strong> столба. Дальше — по цепочке.</li>
+</ol>
+<p><img alt="" src="img/delenie.svg"></p>
+<h3>Почему это критично для тебя</h3>
+<p>В <code>bath.jpg</code> зелёная плитка нарисована ровной сеткой, как будто стена параллельна экрану — но ванная снята под углом, и плитка должна была сходиться и сжиматься. Теперь ты знаешь оба инструмента: наметить первый ряд плитки в перспективе и «размножить» его диагоналями. В модуле 09 будет переделка ванной — а пока запомни приём.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Расставлять повторяющиеся объекты с одинаковыми экранными промежутками — в перспективе промежутки обязаны сжиматься.</li>
+<li>Делить «на глаз» — ошибка копится с каждым шагом, и восьмое окно уже не попадает в ритм.</li>
+</ul>
+<hr>
+<h2>Урок 6. Эллипсы в перспективе</h2>
+<p>Круг в перспективе — это эллипс. Ты уже умеешь рисовать цилиндры из модуля 01; теперь добавим точности.</p>
+<h3>Правило раскрытия</h3>
+<p><strong>Чем ближе круг к уровню глаз (к горизонту), тем уже его эллипс; на самом горизонте он сжимается в полосу-линию.</strong> Чем дальше от горизонта вверх или вниз — тем шире раскрытие. Поэтому у цилиндра, стоящего ниже уровня глаз, нижний эллипс раскрыт чуть шире верхнего — он дальше от горизонта.</p>
+<p>И второе правило, которое забывают чаще всего: <strong>круги выше горизонта мы видим снизу, круги ниже горизонта — сверху</strong>. Открытая банка на столе ниже глаз — видно внутренность. Лампа под потолком выше глаз — видно низ плафона, но не внутренность сверху.</p>
+<p><img alt="" src="img/ellipsy_persp.svg"></p>
+<h3>Круг живёт в квадрате</h3>
+<p>Самый надёжный способ нарисовать круг в перспективе — сначала построить <strong>квадрат</strong> в перспективе (плитку пола, крышку люка), а потом вписать в него эллипс: он касается середин сторон. Малая ось эллипса (его «сплюснутое» направление) для горизонтальных кругов вертикальна, а для колес/глазков на наклонных поверхностях совпадает с осью вращения.</p>
+<h3>Где пригодится</h3>
+<p>Кружки, тарелки, умывальник в ванной (привет, <code>bath.jpg</code>), глазок в двери подъезда, канализационные люки, колёса, стаканы — всё рукотворное круглое. В аниме-стиле это ещё и причёски-бублики, зрачки в ракурсе, браслеты.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Одинаковое раскрытие у всех эллипсов в сцене.</li>
+<li>Эллипс-«лимон» с заострёнными концами (эллипс всегда округлый!).</li>
+<li>Верхний и нижний эллипсы цилиндра смотрят в разные стороны.</li>
+</ul>
+<hr>
+<h2>Урок 7. Интерьер: комната в перспективе с одной точкой</h2>
+<p>Собираем всё вместе. Построение комнаты — базовое упражнение всех школ концепт-арта, потому что интерьер = коробка, внутри которой ты живёшь. Порядок:</p>
+<ol>
+<li><strong>Горизонт и VP.</strong> Реши, где зритель: сидит/стоит. Отметь VP на горизонте — чуть в стороне от центра интереснее.</li>
+<li><strong>Задняя стена</strong> — просто прямоугольник (она параллельна нам, искажений нет). Горизонт должен пересекать её на осмысленной высоте (примерно 1,5–1,7 «метра» от пола в масштабах сцены).</li>
+<li>Из углов задней стены проведи линии через VP к зрителю — это <strong>рёбра комнаты</strong>: стыки пола/потолка со стенами. Обрежь их краем кадра.</li>
+<li><strong>Пол:</strong> наметь первую линию плитки и равные деления на передней кромке; каждую проведи к VP. Поперечные ряды плитки — либо диагоналями (урок 5), либо «чем дальше, тем теснее».</li>
+<li><strong>Мебель — коробками.</strong> Кровать, стол, шкаф — это коробки на полу. Их линии глубины идут в ту же VP! Исключение — мебель, повёрнутая углом к стенам: у неё своя вторая точка схода (ты уже знаешь 2-точечную).</li>
+</ol>
+<p><img alt="" src="img/komnata.svg"></p>
+<h3>Трюки интерьерщиков</h3>
+<ul>
+<li>Окно на боковой стене — тот же прямоугольник, но его горизонтальные рёбра идут к VP. Нарисуй раму, и стена сразу «включится».</li>
+<li>Дверь на задней стене — просто прямоугольник. А вот дверь на боковой стене — уже в перспективе.</li>
+<li>Плинтуса и карнизы — дармовые линии-проверки: они должны идеально идти к VP. Кривой плинтус выдаст любую ошибку.</li>
+</ul>
+<h3>Из индустрии</h3>
+<p>Макото Синкай («Твоё имя», «Сузумэ») строит комнаты так, что зритель чувствует себя внутри: низкий горизонт (зритель сидит), тёплый свет из окна. Фоны в его фильмах — предметное доказательство, что даже «банальная» 1-точечная сцена может быть прекрасной, если в ней правильный свет (модуль 03!).</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Мебель не в той перспективе, что комната (стол плывёт).</li>
+<li>Вертикальные линии стен заваливаются — в 1-точечной вертикали вертикальны.</li>
+<li>Горизонт забыли — и глазами зрителя оказался «великан» или «муравей» случайно.</li>
+</ul>
+<hr>
+<h2>Урок 8. Лестница и перила</h2>
+<p>Главный урок модуля — потому что твоя <code>14.jpg</code> стоит именно на этом. Лестница страшна только до тех пор, пока ты не разложила её на правила. Их три.</p>
+<h3>Правило 1. Ступени — это коробки, их глубина идёт в VP</h3>
+<p>Каждая ступень — прямоугольный брусок: горизонтальная проступь (tread — то, на что наступают) и вертикальный подступенок (riser). Передние кромки проступей — горизонтальны (если лестница прямая и мы смотрим ей в лоб), а боковые рёбра всех проступей — сходятся в одну точку VP на горизонте. Всё как у комнаты.</p>
+<p>Проще всего строить так: наметь первую (ближнюю) ступень как коробку, потом линиями к VP построй «туннель» лестницы, и разметь остальные ступени внутри него — помня, что с расстоянием они сжимаются. Высота ступеней тоже сжимается в перспективе!</p>
+<h3>Правило 2. Балясины вертикальны</h3>
+<p>Стойки перил в реальности вертикальны — значит, в рисунке (при ровной камере) они тоже вертикальны. Они не «сползают» вбок, не заваливаются. Меняется только их масштаб и расстояние между ними — редеют в глубину по законам урока 5. В <code>14.jpg</code> как раз это и плывёт: балясины нарисованы под разными углами, поэтому перила выглядят сломанными.</p>
+<h3>Правило 3. Поручень — наклонная линия, и у неё СВОЯ точка схода</h3>
+<p>Вот знание, которое пропускают даже опытные: наклонные линии (скат крыши, пандус, поручень) сходятся не в VP на горизонте, а в своей точке — на вертикали, проходящей через VP, выше или ниже горизонта. Лестница уходит вверх и вглубь — поручень сходится в точке <strong>над</strong> VP. Поэтому поручень <strong>не параллелен</strong> линиям пола — и не должен быть!</p>
+<p>Практический способ: построй вертикальные балясины нужной высоты (0,9–1 м над ступенью) у нескольких ступеней и просто соедини их верхушки — поручень сам ляжет правильно, автоматически указывая в свою невидимую точку схода.</p>
+<p><img alt="" src="img/lestnitsa.svg"></p>
+<h3>Разбор 14.jpg — что чинить</h3>
+<ul>
+<li>Ступени: ширина и высота прыгают, боковые рёбра не сходятся → построить «туннель» лестницы к одной VP.</li>
+<li>Перила справа: угол поручня меняется посреди пролёта, балясины наклонены кто куда → вертикальные балясины + поручень через их верхушки.</li>
+<li>Левая часть (второй марш) живёт в другой перспективе → у подъезда одна сцена — один горизонт.</li>
+</ul>
+<p>Хорошая новость: персонаж, цвет и настроение у тебя уже есть. Чинить — только геометрию.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Рисовать ступени лесенкой «в профиль» там, где камера смотрит не в профиль.</li>
+<li>Балясины перпендикулярно поручню (а не вертикально!) — классика. В реальности они вертикальны.</li>
+<li>Одинаковая высота ступеней на экране — должна сжиматься с расстоянием.</li>
+</ul>
+<hr>
+<h2>Урок 9. Фигура и предметы в пространстве. Сокращение</h2>
+<h3>Один горизонт для всех</h3>
+<p>Возвращаемся к правилу из урока 1 и усиливаем: вписывая персонажа в сцену, сначала найди горизонт. Глаза стоящего взрослого — на горизонте, всегда (если он того же роста, что зритель). Ребёнок ниже — голова под горизонтом; великан — выше. Дальше — масштаб: чем дальше фигура, тем меньше, причём ноги стоят на «своей» линии пола в перспективе.</p>
+<p>Практический приём: проведи линию от ног одной фигуры к ногам другой — она должна идти к точке схода направления, в котором они разнесены. Звучит страшно, на деле — просто проверь, что дальняя фигура не «проваливается» под пол и не «летит».</p>
+<p><img alt="" src="img/figura_v_perspektive.svg"></p>
+<h3>Ракурсное сокращение (foreshortening)</h3>
+<p>Когда конечность или предмет направлены на зрителя, их длина «уходит в глубину» и на рисунке они становятся короче — вплоть до того, что рука, направленная в камеру, почти исчезает за кистью. Это и есть сокращение. Здесь тебя выручают цилиндры из модуля 01: рука — цилиндры, а цилиндр, смотрящий на зрителя, превращается в <strong>кольца-эллипсы</strong>, перекрывающие друг друга.</p>
+<p>Алгоритм: сначала эллипс сечения (куда смотрит цилиндр?) → потом короткий отрезок цилиндра → перекрытие следующего сустава. Не «удлиняй» конечность по привычке — вспомни <code>3.jpg</code>: бедро, идущее на зрителя, должно стать короче и перекрыть само себя, а сейчас оно нарисовано в полную длину, из-за чего фигура повисла.</p>
+<p>Подробно сокращение разберём в модуле 05 (анатомия), но наблюдать и строить эллипсы начни уже сейчас.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Персонаж «фотошоплен» поверх фона: горизонт сцены и глаза/ноги персонажа не согласованы.</li>
+<li>Стопы висят над полом или тонут в нём — нет точки контакта.</li>
+<li>Рука к зрителю нарисована длинной — зритель чувствует неправильность, даже не понимая почему.</li>
+</ul>
+<hr>
+<h2>Урок 10. Атмосферная перспектива</h2>
+<p>Линейная перспектива — не единственный способ показать глубину. Воздух сам по себе работает: между тобой и дальним объектом больше воздуха, пыли и влаги. Поэтому с расстоянием объекты:</p>
+<ol>
+<li><strong>Светлеют</strong> (тёмное уходит к цвету воздуха).</li>
+<li><strong>Теряют контраст</strong> (свет и тень сближаются).</li>
+<li><strong>Сереют или холоднеют</strong> — в горах синееют, в городе сереют; в интерьере уходят в цвет воздуха комнаты.</li>
+<li><strong>Теряют детали</strong> — остаётся только силуэт.</li>
+</ol>
+<p>Это атмосферная (воздушная) перспектива (atmospheric/aerial perspective). Её знали ещё до открытия линейной: средневековые миниатюры голубели вдаль задолго до Брунеллески.</p>
+<p><img alt="" src="img/atmosfernaya.svg"></p>
+<h3>Зачем тебе, если ты рисуешь подъезды и ванные</h3>
+<p>Атмосфера работает не только в горах! Длинный коридор подъезда, лестничный пролёт вверх, запотевшая ванная — там 5–10 метров вместо километров, но эффект тот же: дальняя часть коридора светлее и нечётче. В <code>bath.jpg</code> пар над водой — готовая атмосферная перспектива: всё за паром должно терять контраст и резкость. Именно этот приём делает «воздух» в кадрах аниме — посмотри любой уличный кадр Синкая: три-четыре тональных слоя, и город глубокий.</p>
+<h3>Приём: слои</h3>
+<p>Простой рабочий метод: раздели сцену на 3–4 слоя глубины (передний план, средний, дальний, самый дальний) и каждому задай свой «потолок тонов»: на переднем — полный контраст от чёрного до белого, на среднем — уже диапазон поуже, вдали — только светло-серые. Подробно про тоны — следующий модуль, он прямо продолжит эту мысль.</p>
+<h3>Типичные ошибки</h3>
+<ul>
+<li>Одинаковый контраст на всех планах — сцена «картонная», плоская.</li>
+<li>Чёрные линии-контуры вдали: дальние объекты не имеют контурной линии, у них только пятно-силуэт.</li>
+</ul>
+<hr>
+<h2>Урок 11. Перспективные помощники: Krita и Clip Studio Paint</h2>
+<p>Рука со временем сама начинает чувствовать сходимость, но профессионалы не брезгуют инструментами — в индустрии никто не строит сложные интерьеры «на глаз». У тебя установлены две программы, и в обеих есть помощники.</p>
+<h3>Krita 5.3: Assistant Tool (помощник рисования)</h3>
+<ol>
+<li>Возьми инструмент <strong>Assistant Tool</strong> (иконка линейки на панели инструментов; если не видна — Settings → Toolbars).</li>
+<li>В панели Tool Options выбери тип помощника:
+   - <strong>Parallel Ruler (параллельная линейка)</strong> — линии, параллельные заданной: ставь дважды по двум точкам. Удобно для штриховки параллельными линиями и ровных рёбер.
+   - <strong>Vanishing Point (точка схода)</strong> — кликни там, где твоя VP: все линии, которые ты ведёшь кистью, будут магнитить к этой точке.
+   - <strong>Perspective (перспектива)</strong> — сетка 1/2-точечной: ставится четырьмя точками — две по горизонту, формируя «экран».
+   - В 5.3 есть и «2-point perspective» с ручками — можно ограничить область действия.</li>
+<li>Настроив помощника, вернись к кисти и включи привязку: на панели инструментов кисти иконка «помощники» (галочка Snap в Tool Options кисти / Assistants). Ведёшь линию — она сама идёт к VP.</li>
+<li>Помощники живут на холсте поверх слоёв, их можно передвигать за ручки, прятать (View → Show Painting Assistants) и сохранять в файл.</li>
+</ol>
+<p>Практический совет: строй сцену сначала «жёстко» помощниками (архитектура), а потом рисуй детали свободно от руки — так картинка не станет стерильной.</p>
+<h3>Clip Studio Paint 5: Perspective Ruler (перспективная линейка) — пошагово</h3>
+<ol>
+<li>Меню <strong>Layer → Ruler/Frame → Create Perspective Ruler…</strong> — выбери тип: 1, 2 или 3 точки. Создастся линейка (на новом слое или на текущем — зависит от галочки).</li>
+<li>После создания включится инструмент <strong>Object</strong> (стрелка): тяни за ромбики-ручки — <strong>уровень глаз (eye level)</strong> это и есть твой горизонт; кружки — точки схода. Расставь их по сцене. Чтобы линия глаз была строго горизонтальна: правый клик по ней → Horizontalize eye level или тяни с Shift.</li>
+<li>Теперь возьми перо/кисть и рисуй — линии сами идут к точкам схода. Если не идут — проверь, что линейка активна на нужном слое или включи в Tool Property опцию «действовать на всех слоях».</li>
+<li>Линейку можно временно отключать иконкой-глазком у специальной линейки в списке слоёв, а сам слой с линейкой — прятать.</li>
+<li>Профи-приём: линейку можно подогнать под уже нарисованный набросок — инструмент <strong>Figure → Create ruler → Perspective ruler</strong>, режим Add vanishing point: проводи направляющие прямо поверх двух линий наброска, и CSP сам найдёт точку схода. Так вытаскивают перспективу из фотографий.</li>
+</ol>
+<p>Подробные официальные уроки — в <a href="resursy.html">ресурсы.md</a>.</p>
+<h3>Важно: инструмент ≠ навык</h3>
+<p>Помощники строят линии, но не понимание. Поэтому порядок в этом модуле такой: сначала руками и головой, потом с помощниками. В работе мини-проекта требование: построй лестницу руками, а проверь и уточни — линейкой.</p>
+<hr>
+<h2>Типичные ошибки модуля (шпаргалка)</h2>
+<table>
+<thead>
+<tr>
+<th>Ошибка</th>
+<th>Признак</th>
+<th>Лечение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Нет горизонта</td>
+<td>каждый объект в своём пространстве</td>
+<td>первым делом — линия горизонта на отдельном слое</td>
+</tr>
+<tr>
+<td>Разные VP у одного объекта</td>
+<td>куб «плывёт», стены «спорят»</td>
+<td>продлить линии — должны сойтись в одну точку</td>
+</tr>
+<tr>
+<td>Вертикали завалены в 1/2-точечной</td>
+<td>дома «падают»</td>
+<td>вертикали вертикальны; сходятся только в 3-точечной</td>
+</tr>
+<tr>
+<td>Одинаковые промежутки в глубину</td>
+<td>плитка/столбы «линейкой по экрану»</td>
+<td>деление диагоналями, урок 5</td>
+</tr>
+<tr>
+<td>Эллипсы одного раскрытия</td>
+<td>все круги «одинаковые монетки»</td>
+<td>смотри на высоту круга относительно горизонта</td>
+</tr>
+<tr>
+<td>Балясины перпендикулярно поручню</td>
+<td>«сломанные» перила</td>
+<td>балясины вертикальны; поручень — по их верхушкам</td>
+</tr>
+<tr>
+<td>Поручень параллелен земле/ступеням на экране</td>
+<td>лестница плоская</td>
+<td>у поручня своя точка схода над горизонтом</td>
+</tr>
+<tr>
+<td>Глаза людей не на горизонте</td>
+<td>фигуры тонут/летят</td>
+<td>глаза всех стоящих — на линии горизонта</td>
+</tr>
+<tr>
+<td>Рука к зрителю длинная</td>
+<td>неестественная поза</td>
+<td>сокращение: эллипсы сечений, перекрытия</td>
+</tr>
+<tr>
+<td>Чёрный контур вдали</td>
+<td>плоская «картонная» глубина</td>
+<td>атмосферная перспектива: тональные слои</td>
+</tr>
+<tr>
+<td>Зависание на помощниках</td>
+<td>стерильная «линейная» картинка</td>
+<td>помощники для каркаса, детали — от руки</td>
+</tr>
+</tbody>
+</table></div><div class="prevnext"><a class="prev" href="index.html"><span class="lbl">← назад</span>Перспектива · Обзор</a><a class="next" href="praktika.html"><span class="lbl">вперёд →</span>Перспектива · Практика</a></div>
+</div>
+</main>
+</div>
+<script>window.PAGE_TASKS={"00_index": 4, "00_analiz": 0, "00_programmy": 0, "00_raspisanie": 0, "00_praktika_start": 13, "00_razminki": 15, "00_treker": 0, "00_resursy_obshie": 0, "00_glossary": 0, "01_index": 4, "01_teoriya": 0, "01_praktika": 36, "01_resursy": 0, "02_index": 6, "02_teoriya": 0, "02_praktika": 45, "02_resursy": 0, "03_index": 6, "03_teoriya": 0, "03_praktika": 43, "03_resursy": 0, "04_index": 5, "04_teoriya": 0, "04_praktika": 42, "04_resursy": 0, "05_index": 6, "05_teoriya": 0, "05_praktika": 61, "05_resursy": 0, "06_index": 4, "06_teoriya": 0, "06_praktika": 28, "06_resursy": 0, "07_index": 6, "07_teoriya": 0, "07_praktika": 79, "07_resursy": 0, "08_index": 6, "08_teoriya": 0, "08_praktika": 48, "08_resursy": 0, "09_index": 8, "09_teoriya": 0, "09_praktika": 87, "09_resursy": 0, "10_index": 7, "10_teoriya": 0, "10_praktika": 56, "10_resursy": 0, "11_index": 8, "11_teoriya": 0, "11_praktika": 59, "11_resursy": 0, "12_index": 7, "12_teoriya": 0, "12_praktika": 79, "12_resursy": 0};</script>
+<script>
+const LSKEY='kurs_progress_v1';
+function loadProg(){try{return JSON.parse(localStorage.getItem(LSKEY)||'{}')}catch(e){return{}}}
+function saveProg(p){localStorage.setItem(LSKEY,JSON.stringify(p))}
+function pageId(){return document.body.dataset.page}
+function initTasks(){
+  const pid=pageId(),prog=loadProg(),mine=prog[pid]||{};
+  document.querySelectorAll('li.task input[type=checkbox]').forEach(cb=>{
+    const id=cb.dataset.id;
+    if(mine[id]){cb.checked=true;cb.closest('li').classList.add('done')}
+    cb.addEventListener('change',()=>{
+      const p=loadProg();p[pid]=p[pid]||{};
+      if(cb.checked){p[pid][id]=1}else{delete p[pid][id]}
+      saveProg(p);
+      cb.closest('li').classList.toggle('done',cb.checked);
+      updateBars();
+    });
+  });
+  updateBars();
+}
+function updateBars(){
+  // прогресс текущей страницы
+  const boxes=[...document.querySelectorAll('li.task input[type=checkbox]')];
+  const pl=document.querySelector('.progressline');
+  if(pl&&boxes.length){
+    const done=boxes.filter(b=>b.checked).length;
+    pl.querySelector('i').style.width=(done/boxes.length*100)+'%';
+    pl.querySelector('.cnt').textContent=done+' / '+boxes.length;
+  }
+  // прогресс модулей в сайдбаре
+  const prog=loadProg();
+  const totals=window.PAGE_TASKS||{};
+  document.querySelectorAll('.mod').forEach(m=>{
+    const pages=(m.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=m.querySelector('.mod-bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+  // прогресс карточек на главной
+  document.querySelectorAll('.mcard').forEach(c=>{
+    const pages=(c.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=c.querySelector('.bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+}
+function toggleMod(el){el.closest('.mod').classList.toggle('open')}
+function burger(){
+  document.querySelector('.sidebar').classList.toggle('show');
+  document.querySelector('.overlay').classList.toggle('show');
+}
+document.addEventListener('DOMContentLoaded',initTasks);
+</script>
+</body>
+</html>

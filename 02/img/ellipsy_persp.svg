@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="Arial, sans-serif">
+  <rect width="900" height="470" fill="#f7f5f2"/>
+  <text x="450" y="32" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Эллипсы в перспективе</text>
+
+  <!-- горизонт -->
+  <line x1="40" y1="140" x2="420" y2="140" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <line x1="480" y1="140" x2="860" y2="140" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="855" y="132" text-anchor="end" font-size="12" fill="#c0392b">горизонт (уровень глаз)</text>
+
+  <!-- ЛЕВАЯ ЧАСТЬ: одинаковые диски на разной высоте -->
+  <text x="190" y="58" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Один диск на разной высоте</text>
+
+  <!-- диск высоко над горизонтом: видим НИЗ -->
+  <ellipse cx="170" cy="85" rx="62" ry="20" fill="#b9c8d8" stroke="#333" stroke-width="2"/>
+  <text x="245" y="82" font-size="12" fill="#333">высоко над глазами: раскрыт,</text>
+  <text x="245" y="97" font-size="12" fill="#333">видим диск СНИЗУ</text>
+
+  <!-- чуть выше горизонта -->
+  <ellipse cx="170" cy="122" rx="62" ry="7" fill="#cdd9e6" stroke="#333" stroke-width="2"/>
+
+  <!-- на горизонте: полоса -->
+  <line x1="108" y1="140" x2="232" y2="140" stroke="#333" stroke-width="3.5"/>
+  <text x="245" y="136" font-size="12" fill="#c0392b">на уровне глаз —</text>
+  <text x="245" y="151" font-size="12" fill="#c0392b">плоская полоса</text>
+
+  <!-- чуть ниже -->
+  <ellipse cx="170" cy="185" rx="62" ry="13" fill="#dfe9f2" stroke="#333" stroke-width="2"/>
+
+  <!-- ниже: видим ВЕРХ -->
+  <ellipse cx="170" cy="255" rx="62" ry="26" fill="#dfe9f2" stroke="#333" stroke-width="2"/>
+  <text x="245" y="252" font-size="12" fill="#333">ниже глаз: раскрывается,</text>
+  <text x="245" y="267" font-size="12" fill="#333">видим диск СВЕРХУ</text>
+
+  <!-- ещё ниже -->
+  <ellipse cx="170" cy="340" rx="62" ry="36" fill="#dfe9f2" stroke="#333" stroke-width="2"/>
+  <text x="60" y="396" font-size="12" fill="#555">чем дальше от горизонта по вертикали — тем шире раскрытие</text>
+
+  <!-- разделитель -->
+  <line x1="470" y1="60" x2="470" y2="430" stroke="#ccc" stroke-width="1"/>
+
+  <!-- ПРАВАЯ ЧАСТЬ: круги, вписанные в квадраты уходящего пола. VP(680,140) -->
+  <text x="680" y="58" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Круг живёт внутри квадрата</text>
+  <circle cx="680" cy="140" r="4" fill="#c0392b"/>
+  <text x="680" y="128" text-anchor="middle" font-size="11" font-weight="bold" fill="#c0392b">VP</text>
+
+  <!-- стороны пола к VP -->
+  <g stroke="#bbb" stroke-width="1" stroke-dasharray="4 4">
+    <line x1="540" y1="440" x2="680" y2="140"/>
+    <line x1="820" y1="440" x2="680" y2="140"/>
+  </g>
+  <!-- плитки: углы лежат на линиях к VP при t=0.25/0.45/0.62 — равные плитки, редеющие в глубину -->
+  <g fill="none" stroke="#888" stroke-width="1.2">
+    <polygon points="540,440 820,440 785,365 575,365"/>
+    <polygon points="575,365 785,365 757,305 603,305"/>
+    <polygon points="603,305 757,305 733,254 627,254"/>
+  </g>
+  <!-- вписанные эллипсы: ВНУТРИ плиток, раскрытие шире у передней -->
+  <ellipse cx="680" cy="402" rx="88" ry="27" fill="#eef3e8" stroke="#1e7d4f" stroke-width="2.5"/>
+  <ellipse cx="680" cy="335" rx="64" ry="17" fill="#eef3e8" stroke="#1e7d4f" stroke-width="2.5"/>
+  <ellipse cx="680" cy="280" rx="46" ry="10" fill="#eef3e8" stroke="#1e7d4f" stroke-width="2.5"/>
+
+  <text x="680" y="460" text-anchor="middle" font-size="12" fill="#555">эллипс касается сторон квадрата; ближе к нам — раскрыт шире</text>
+
+  <!-- правило -->
+  <rect x="490" y="180" width="190" height="90" rx="8" fill="#fff" stroke="#bbb"/>
+  <text x="585" y="205" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">Проверка цилиндра:</text>
+  <text x="585" y="226" text-anchor="middle" font-size="12" fill="#444">малая ось эллипса</text>
+  <text x="585" y="243" text-anchor="middle" font-size="12" fill="#444">совпадает с осью</text>
+  <text x="585" y="260" text-anchor="middle" font-size="12" fill="#444">самого цилиндра</text>
+</svg>

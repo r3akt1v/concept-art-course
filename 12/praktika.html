@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портфолио и финальный проект — Практика — Курс концепт-арта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf5f8; --card:#ffffff; --ink:#3a2a33; --ink2:#8d6f7e;
+  --teal:#e0578a; --violet:#a75fc0; --line:#f3dce5; --soft:#fae9f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+/* сайдбар */
+.sidebar{width:290px;flex-shrink:0;background:var(--card);border-right:1px solid var(--line);
+  height:100vh;position:sticky;top:0;overflow-y:auto;padding:18px 14px}
+.sidebar h1{font-size:17px;margin:4px 8px 14px;line-height:1.3}
+.sidebar h1 small{display:block;font-size:12px;color:var(--ink2);font-weight:400}
+.mod{margin-bottom:4px}
+.mod-head{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;
+  cursor:pointer;user-select:none;font-weight:600;font-size:14px}
+.mod-head:hover{background:var(--soft)}
+.mod-num{width:26px;height:26px;flex-shrink:0;border-radius:8px;background:var(--soft);
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2)}
+.mod.open .mod-num{background:var(--teal);color:#fff}
+.mod-bar{height:4px;border-radius:2px;background:var(--soft);margin:3px 8px 6px 42px;overflow:hidden}
+.mod-bar i{display:block;height:100%;width:0%;background:var(--teal);border-radius:2px;transition:width .3s}
+.mod-links{display:none;padding:0 0 6px 42px}
+.mod.open .mod-links{display:block}
+.mod-links a{display:block;padding:4px 8px;font-size:13.5px;color:var(--ink2);border-radius:8px}
+.mod-links a:hover{color:var(--ink);background:var(--soft);text-decoration:none}
+.mod-links a.active{color:var(--violet);font-weight:600;background:#f5e6f8}
+.home-link{display:block;padding:7px 8px;margin-bottom:8px;font-weight:700;font-size:14px;border-radius:10px;color:var(--ink)}
+.home-link:hover{background:var(--soft);text-decoration:none}
+/* контент */
+.content{flex:1;min-width:0;padding:28px 20px 80px}
+.page{max-width:780px;margin:0 auto}
+.crumb{font-size:13px;color:var(--ink2);margin-bottom:10px}
+.crumb a{color:var(--ink2)}
+h1.pagetitle{font-size:28px;line-height:1.25;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 30px;
+  box-shadow:0 1px 4px rgba(60,50,30,.05)}
+/* типографика контента */
+.card h1{font-size:24px;margin:26px 0 12px;line-height:1.3}
+.card h2{font-size:20px;margin:30px 0 10px;line-height:1.35;padding-bottom:6px;border-bottom:2px solid var(--soft)}
+.card h3{font-size:17px;margin:22px 0 8px}
+.card h4{font-size:15px;margin:18px 0 6px}
+.card p{margin:10px 0}
+.card img{max-width:100%;height:auto;border-radius:12px;margin:8px 0;background:#fff}
+.card blockquote{margin:14px 0;padding:12px 16px;border-left:4px solid var(--teal);
+  background:#eef7f5;border-radius:0 12px 12px 0;color:#8a3a5c}
+.card blockquote p{margin:4px 0}
+.card code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:14px;
+  font-family:'JetBrains Mono',Consolas,monospace}
+.card pre{background:#2e2a35;color:#e8e4f0;padding:14px 16px;border-radius:12px;overflow-x:auto}
+.card pre code{background:none;color:inherit;padding:0}
+.card table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+.card table thead{display:table-header-group}
+.card table.tablefix{display:table}
+.card th,.card td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.card th{background:var(--soft);font-weight:600}
+.card tr:nth-child(even) td{background:#fdf8fa}
+.card hr{border:none;border-top:2px solid var(--soft);margin:26px 0}
+.card ul,.card ol{padding-left:24px}
+.card li{margin:5px 0}
+/* чекбоксы */
+li.task{list-style:none;margin-left:-20px}
+li.task input[type=checkbox]{appearance:none;width:19px;height:19px;border:2px solid #dfb8c9;
+  border-radius:6px;vertical-align:-4px;margin-right:9px;cursor:pointer;position:relative;background:#fff;transition:all .15s}
+li.task input[type=checkbox]:checked{background:var(--teal);border-color:var(--teal)}
+li.task input[type=checkbox]:checked::after{content:'';position:absolute;left:5px;top:1.5px;
+  width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+li.task.done{color:var(--ink2)}
+li.task.done .tasktext{text-decoration:line-through;text-decoration-color:#d0a4b8}
+.progressline{display:flex;align-items:center;gap:10px;margin:14px 0;padding:10px 14px;
+  background:var(--soft);border-radius:12px;font-size:13.5px;color:var(--ink2)}
+.progressline .cnt{white-space:nowrap;min-width:44px}
+.progressline .bar{flex:1;height:6px;border-radius:3px;background:#f0d8e2;overflow:hidden}
+.progressline .bar i{display:block;height:100%;background:var(--teal);width:0%;transition:width .3s}
+/* навигация пред/след */
+.prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.prevnext a{flex:1;max-width:48%;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;font-size:14px;color:var(--ink)}
+.prevnext a:hover{border-color:var(--teal);text-decoration:none}
+.prevnext .lbl{font-size:12px;color:var(--ink2);display:block}
+.prevnext a.next{text-align:right}
+/* главная */
+.hero{background:linear-gradient(135deg,#c05fc5 0%,#e0578a 55%,#f082a8 100%);border-radius:20px;color:#fff;
+  padding:34px 30px;margin-bottom:24px}
+.hero h1{margin:0 0 8px;font-size:27px}
+.hero p{margin:4px 0;opacity:.92;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stats span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:99px;font-size:13px}
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:8px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+  display:flex;flex-direction:column;gap:6px;transition:all .15s;color:var(--ink)}
+.mcard:hover{border-color:var(--teal);box-shadow:0 3px 12px rgba(224,87,138,.15);text-decoration:none;transform:translateY(-2px)}
+.mcard .num{font-size:12px;color:var(--violet);font-weight:700}
+.mcard .ttl{font-weight:700;font-size:15.5px;line-height:1.3}
+.mcard .dsc{font-size:13px;color:var(--ink2);flex:1}
+.mcard .wks{font-size:12px;color:var(--teal);font-weight:600}
+.mcard .bar{height:5px;border-radius:3px;background:var(--soft);overflow:hidden}
+.mcard .bar i{display:block;height:100%;width:0%;background:var(--teal)}
+/* работы Шу в разборе */
+.workrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px}
+.worklink{display:block;flex:1 1 200px;max-width:340px}
+.workimg{width:100%;border-radius:12px;border:1px solid var(--line);display:block;
+  transition:transform .15s, box-shadow .15s}
+.worklink:hover .workimg{transform:scale(1.015);box-shadow:0 4px 14px rgba(60,50,30,.14)}
+/* гамбургер */
+.burger{display:none;position:fixed;top:12px;left:12px;z-index:60;width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;line-height:1;padding:9px}
+.overlay{display:none}
+@media (max-width:900px){
+  .burger{display:block}
+  .sidebar{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);transition:transform .25s;width:300px}
+  .sidebar.show{transform:none}
+  .overlay.show{display:block;position:fixed;inset:0;background:rgba(40,35,50,.35);z-index:40}
+  .content{padding:66px 14px 60px}
+  .card{padding:20px 18px}
+  h1.pagetitle{font-size:23px}
+  .card h1{font-size:21px}
+}
+@media print{.sidebar,.burger,.prevnext,.progressline{display:none}.content{padding:0}}
+</style>
+</head>
+<body data-page="12_praktika">
+<button class="burger" onclick="burger()" aria-label="меню">☰</button>
+<div class="overlay" onclick="burger()"></div>
+<div class="layout">
+<nav class="sidebar">
+  <h1>Курс концепт-арта<small>от нуля до портфолио · 26 недель</small></h1>
+  <a class="home-link" href="../index.html">⌂ Главная</a>
+<div class="mod" data-pages="00_index 00_analiz 00_programmy 00_raspisanie 00_praktika_start 00_razminki 00_treker 00_resursy_obshie 00_glossary"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">00</span><span>Старт</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../00/index.html">★ Обзор</a><a href="../00/analiz.html">Разбор твоих работ</a><a href="../00/programmy.html">Программы</a><a href="../00/raspisanie.html">Расписание</a><a href="../00/praktika_start.html">Практика старта</a><a href="../00/razminki.html">Разминки</a><a href="../00/treker.html">Трекер прогресса</a><a href="../00/resursy_obshie.html">Ресурсы общие</a><a href="../00/glossary.html">Словарик</a></div></div>
+<div class="mod" data-pages="01_index 01_teoriya 01_praktika 01_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">01</span><span>Конструкция и формы</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../01/index.html">★ Обзор</a><a href="../01/teoriya.html">Теория</a><a href="../01/praktika.html">Практика</a><a href="../01/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="02_index 02_teoriya 02_praktika 02_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">02</span><span>Перспектива</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../02/index.html">★ Обзор</a><a href="../02/teoriya.html">Теория</a><a href="../02/praktika.html">Практика</a><a href="../02/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="03_index 03_teoriya 03_praktika 03_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">03</span><span>Тон и свет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../03/index.html">★ Обзор</a><a href="../03/teoriya.html">Теория</a><a href="../03/praktika.html">Практика</a><a href="../03/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="04_index 04_teoriya 04_praktika 04_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">04</span><span>Цвет</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../04/index.html">★ Обзор</a><a href="../04/teoriya.html">Теория</a><a href="../04/praktika.html">Практика</a><a href="../04/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="05_index 05_teoriya 05_praktika 05_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">05</span><span>Анатомия и фигура</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../05/index.html">★ Обзор</a><a href="../05/teoriya.html">Теория</a><a href="../05/praktika.html">Практика</a><a href="../05/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="06_index 06_teoriya 06_praktika 06_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">06</span><span>Композиция</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../06/index.html">★ Обзор</a><a href="../06/teoriya.html">Теория</a><a href="../06/praktika.html">Практика</a><a href="../06/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="07_index 07_teoriya 07_praktika 07_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">07</span><span>Дизайн персонажей</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../07/index.html">★ Обзор</a><a href="../07/teoriya.html">Теория</a><a href="../07/praktika.html">Практика</a><a href="../07/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="08_index 08_teoriya 08_praktika 08_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">08</span><span>Пропсы и оружие</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../08/index.html">★ Обзор</a><a href="../08/teoriya.html">Теория</a><a href="../08/praktika.html">Практика</a><a href="../08/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="09_index 09_teoriya 09_praktika 09_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">09</span><span>Окружение</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../09/index.html">★ Обзор</a><a href="../09/teoriya.html">Теория</a><a href="../09/praktika.html">Практика</a><a href="../09/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="10_index 10_teoriya 10_praktika 10_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">10</span><span>Существа</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../10/index.html">★ Обзор</a><a href="../10/teoriya.html">Теория</a><a href="../10/praktika.html">Практика</a><a href="../10/resursy.html">Ресурсы</a></div></div>
+<div class="mod" data-pages="11_index 11_teoriya 11_praktika 11_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">11</span><span>Пайплайн и инструменты</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="../11/index.html">★ Обзор</a><a href="../11/teoriya.html">Теория</a><a href="../11/praktika.html">Практика</a><a href="../11/resursy.html">Ресурсы</a></div></div>
+<div class="mod open" data-pages="12_index 12_teoriya 12_praktika 12_resursy"><div class="mod-head" onclick="toggleMod(this)"><span class="mod-num">12</span><span>Портфолио и финальный проект</span></div><div class="mod-bar"><i></i></div><div class="mod-links"><a href="index.html">★ Обзор</a><a href="teoriya.html">Теория</a><a class="active" href="praktika.html">Практика</a><a href="resursy.html">Ресурсы</a></div></div>
+</nav>
+<main class="content">
+<div class="page">
+<div class="crumb"><a href="../index.html">Главная</a> · Портфолио и финальный проект · недели 23–26</div><h1 class="pagetitle">Портфолио и финальный проект — Практика</h1><div class="progressline"><span class="cnt">0 / 46</span><div class="bar"><i></i></div><span>отмечай выполненное — сохраняется в браузере</span></div><div class="card"><h1>Практика · 12 · Портфолио и финальный проект</h1>
+<p>Финальный модуль — финальная практика. Здесь мало разовых упражнений и много производства: ты собираешь свой мир. Каждый вечер отмечай сделанное в <code>трекер_прогресса.md</code> — в конце модуля это будет самый приятный трекер за весь курс.</p>
+<hr>
+<h2>Неделя 23 · Индустрия и замысел мира</h2>
+<h3>День 23.1 — Что ждут от джуна (урок 1)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t1"><span class="tasktext"><strong>Упр. 1.1 · Разведка вакансий</strong> (40 мин). Найди 5 актуальных вакансий «concept artist» / «2D artist» (hh.ru, канал вакансий «2D/3D Художники», ArtStation Jobs). Выпиши в таблицу: требование → у меня есть / нет / частично. Не пугайся пробелов — ты делаешь карту, а не приговор.</span></li>
+<li class="task"><input type="checkbox" data-id="t2"><span class="tasktext"><strong>Упр. 1.2 · Самооценка по-честному</strong> (30 мин). По каждому повторяющемуся требованию (перспектива, композиция, анатомия, цвет, свет, софт, 3D, скорость) поставь себе 1–5 и рядом — ссылку на свою работу-доказательство. Где нет доказательства — именно это мини-IP и должен закрыть.</span></li>
+</ul>
+<h3>День 23.2 — Структура портфолио (урок 2)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t3"><span class="tasktext"><strong>Упр. 2.1 · Инвентаризация</strong> (45 мин). Разложи ВСЕ свои работы за курс (и до курса) на стол — буквально в одну папку-просмотрщик. Раздели на три кучи: «точно в портфолио», «может быть после доводки», «архив». Жёстко: «милое, но слабое» — в архив, а не в «может быть».</span></li>
+<li class="task"><input type="checkbox" data-id="t4"><span class="tasktext"><strong>Упр. 2.2 · Чужие портфолио</strong> (40 мин). Открой 5 портфолио концепт-художников на ArtStation (джунов и мидлов — не рокзвёзд). Выпиши: сколько работ, что первым, что последним, как оформлены листы, что в описаниях. Укради стандарты — это не стыдно, это анализ.</span></li>
+<li class="task"><input type="checkbox" data-id="t5"><span class="tasktext"><strong>Упр. 2.3 · План своего портфолио</strong> (20 мин). Составь список 12–15 позиций: что уже есть (из модулей 07–11), что сделает мини-IP, чего не хватает. Это твоя карта на месяц.</span></li>
+</ul>
+<h3>День 23.3 — Мини-IP: рамка мира (урок 3)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t6"><span class="tasktext"><strong>Упр. 3.1 · Кастинг</strong> (45 мин). Возьми своих существующих персонажей (свинка-стажёрка, кудрявая, рогатая, ведьмочка, пёс) и распредели роли в мире. Кто есть кто? Кто кому кем приходится? Выпиши в столбик. Здесь мир начнёт собираться сам — лови это чувство.</span></li>
+<li class="task"><input type="checkbox" data-id="t7"><span class="tasktext"><strong>Упр. 3.2 · Питч</strong> (30 мин). Сформулируй мир одним предложением. Напиши 5 вариантов, выбери лучший. Проверка: прочитай вслух — если звучит как аннотация к сериалу, который ты бы сама смотрела, — готово. Придумай рабочее название мира (можно поменять потом — но работать без названия нельзя).</span></li>
+</ul>
+<h3>День 23.4 — Библия мира и мудборд (урок 4)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t8"><span class="tasktext"><strong>Упр. 4.1 · Библия на одну страницу</strong> (60 мин). По структуре из урока 4: питч, тон (3–5 слов), правила мира (5–7), визуальный язык, материалы, палитра мира (5–7 цветов — выпиши hex-коды!), персонажи одной строкой. Один лист А4 текста. Больше — нельзя, меньше — нельзя.</span></li>
+<li class="task"><input type="checkbox" data-id="t9"><span class="tasktext"><strong>Упр. 4.2 · Мудборд</strong> (60–80 мин). PureRef, новая доска <code>mir_moodboard</code>: 40–80 картинок. Подъезды, плитка, почтовые ящики, лягушки, свиньи, инструменты, кадры с нужным светом, художники с нужной атмосферой. Каждую неделю пополняй. Проверка из урока: покажи кому-нибудь — пусть опишет мир тремя словами, сравни со своим «тоном».</span></li>
+</ul>
+<h3>День 23.5 — Персонажи мира (урок 5)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t10"><span class="tasktext"><strong>Упр. 5.1 · Силуэтный ряд</strong> (40 мин). Поставь своих кастнутых персонажей в ряд как силуэты (залей чёрным поверх референсов существующих работ). Читаются разными? Видно, что из одного мира? Выпиши, чего не хватает.</span></li>
+<li class="task"><input type="checkbox" data-id="t11"><span class="tasktext"><strong>Упр. 5.2 · Мостики</strong> (30 мин). Придумай 2–3 общих элемента экипировки/символики, которые сшивают команду: нашивка, перчатки, цвет-акцент, знак службы. Нанеси их на эскизы всех персонажей.</span></li>
+<li class="task"><input type="checkbox" data-id="t12"><span class="tasktext"><strong>Упр. 5.3 · Вакансии мира</strong> (20 мин). Реши и запиши: какие 2–3 персонажа идут в производство (спойлер: бери тех, кто уже существует — они проверены твоей любовью). Кого сознательно НЕ делаешь — тоже запиши, чтобы не расползалось.</span></li>
+</ul>
+<h3>День 23.6 — ДЗ-1 (большой день, 3–4 ч)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t13"><span class="tasktext">Библия мира дописана, отпечатана в голове, лежит рядом с монитором.</span></li>
+<li class="task"><input type="checkbox" data-id="t14"><span class="tasktext">Мудборд собран полностью.</span></li>
+<li class="task"><input type="checkbox" data-id="t15"><span class="tasktext"><strong>Thumbnails первого персонажа: 15–20 штук</strong> по воронке. Не доводи — только пятна и силуэты.</span></li>
+<li class="task"><input type="checkbox" data-id="t16"><span class="tasktext">Выбери 3–4 лучших thumbnail, покажи кому-нибудь (сообщество, друг) или отложи до утра и выбери сама свежим глазом.</span></li>
+</ul>
+<hr>
+<h2>Неделя 24 · Персонажи и пропсы</h2>
+<h3>День 24.1 — Лист персонажа (урок 6)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t17"><span class="tasktext"><strong>Упр. 6.1 · Шаблон листа</strong> (60 мин). Собери в Krita файл-шаблон: фон, шапка с названием мира, сетка зон (главная поза, виды, эмоции, детали, палитра, материалы, thumbnails), стиль подписей. Сохрани как <code>navi_template_sheet.kra</code>. Это инвестиция: все листы мира будут из него.</span></li>
+<li class="task"><input type="checkbox" data-id="t18"><span class="tasktext"><strong>Упр. 6.2 · Разбор чужих листов</strong> (30 мин). Найди 3 профессиональных character sheet (артбуки, ArtStation). Выпиши, что есть на каждом и чего нет. Сверь со своим шаблоном — дополни.</span></li>
+</ul>
+<h3>Дни 24.2–24.4 — Производство персонажей (уроки 6–7)</h3>
+<p>По 1,5–2 часа в день, параллельное производство. Общий чек-лист на каждого персонажа:</p>
+<p><strong>Персонаж 1 — Стажёрка</strong> (главная героиня, её больше всего видно):
+- [ ] Варианты из воронки развиты до 1 финального дизайна
+- [ ] Главная поза: конструкция → тон → цвет → рендер (в характере!)
+- [ ] Виды анфас/спина (хотя бы плоские, но честные по конструкции)
+- [ ] 3–4 эмоции
+- [ ] Детали: шлем-свинка, тесак, очки, нож — крупно
+- [ ] Палитра и материалы на листе
+- [ ] Собрано в шаблон листа</p>
+<p><strong>Персонаж 2 — Кудрявая:</strong>
+- [ ] Тот же чек-лист. Внимание: огромный тесак — фишка силуэта, не потерять; лягушка-брелок получает «экранное время» в деталях.</p>
+<p><strong>Персонаж 3 — Рогатая или компаньон</strong> (выбирай по силам; лучше 2 отличных листа, чем 3 средних):
+- [ ] Тот же чек-лист. Рогатая — контрастный типаж (не служба, а «другая сторона»); если компаньон — 2–3 позы в движении, размер рядом с хозяином.</p>
+<ul>
+<li class="task"><input type="checkbox" data-id="t19"><span class="tasktext"><strong>Бонус (если остаётся время): height chart</strong> — все персонажи в ряд по росту на одном листе. Студии любят этот лист нездоровой любовью.</span></li>
+</ul>
+<h3>День 24.5 — Лист пропсов (урок 8)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t20"><span class="tasktext"><strong>Упр. 8.1 · Инструменты службы</strong> (90 мин). 4–6 тесаков/ножей: от выданного стажёру до личного с историей. Референсы — реальные ножи (сфотографируй кухонный!). Функция, материалы, износ.</span></li>
+<li class="task"><input type="checkbox" data-id="t21"><span class="tasktext"><strong>Упр. 8.2 · Обереги и мелочи</strong> (60 мин). Лягушка-брелок в 3–4 вариациях, аквариум на пояс, бейдж, фонарик. Ладонь рядом для масштаба. Собери всё на лист по шаблону — с подписями-функциями.</span></li>
+</ul>
+<h3>День 24.6 — ДЗ-2 (3–4 ч)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t22"><span class="tasktext">Доводка персонажей по критериям готовности из урока 7 — не «пока нравится», а по списку.</span></li>
+<li class="task"><input type="checkbox" data-id="t23"><span class="tasktext">Листы собраны в шаблоны и экспортированы.</span></li>
+<li class="task"><input type="checkbox" data-id="t24"><span class="tasktext"><strong>Промежуточный пост</strong>: thumbnails или WIP в твоём канале/сообществе. Мир уже должен начать существовать снаружи твоего компьютера.</span></li>
+</ul>
+<hr>
+<h2>Неделя 25 · Окружение, keyframes, оформление</h2>
+<h3>Дни 25.1–25.2 — Окружение ×2 (урок 9)</h3>
+<p><strong>Окружение 1 — подъезд, переиздание:</strong>
+- [ ] Блокинг из модуля 11 открыт, доработан (лестница, лифт, почтовые ящики, окно)
+- [ ] Свет: одна лампа — герой кадра; проверь время суток по библии мира
+- [ ] Оверпейнт 50–70% ручной работы: износ, объявления, граффити, следы нави
+- [ ] Детали-«ниточки»: ботинки/заколка/стикер-лягушка — узнаваемое присутствие героини
+- [ ] Лист: главный кадр + 2–3 детали + мини-планировка этажа</p>
+<p><strong>Окружение 2 — новое место мира:</strong>
+- [ ] 10–15 thumbnails → воронка → выбор
+- [ ] Контраст первому: открытое/закрытое, тёплое/холодное — по библии
+- [ ] Blender-блокинг (если архитектура) или прямая живопись по перспективной сетке
+- [ ] Те же ниточки мира, та же палитра-семья</p>
+<h3>Дни 25.3–25.4 — Keyframe ×2 (урок 10)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t25"><span class="tasktext"><strong>KF-1 «зачистка»</strong>: 3–5 thumbnails момента → тональная раскладка → цветовой скрипт (модуль 06!) → рендер. Персонаж в кадре обязателен. Помни про «наклейку» — все 5 проверок из модуля 09.</span></li>
+<li class="task"><input type="checkbox" data-id="t26"><span class="tasktext"><strong>KF-2 «после смены»</strong>: тот же пайплайн. Опора — <code>bath.jpg</code> v2 из модуля 09, но теперь с персонажем и историей. Это должен быть твой лучший свет за весь курс — не торопи его.</span></li>
+<li class="task"><input type="checkbox" data-id="t27"><span class="tasktext">Проверка пары: лежат рядом — читается ли тон мира (страх/уют)? Если оба одинакового настроения — переделай тональность одного.</span></li>
+</ul>
+<h3>День 25.5 — Оформление (урок 11)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t28"><span class="tasktext"><strong>Упр. 11.1 · Титульный лист</strong> (90 мин). Название мира, питч-фраза, сильнейший визуал, палитра мира. Красиво. Это обложка твоей книги.</span></li>
+<li class="task"><input type="checkbox" data-id="t29"><span class="tasktext"><strong>Упр. 11.2 · Проверка «в уменьшении»</strong> (30 мин). Все листы уменьши до 350 px — читается ли главное в каждом? Что не читается — перекомпонуй.</span></li>
+<li class="task"><input type="checkbox" data-id="t30"><span class="tasktext"><strong>Упр. 11.3 · Единство серии</strong> (40 мин). Открой все листы в ряд: одинаковые фоны, шапки, шрифты, отступы? Подравняй.</span></li>
+</ul>
+<h3>День 25.6 — ДЗ-3 (3–4 ч)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t31"><span class="tasktext">Все листы мира готовы и экспортированы в 3000–4000 px</span></li>
+<li class="task"><input type="checkbox" data-id="t32"><span class="tasktext">Серия собрана в одну папку в правильном порядке: титул → персонажи → пропсы → окружения → keyframes</span></li>
+<li class="task"><input type="checkbox" data-id="t33"><span class="tasktext">Покажи серию целиком кому-то живому или в сообществе — запиши первые реакции (что цепляет, что не поняли)</span></li>
+</ul>
+<hr>
+<h2>Неделя 26 · Публикация и выход в мир</h2>
+<h3>День 26.1 — Работы «ДО» (урок 12)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t34"><span class="tasktext"><strong>Упр. 12.1 · Бенчмарк</strong> (2–3 ч в течение дня, три сессии). Те же три задания из модуля 00: персонаж из головы, твоя комната, фигура по референсу. Тот же лимит времени. Не подглядывай в старые до финиша.</span></li>
+<li class="task"><input type="checkbox" data-id="t35"><span class="tasktext"><strong>Упр. 12.2 · Разбор пар</strong> (40 мин). ДО/ПОСЛЕ рядом, записать в трекер 5 конкретных изменений. Разрешается улыбаться. Разрешается повертеть в руках распечатку. Это твои шесть месяцев.</span></li>
+</ul>
+<h3>День 26.2 — Файлы и архив (урок 13)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t36"><span class="tasktext"><strong>Упр. 13.1 · Великое переименование</strong> (60 мин). Все файлы портфолио и WIP — по стандарту <code>проект_тип_предмет_версия</code>. Старые хаотичные имена — в <code>99_Archive</code>, не удалять (это история, а не мусор).</span></li>
+<li class="task"><input type="checkbox" data-id="t37"><span class="tasktext"><strong>Упр. 13.2 · Структура и бэкап</strong> (40 мин). Папки <code>Portfolio/01–05</code>, <code>WIP/</code> отдельно. Настрой копию в облако. Проверь, что копия реально создалась — открой файл оттуда.</span></li>
+</ul>
+<h3>День 26.3 — ArtStation (урок 14)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t38"><span class="tasktext"><strong>Упр. 14.1 · Профиль</strong> (60 мин). Регистрация, ник (единый везде!), аватар, bio без «новичок учусь».</span></li>
+<li class="task"><input type="checkbox" data-id="t39"><span class="tasktext"><strong>Упр. 14.2 · Публикация</strong> (90 мин). Проект мини-IP целиком: титул первым, дальше по порядку серии. Теги. Описание: название, мир, инструменты, пайплайн — факты. Второй проект — 1–2 сильные внешние работы. Нажми Publish. Выдохни. Это не страшно — это случилось.</span></li>
+</ul>
+<h3>День 26.4 — Сообщества (урок 15)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t40"><span class="tasktext"><strong>Упр. 15.1 · Вступление</strong> (40 мин). Вступи в 2 сообщества минимум: один русскоязычный чат/сервер + один Discord международный. Представься по шаблону: кто ты, что рисуешь, что ищешь (фидбек/рост).</span></li>
+<li class="task"><input type="checkbox" data-id="t41"><span class="tasktext"><strong>Упр. 15.2 · Первый запрос фидбека</strong> (30 мин). Выложи один лист с конкретным вопросом (не «оцените»). Запиши ответы, не спорь, поблагодари. Через день реши, что принять.</span></li>
+<li class="task"><input type="checkbox" data-id="t42"><span class="tasktext"><strong>Контент-план</strong>: распиши посты на 4 недели вперёд по схеме из урока 15.</span></li>
+</ul>
+<h3>День 26.5 — Фриланс базово (урок 16)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t43"><span class="tasktext"><strong>Упр. 16.1 · Прайс-черновик</strong> (45 мин). Посчитай честные цены на 3 типовых заказа (портрет персонажа, полный рост, лист) по формуле часы × ставка. Положи в заметки — пригодится раньше, чем думаешь. Шаблон ответа заказчику: «Привет! Срок — X, стоимость — Y, входит 2 раунда правок, предоплата 50%».</span></li>
+</ul>
+<h3>День 26.6 — Финал курса (урок 17)</h3>
+<ul>
+<li class="task"><input type="checkbox" data-id="t44"><span class="tasktext"><strong>План на год</strong> (90 мин). По каркасу урока 17: месяцы 1–3, 4–6, 7–12. Конкретно, с датами, в трекер. Первые две недели — подробно по дням.</span></li>
+<li class="task"><input type="checkbox" data-id="t45"><span class="tasktext"><strong>Финальный пост</strong>: мир целиком, подпись о том, что это финал полугода работы. Отметь в трекере: <strong>курс пройден</strong>.</span></li>
+<li class="task"><input type="checkbox" data-id="t46"><span class="tasktext">Устроить себе что-то приятное. Серьёзно, это пункт задания.</span></li>
+</ul>
+<hr>
+<h2>Чек-лист самопроверки модуля</h2>
+<p><strong>Мир и производство:</strong>
+- [ ] У мира есть имя, питч одним предложением и библия на страницу
+- [ ] Все листы одной серией: единый шаблон, фон, шрифт
+- [ ] Персонажи читаются как семья: общие ниточки, согласованные палитры
+- [ ] Каждый дизайн прошёл воронку — и thumbnails видны на листах
+- [ ] Keyframes контрастируют по настроению и вместе дают тон мира</p>
+<p><strong>Портфолио и презентация:</strong>
+- [ ] 10–15 работ, ноль слабых, ноль незаконченных, ноль «на память»
+- [ ] Первая работа сильная, последняя — самая сильная
+- [ ] Листы читаются в уменьшении до превью
+- [ ] Файлы названы по стандарту, WIP отделён от экспорта, бэкап работает
+- [ ] ArtStation заполнен: проект-серия + внешние работы, bio без самоунижения</p>
+<p><strong>Выход в мир:</strong>
+- [ ] Работы «ДО» повторены, разбор записан в трекер
+- [ ] Минимум 2 сообщества, первый фидбек получен и обработан без споров
+- [ ] Контент-план на месяц вперёд лежит в заметках
+- [ ] Прайс-черновик и шаблон ответа заказчику готовы
+- [ ] План на год написан с датами. Курс пройден. Ты — концепт-художник с портфолио, а не «учусь рисовать».</p></div><div class="prevnext"><a class="prev" href="teoriya.html"><span class="lbl">← назад</span>Портфолио и финальный проект · Теория</a><a class="next" href="resursy.html"><span class="lbl">вперёд →</span>Портфолио и финальный проект · Ресурсы</a></div>
+</div>
+</main>
+</div>
+<script>window.PAGE_TASKS={"00_index": 4, "00_analiz": 0, "00_programmy": 0, "00_raspisanie": 0, "00_praktika_start": 13, "00_razminki": 15, "00_treker": 0, "00_resursy_obshie": 0, "00_glossary": 0, "01_index": 4, "01_teoriya": 0, "01_praktika": 36, "01_resursy": 0, "02_index": 6, "02_teoriya": 0, "02_praktika": 45, "02_resursy": 0, "03_index": 6, "03_teoriya": 0, "03_praktika": 43, "03_resursy": 0, "04_index": 5, "04_teoriya": 0, "04_praktika": 42, "04_resursy": 0, "05_index": 6, "05_teoriya": 0, "05_praktika": 61, "05_resursy": 0, "06_index": 4, "06_teoriya": 0, "06_praktika": 28, "06_resursy": 0, "07_index": 6, "07_teoriya": 0, "07_praktika": 79, "07_resursy": 0, "08_index": 6, "08_teoriya": 0, "08_praktika": 48, "08_resursy": 0, "09_index": 8, "09_teoriya": 0, "09_praktika": 87, "09_resursy": 0, "10_index": 7, "10_teoriya": 0, "10_praktika": 56, "10_resursy": 0, "11_index": 8, "11_teoriya": 0, "11_praktika": 59, "11_resursy": 0, "12_index": 7, "12_teoriya": 0, "12_praktika": 79, "12_resursy": 0};</script>
+<script>
+const LSKEY='kurs_progress_v1';
+function loadProg(){try{return JSON.parse(localStorage.getItem(LSKEY)||'{}')}catch(e){return{}}}
+function saveProg(p){localStorage.setItem(LSKEY,JSON.stringify(p))}
+function pageId(){return document.body.dataset.page}
+function initTasks(){
+  const pid=pageId(),prog=loadProg(),mine=prog[pid]||{};
+  document.querySelectorAll('li.task input[type=checkbox]').forEach(cb=>{
+    const id=cb.dataset.id;
+    if(mine[id]){cb.checked=true;cb.closest('li').classList.add('done')}
+    cb.addEventListener('change',()=>{
+      const p=loadProg();p[pid]=p[pid]||{};
+      if(cb.checked){p[pid][id]=1}else{delete p[pid][id]}
+      saveProg(p);
+      cb.closest('li').classList.toggle('done',cb.checked);
+      updateBars();
+    });
+  });
+  updateBars();
+}
+function updateBars(){
+  // прогресс текущей страницы
+  const boxes=[...document.querySelectorAll('li.task input[type=checkbox]')];
+  const pl=document.querySelector('.progressline');
+  if(pl&&boxes.length){
+    const done=boxes.filter(b=>b.checked).length;
+    pl.querySelector('i').style.width=(done/boxes.length*100)+'%';
+    pl.querySelector('.cnt').textContent=done+' / '+boxes.length;
+  }
+  // прогресс модулей в сайдбаре
+  const prog=loadProg();
+  const totals=window.PAGE_TASKS||{};
+  document.querySelectorAll('.mod').forEach(m=>{
+    const pages=(m.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=m.querySelector('.mod-bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+  // прогресс карточек на главной
+  document.querySelectorAll('.mcard').forEach(c=>{
+    const pages=(c.dataset.pages||'').split(' ').filter(Boolean);
+    let t=0,d=0;
+    pages.forEach(p=>{t+=totals[p]||0;d+=Object.keys(prog[p]||{}).length});
+    const bar=c.querySelector('.bar i');
+    if(bar&&t>0)bar.style.width=Math.min(100,d/t*100)+'%';
+  });
+}
+function toggleMod(el){el.closest('.mod').classList.toggle('open')}
+function burger(){
+  document.querySelector('.sidebar').classList.toggle('show');
+  document.querySelector('.overlay').classList.toggle('show');
+}
+document.addEventListener('DOMContentLoaded',initTasks);
+</script>
+</body>
+</html>

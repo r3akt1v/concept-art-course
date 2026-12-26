@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="Arial, sans-serif">
+  <rect x="0" y="0" width="960" height="600" fill="#fbfaf7"/>
+  <text x="480" y="36" text-anchor="middle" font-size="26" font-weight="bold" fill="#222">Шаблон turnaround (разворот персонажа)</text>
+  <text x="480" y="62" text-anchor="middle" font-size="15" fill="#555">Сначала линии уровня, потом фигуры. Все виды стоят на одних и тех же линиях</text>
+
+  <!-- линии уровня -->
+  <g stroke="#7aa6d6" stroke-width="1.5" stroke-dasharray="8 5">
+    <line x1="210" y1="100" x2="900" y2="100"/>
+    <line x1="210" y1="128" x2="900" y2="128"/>
+    <line x1="210" y1="152" x2="900" y2="152"/>
+    <line x1="210" y1="178" x2="900" y2="178"/>
+    <line x1="210" y1="204" x2="900" y2="204"/>
+    <line x1="210" y1="256" x2="900" y2="256"/>
+    <line x1="210" y1="308" x2="900" y2="308"/>
+    <line x1="210" y1="412" x2="900" y2="412"/>
+    <line x1="210" y1="500" x2="900" y2="500"/>
+  </g>
+  <line x1="210" y1="516" x2="900" y2="516" stroke="#333" stroke-width="3"/>
+
+  <g font-size="13" fill="#2b5c94" text-anchor="end">
+    <text x="200" y="104">макушка</text>
+    <text x="200" y="132">глаза</text>
+    <text x="200" y="156">подбородок (1 голова)</text>
+    <text x="200" y="182">плечи</text>
+    <text x="200" y="208">грудь (2 головы)</text>
+    <text x="200" y="260">талия/пупок (3)</text>
+    <text x="200" y="312">пах (4 — середина)</text>
+    <text x="200" y="416">колени (6)</text>
+    <text x="200" y="504">щиколотки</text>
+    <text x="200" y="520" fill="#222" font-weight="bold">пол</text>
+  </g>
+
+  <!-- шкала голов -->
+  <g fill="#7aa6d6" opacity="0.35">
+    <rect x="215" y="100" width="12" height="52"/>
+    <rect x="215" y="204" width="12" height="52"/>
+    <rect x="215" y="308" width="12" height="52"/>
+    <rect x="215" y="412" width="12" height="52"/>
+  </g>
+
+  <!-- ВИД СПЕРЕДИ -->
+  <g fill="none" stroke="#333" stroke-width="2.5">
+    <ellipse cx="360" cy="126" rx="21" ry="26"/>
+    <line x1="352" y1="152" x2="352" y2="166"/><line x1="368" y1="152" x2="368" y2="166"/>
+    <path d="M322 180 Q360 168 398 180 L392 250 Q360 262 328 250 Z"/>
+    <path d="M328 250 L322 308 L398 308 L392 250"/>
+    <path d="M322 182 L306 260 L310 306"/>
+    <path d="M398 182 L414 260 L410 306"/>
+    <path d="M326 308 L336 412 L340 500 L352 500 L356 412 L358 312"/>
+    <path d="M394 308 L384 412 L380 500 L368 500 L364 412 L362 312"/>
+  </g>
+  <line x1="360" y1="90" x2="360" y2="530" stroke="#e08a8a" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="360" y="555" text-anchor="middle" font-size="16" font-weight="bold" fill="#222">СПЕРЕДИ</text>
+
+  <!-- ВИД СБОКУ -->
+  <g fill="none" stroke="#333" stroke-width="2.5">
+    <ellipse cx="560" cy="126" rx="24" ry="26"/>
+    <path d="M580 128 L588 136 L580 140"/>
+    <line x1="552" y1="152" x2="550" y2="168"/><line x1="566" y1="150" x2="570" y2="168"/>
+    <path d="M542 178 Q572 172 582 200 Q584 232 574 256 L548 256 Q538 220 542 178 Z"/>
+    <path d="M548 256 Q540 286 546 308 L580 308 Q584 282 574 256"/>
+    <path d="M560 182 L566 256 L572 300"/>
+    <path d="M550 308 L556 412 L552 500 L580 504 L570 498 L570 412 L578 308"/>
+  </g>
+  <text x="560" y="555" text-anchor="middle" font-size="16" font-weight="bold" fill="#222">СБОКУ (профиль)</text>
+
+  <!-- ВИД СЗАДИ -->
+  <g fill="none" stroke="#333" stroke-width="2.5">
+    <ellipse cx="760" cy="126" rx="21" ry="26"/>
+    <path d="M742 112 Q760 100 778 112" stroke="#999"/>
+    <line x1="752" y1="152" x2="752" y2="166"/><line x1="768" y1="152" x2="768" y2="166"/>
+    <path d="M722 180 Q760 168 798 180 L792 250 Q760 262 728 250 Z"/>
+    <path d="M728 250 L722 308 L798 308 L792 250"/>
+    <path d="M722 182 L706 260 L710 306"/>
+    <path d="M798 182 L814 260 L810 306"/>
+    <path d="M726 308 L736 412 L740 500 L752 500 L756 412 L758 312"/>
+    <path d="M794 308 L784 412 L780 500 L768 500 L764 412 L762 312"/>
+    <line x1="760" y1="180" x2="760" y2="250" stroke="#999" stroke-dasharray="4 3"/>
+  </g>
+  <text x="760" y="555" text-anchor="middle" font-size="16" font-weight="bold" fill="#222">СЗАДИ</text>
+
+  <text x="480" y="578" text-anchor="middle" font-size="13" fill="#555">Совет: нарисуй вид спереди → скопируй слой → отрази (основа вида сзади) → профиль строй по линиям.</text>
+  <text x="480" y="595" text-anchor="middle" font-size="13" fill="#555">Аниме-девушка часто 6,5–7,5 голов: просто сдвинь линии под свои пропорции.</text>
+</svg>

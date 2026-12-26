@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" font-family="Arial, sans-serif">
+  <rect width="900" height="620" fill="#f7f5f2"/>
+  <text x="450" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Анатомия листа персонажа — что должно быть на листе</text>
+
+  <!-- рамка листа -->
+  <rect x="50" y="60" width="800" height="460" rx="10" fill="#ffffff" stroke="#c9c2b8" stroke-width="2"/>
+
+  <!-- шапка -->
+  <rect x="50" y="60" width="800" height="46" rx="10" fill="#efe9df"/>
+  <text x="70" y="89" font-size="15" font-weight="bold" fill="#333">НАЗВАНИЕ МИРА · Character</text>
+  <text x="830" y="89" text-anchor="end" font-size="13" fill="#555">имя · роль · одна строка характера</text>
+
+  <!-- главная поза -->
+  <rect x="70" y="126" width="250" height="270" rx="8" fill="#f4f1ec" stroke="#b06a6a" stroke-width="2.5"/>
+  <ellipse cx="195" cy="252" rx="42" ry="100" fill="#8a7f95"/>
+  <circle cx="195" cy="152" r="24" fill="#a89cb5"/>
+  <ellipse cx="172" cy="128" rx="12" ry="18" fill="#d98a8a"/>
+  <ellipse cx="218" cy="128" rx="12" ry="18" fill="#d98a8a"/>
+  <rect x="238" y="200" width="14" height="120" rx="4" fill="#5a5e66" transform="rotate(18 245 260)"/>
+  <text x="195" y="380" text-anchor="middle" font-size="13" font-weight="bold" fill="#222">1. ГЛАВНАЯ ПОЗА</text>
+  <text x="80" y="416" font-size="11.5" fill="#444">самая большая фигура, в характере,</text>
+  <text x="80" y="431" font-size="11.5" fill="#444">с цветом и рендером — цепляет взгляд</text>
+
+  <!-- виды -->
+  <rect x="340" y="126" width="170" height="150" rx="8" fill="#f4f1ec" stroke="#c9c2b8" stroke-width="2"/>
+  <ellipse cx="392" cy="200" rx="22" ry="52" fill="#9aa2ad"/>
+  <ellipse cx="458" cy="200" rx="22" ry="52" fill="#77808d"/>
+  <text x="425" y="264" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#222">2. ВИДЫ: анфас / спина</text>
+  <text x="345" y="296" font-size="11.5" fill="#444">для 3D-моделлеров — объём, а не картинка</text>
+
+  <!-- эмоции -->
+  <rect x="340" y="312" width="170" height="104" rx="8" fill="#f4f1ec" stroke="#c9c2b8" stroke-width="2"/>
+  <circle cx="372" cy="352" r="16" fill="#c9b8c4"/>
+  <circle cx="424" cy="352" r="16" fill="#c9b8c4"/>
+  <circle cx="476" cy="352" r="16" fill="#c9b8c4"/>
+  <path d="M366 356 q6 5 12 0" stroke="#333" fill="none" stroke-width="1.5"/>
+  <path d="M418 357 q6 -4 12 0" stroke="#333" fill="none" stroke-width="1.5"/>
+  <path d="M470 356 h12" stroke="#333" fill="none" stroke-width="1.5"/>
+  <text x="425" y="402" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#222">3. ЭМОЦИИ ×3–4</text>
+  <text x="345" y="436" font-size="11.5" fill="#444">личность видна в выражениях</text>
+
+  <!-- детали -->
+  <rect x="530" y="126" width="300" height="150" rx="8" fill="#f4f1ec" stroke="#c9c2b8" stroke-width="2"/>
+  <rect x="550" y="150" width="90" height="20" rx="5" fill="#5a5e66" transform="rotate(-12 595 160)"/>
+  <circle cx="700" cy="170" r="20" fill="#8fae7e"/>
+  <circle cx="694" cy="164" r="4" fill="#222"/>
+  <circle cx="706" cy="164" r="4" fill="#222"/>
+  <ellipse cx="780" cy="170" rx="26" ry="18" fill="#d98a8a"/>
+  <text x="680" y="240" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#222">4. ДЕТАЛИ крупно: инструмент, оберег, шлем</text>
+  <text x="680" y="260" text-anchor="middle" font-size="11.5" fill="#444">со стрелками от главной позы (callouts)</text>
+
+  <!-- палитра и материалы -->
+  <rect x="530" y="296" width="145" height="120" rx="8" fill="#f4f1ec" stroke="#c9c2b8" stroke-width="2"/>
+  <rect x="546" y="314" width="24" height="24" fill="#d98a8a"/>
+  <rect x="576" y="314" width="24" height="24" fill="#8fae7e"/>
+  <rect x="606" y="314" width="24" height="24" fill="#5a5e66"/>
+  <rect x="636" y="314" width="24" height="24" fill="#e8e2d5"/>
+  <rect x="546" y="344" width="24" height="24" fill="#8a7f95"/>
+  <rect x="576" y="344" width="24" height="24" fill="#c96b4a"/>
+  <text x="602" y="392" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#222">5. ПАЛИТРА 5–6</text>
+  <text x="602" y="408" text-anchor="middle" font-size="11" fill="#444">цветов</text>
+
+  <rect x="690" y="296" width="140" height="120" rx="8" fill="#f4f1ec" stroke="#c9c2b8" stroke-width="2"/>
+  <circle cx="720" cy="330" r="15" fill="#7d8894"/>
+  <circle cx="760" cy="330" r="15" fill="#b5a58c"/>
+  <circle cx="800" cy="330" r="15" fill="#8fae7e"/>
+  <text x="760" y="372" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#222">6. МАТЕРИАЛЫ</text>
+  <text x="760" y="392" text-anchor="middle" font-size="11" fill="#444">металл · ткань · кафель</text>
+
+  <!-- thumbnails -->
+  <rect x="70" y="448" width="470" height="56" rx="8" fill="#efe9df" stroke="#c9c2b8" stroke-width="2"/>
+  <g fill="#9a93a8">
+    <rect x="86" y="458" width="30" height="36" rx="3"/>
+    <rect x="126" y="458" width="30" height="36" rx="3" fill="#7f8894"/>
+    <rect x="166" y="458" width="30" height="36" rx="3" fill="#a89c8f"/>
+    <rect x="206" y="458" width="30" height="36" rx="3" fill="#8fae7e"/>
+    <rect x="246" y="458" width="30" height="36" rx="3" fill="#b08a6a"/>
+    <rect x="286" y="458" width="30" height="36" rx="3" fill="#95a0b5"/>
+  </g>
+  <text x="340" y="471" font-size="12" font-weight="bold" fill="#222">7. THUMBNAILS вариантов</text>
+  <text x="340" y="489" font-size="11" fill="#444">«вот как я искала дизайн» — мышление, а не догадка</text>
+
+  <!-- стрелки-вызовы -->
+  <line x1="300" y1="170" x2="560" y2="150" stroke="#b06a6a" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <circle cx="300" cy="170" r="4" fill="#b06a6a"/>
+
+  <!-- нижняя плашка -->
+  <rect x="50" y="540" width="800" height="62" rx="10" fill="#eef4e9" stroke="#7ba05f" stroke-width="2"/>
+  <text x="450" y="566" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#2e5223">Лист — документ для производства, а не красивая картинка: по нему моделлер строит 3D.</text>
+  <text x="450" y="588" text-anchor="middle" font-size="13" fill="#444">Единый фон и шаблон у всех листов мира · 3000–4000 px · фигуры не обрезаны краем</text>
+</svg>

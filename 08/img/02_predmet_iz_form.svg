@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Arial, sans-serif">
+  <rect width="960" height="560" fill="#f7f5f2"/>
+  <text x="480" y="36" text-anchor="middle" font-size="26" font-weight="bold" fill="#222">Предмет из простых форм</text>
+  <text x="480" y="62" text-anchor="middle" font-size="15" fill="#555">Сначала большая масса и пропорции, потом детали. На примере тесака</text>
+
+  <!-- шаг 1 -->
+  <rect x="35" y="90" width="270" height="390" rx="14" fill="#fff" stroke="#c9c9c9" stroke-width="2"/>
+  <text x="170" y="118" text-anchor="middle" font-size="18" font-weight="bold" fill="#355d92">1. Главные массы</text>
+  <polygon points="115,170 285,160 285,270 112,282" fill="#8fb6e0" stroke="#2c2c2c" stroke-width="3"/>
+  <rect x="62" y="195" width="62" height="45" rx="14" fill="#f4b183" stroke="#2c2c2c" stroke-width="3"/>
+  <line x1="50" y1="218" x2="136" y2="218" stroke="#d8232a" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="170" y="340" text-anchor="middle" font-size="14" fill="#333">клин/коробка клинка</text>
+  <text x="170" y="362" text-anchor="middle" font-size="14" fill="#333">+ короткий цилиндр рукояти</text>
+  <text x="170" y="405" text-anchor="middle" font-size="13" fill="#555">Сравни: длина клинка часто</text>
+  <text x="170" y="423" text-anchor="middle" font-size="13" fill="#555">в 1,5–2 раза больше его высоты,</text>
+  <text x="170" y="441" text-anchor="middle" font-size="13" fill="#555">рукоять — около половины или меньше</text>
+
+  <!-- шаг 2 -->
+  <rect x="345" y="90" width="270" height="390" rx="14" fill="#fff" stroke="#c9c9c9" stroke-width="2"/>
+  <text x="480" y="118" text-anchor="middle" font-size="18" font-weight="bold" fill="#2f7d45">2. Конструкция</text>
+  <polygon points="425,170 580,160 580,270 422,282" fill="#8fb6e0" stroke="#2c2c2c" stroke-width="3"/>
+  <polygon points="425,170 443,158 598,148 580,160" fill="#c8ddf1" stroke="#2c2c2c" stroke-width="2"/>
+  <polygon points="580,160 598,148 598,258 580,270" fill="#6f98c7" stroke="#2c2c2c" stroke-width="2"/>
+  <ellipse cx="365" cy="218" rx="12" ry="24" fill="#f4b183" stroke="#2c2c2c" stroke-width="3"/>
+  <rect x="365" y="194" width="55" height="48" fill="#f4b183" stroke="#2c2c2c" stroke-width="3"/>
+  <ellipse cx="420" cy="218" rx="12" ry="24" fill="#d79055" stroke="#2c2c2c" stroke-width="3"/>
+  <line x1="350" y1="218" x2="435" y2="218" stroke="#b33a3a" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="480" y="340" text-anchor="middle" font-size="14" fill="#333">покажи толщину и ось</text>
+  <text x="480" y="362" text-anchor="middle" font-size="14" fill="#333">только потом отверстия и заклёпки</text>
+  <text x="480" y="405" text-anchor="middle" font-size="13" fill="#555">Красная линия — ось рукояти.</text>
+  <text x="480" y="423" text-anchor="middle" font-size="13" fill="#555">Если ось кривая, рука будто</text>
+  <text x="480" y="441" text-anchor="middle" font-size="13" fill="#555">держит «сосиску», а не инструмент</text>
+
+  <!-- шаг 3 -->
+  <rect x="655" y="90" width="270" height="390" rx="14" fill="#fff" stroke="#c9c9c9" stroke-width="2"/>
+  <text x="790" y="118" text-anchor="middle" font-size="18" font-weight="bold" fill="#b5476b">3. Контур и детали</text>
+  <path d="M735 170 L890 160 L890 270 L733 282 Z" fill="#c9ccd1" stroke="#2c2c2c" stroke-width="3"/>
+  <rect x="735" y="160" width="155" height="14" fill="#9ca1a8" stroke="#2c2c2c" stroke-width="2"/>
+  <path d="M750 190 L850 184 L828 248 L742 258 Z" fill="#e5e7e9" opacity="0.7"/>
+  <path d="M733 282 L890 270" stroke="#f2f2f2" stroke-width="6"/>
+  <path d="M733 282 L890 270" stroke="#2c2c2c" stroke-width="2"/>
+  <circle cx="862" cy="178" r="10" fill="#f7f5f2" stroke="#2c2c2c" stroke-width="2"/>
+  <rect x="674" y="191" width="62" height="45" rx="14" fill="#6f4428" stroke="#2c2c2c" stroke-width="3"/>
+  <rect x="729" y="190" width="24" height="48" fill="#8f9399" stroke="#2c2c2c" stroke-width="2"/>
+  <circle cx="692" cy="214" r="5" fill="#d7d9dc" stroke="#2c2c2c"/>
+  <circle cx="717" cy="214" r="5" fill="#d7d9dc" stroke="#2c2c2c"/>
+  <text x="790" y="340" text-anchor="middle" font-size="14" fill="#333">детали садятся на конструкцию</text>
+  <text x="790" y="362" text-anchor="middle" font-size="14" fill="#333">а не заменяют её</text>
+  <text x="790" y="405" text-anchor="middle" font-size="13" fill="#555">Хорошая проверка: если стереть</text>
+  <text x="790" y="423" text-anchor="middle" font-size="13" fill="#555">все царапины и блики, предмет</text>
+  <text x="790" y="441" text-anchor="middle" font-size="13" fill="#555">всё равно должен стоять в объёме</text>
+
+  <!-- нижняя формула -->
+  <rect x="145" y="500" width="670" height="42" rx="10" fill="#eef3e8" stroke="#8aa87f" stroke-width="2"/>
+  <text x="480" y="527" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e22">масса → ось/толщина → контур → детали → износ</text>
+</svg>

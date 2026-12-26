@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" font-family="Arial, sans-serif">
+  <rect width="900" height="430" fill="#f7f5f2"/>
+  <text x="450" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Перспектива с одной точкой схода</text>
+
+  <!-- горизонт -->
+  <line x1="40" y1="120" x2="860" y2="120" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="855" y="112" text-anchor="end" font-size="13" fill="#c0392b">горизонт (уровень глаз)</text>
+
+  <!-- точка схода -->
+  <circle cx="330" cy="120" r="5" fill="#c0392b"/>
+  <text x="330" y="104" text-anchor="middle" font-size="14" font-weight="bold" fill="#c0392b">VP</text>
+
+  <!-- пунктирные линии схода от углов куба к VP -->
+  <g stroke="#c0392b" stroke-width="1" stroke-dasharray="4 4" opacity="0.65">
+    <line x1="453.5" y1="159" x2="330" y2="120"/>
+    <line x1="544.5" y1="159" x2="330" y2="120"/>
+    <line x1="544.5" y1="250" x2="330" y2="120"/>
+    <line x1="453.5" y1="250" x2="330" y2="120"/>
+  </g>
+
+  <!-- КУБ: фронт TL(520,180) BR(660,320); задние углы (453.5,159)(544.5,159)(544.5,250)(453.5,250) -->
+  <!-- верхняя грань -->
+  <polygon points="520,180 660,180 544.5,159 453.5,159" fill="#dfe9f2" stroke="#333" stroke-width="2"/>
+  <!-- левая грань -->
+  <polygon points="520,180 453.5,159 453.5,250 520,320" fill="#b9c8d8" stroke="#333" stroke-width="2"/>
+  <!-- передняя грань -->
+  <rect x="520" y="180" width="140" height="140" fill="#eef3e8" stroke="#333" stroke-width="2.5"/>
+
+  <!-- подписи граней -->
+  <text x="590" y="256" text-anchor="middle" font-size="13" fill="#333">передняя грань —</text>
+  <text x="590" y="272" text-anchor="middle" font-size="13" fill="#333">без искажений</text>
+  <text x="478" y="210" text-anchor="middle" font-size="11" fill="#2c3e55" transform="rotate(-90 478 210)"></text>
+  <text x="590" y="165" text-anchor="middle" font-size="12" fill="#2c3e55">верх видна: куб ниже горизонта</text>
+
+  <!-- аннотации слева -->
+  <g>
+    <rect x="60" y="200" width="270" height="150" rx="10" fill="#fff" stroke="#bbb"/>
+    <text x="195" y="226" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Когда использовать</text>
+    <text x="76" y="252" font-size="13" fill="#444">• объект смотрит на тебя</text>
+    <text x="76" y="272" font-size="13" fill="#444">  «в лоб» одной гранью</text>
+    <text x="76" y="292" font-size="13" fill="#444">• коридоры, комнаты, улицы,</text>
+    <text x="76" y="312" font-size="13" fill="#444">  уходящие вглубь</text>
+    <text x="76" y="332" font-size="13" fill="#444">• всё, что «прямо перед глазами»</text>
+  </g>
+
+  <!-- правила -->
+  <rect x="380" y="368" width="500" height="48" rx="8" fill="#eef3e8" stroke="#8aa87f"/>
+  <text x="630" y="388" text-anchor="middle" font-size="13" fill="#2c3e22">Линии глубины сходятся в ОДНУ точку VP на горизонте.</text>
+  <text x="630" y="406" text-anchor="middle" font-size="13" fill="#2c3e22">Горизонтали остаются горизонтальными, вертикали — вертикальными.</text>
+</svg>

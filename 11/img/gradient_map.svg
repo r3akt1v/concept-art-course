@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Arial, sans-serif">
+  <defs>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#111"/>
+      <stop offset="0.5" stop-color="#888"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="night" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1b1440"/>
+      <stop offset="0.5" stop-color="#5d6b8f"/>
+      <stop offset="1" stop-color="#ffc46b"/>
+    </linearGradient>
+    <radialGradient id="ballgray" cx="0.35" cy="0.3" r="1">
+      <stop offset="0" stop-color="#eee"/>
+      <stop offset="0.55" stop-color="#999"/>
+      <stop offset="1" stop-color="#222"/>
+    </radialGradient>
+    <radialGradient id="ballcolor" cx="0.35" cy="0.3" r="1">
+      <stop offset="0" stop-color="#ffc46b"/>
+      <stop offset="0.55" stop-color="#5d6b8f"/>
+      <stop offset="1" stop-color="#1b1440"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="560" fill="#f7f5f2"/>
+  <text x="450" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Gradient Map: тон картинки становится цветом градиента</text>
+
+  <!-- сфера до -->
+  <circle cx="130" cy="200" r="85" fill="url(#ballgray)"/>
+  <text x="130" y="320" text-anchor="middle" font-size="15" fill="#222">Сцена в тоне (ЧБ)</text>
+
+  <!-- стрелка -->
+  <line x1="230" y1="200" x2="320" y2="200" stroke="#555" stroke-width="3"/>
+  <polygon points="320,192 340,200 320,208" fill="#555"/>
+
+  <!-- сфера после -->
+  <circle cx="430" cy="200" r="85" fill="url(#ballcolor)"/>
+  <text x="430" y="320" text-anchor="middle" font-size="15" fill="#222">После Gradient Map</text>
+
+  <!-- объяснение градиентов -->
+  <text x="120" y="380" font-size="15" font-weight="bold" fill="#222">Тон оригинала:</text>
+  <rect x="120" y="392" width="300" height="28" fill="url(#gray)" stroke="#888"/>
+  <text x="120" y="440" font-size="13" fill="#444">тени</text>
+  <text x="385" y="440" font-size="13" fill="#444">света</text>
+
+  <line x1="420" y1="406" x2="470" y2="406" stroke="#555" stroke-width="2.5"/>
+  <polygon points="470,398 488,406 470,414" fill="#555"/>
+
+  <text x="510" y="380" font-size="15" font-weight="bold" fill="#222">Заменяется на цвета градиента:</text>
+  <rect x="510" y="392" width="300" height="28" fill="url(#night)" stroke="#888"/>
+  <text x="510" y="440" font-size="13" fill="#444">тени — индиго</text>
+  <text x="640" y="440" font-size="13" fill="#444">середина — серо-синий</text>
+  <text x="510" y="462" font-size="13" fill="#444">света — янтарь (справа)</text>
+
+  <!-- рецепт -->
+  <rect x="510" y="90" width="350" height="180" rx="10" fill="#fff" stroke="#c9c2b8" stroke-width="2"/>
+  <text x="532" y="120" font-weight="bold" font-size="16" fill="#222">Ночной рецепт (подъезд!):</text>
+  <rect x="532" y="136" width="20" height="14" fill="#1b1440"/>
+  <text x="560" y="148" font-size="14" fill="#222">тени → тёмный индиго</text>
+  <rect x="532" y="166" width="20" height="14" fill="#5d6b8f"/>
+  <text x="560" y="178" font-size="14" fill="#222">середина → серо-синий</text>
+  <rect x="532" y="196" width="20" height="14" fill="#ffc46b"/>
+  <text x="560" y="208" font-size="14" fill="#222">света → тёплый янтарный</text>
+  <text x="532" y="240" font-size="13" fill="#444">Непрозрачность слоя-фильтра 50–80%,</text>
+  <text x="532" y="258" font-size="13" fill="#444">чтобы не задушить локальные цвета.</text>
+
+  <text x="450" y="530" text-anchor="middle" font-size="14" fill="#444">Один фильтр = новое время суток. Пять вариантов градиента — пять настроений одной сцены за 10 минут.</text>
+</svg>

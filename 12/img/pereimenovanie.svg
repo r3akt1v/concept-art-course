@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 584" font-family="Arial, sans-serif">
+  <rect width="900" height="584" fill="#f7f5f2"/>
+  <text x="450" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Имена файлов: хаос → порядок</text>
+
+  <!-- левая колонка: до -->
+  <rect x="50" y="64" width="370" height="300" rx="10" fill="#fbeeee" stroke="#b06a6a" stroke-width="2"/>
+  <text x="235" y="92" text-anchor="middle" font-size="16" font-weight="bold" fill="#8a3d3d">ДО — как было</text>
+  <g font-size="13" fill="#333">
+    <rect x="70" y="108" width="330" height="34" rx="6" fill="#fff" stroke="#d9b3b3"/>
+    <text x="84" y="130">fdgdgdggdggdg.jpg</text>
+    <rect x="70" y="150" width="330" height="34" rx="6" fill="#fff" stroke="#d9b3b3"/>
+    <text x="84" y="172">7787tughjb4444.png</text>
+    <rect x="70" y="192" width="330" height="34" rx="6" fill="#fff" stroke="#d9b3b3"/>
+    <text x="84" y="214">14.jpg</text>
+    <rect x="70" y="234" width="330" height="34" rx="6" fill="#fff" stroke="#d9b3b3"/>
+    <text x="84" y="256">киса2.jpg</text>
+    <rect x="70" y="276" width="330" height="34" rx="6" fill="#fff" stroke="#d9b3b3"/>
+    <text x="84" y="298">лист финальный (2) копия.png</text>
+    <rect x="70" y="318" width="330" height="34" rx="6" fill="#fff" stroke="#d9b3b3"/>
+    <text x="84" y="340">безымянный111.png</text>
+  </g>
+  <text x="235" y="386" text-anchor="middle" font-size="12.5" fill="#8a3d3d">через месяц не найти, что где; кириллица и пробелы</text>
+  <text x="235" y="404" text-anchor="middle" font-size="12.5" fill="#8a3d3d">ломаются в почте и облаках; «финальный (2)» — бесконечен</text>
+
+  <!-- стрелка -->
+  <line x1="424" y1="214" x2="470" y2="214" stroke="#555" stroke-width="3"/>
+  <polygon points="470,204 492,214 470,224" fill="#555"/>
+
+  <!-- правая колонка: после -->
+  <rect x="496" y="64" width="354" height="300" rx="10" fill="#eef4e9" stroke="#7ba05f" stroke-width="2"/>
+  <text x="673" y="92" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e5223">ПОСЛЕ — стандарт</text>
+  <g font-size="12.5" fill="#333">
+    <rect x="514" y="108" width="318" height="34" rx="6" fill="#fff" stroke="#a9c39a"/>
+    <text x="526" y="130">navi_char_witch_sheet_v02.png</text>
+    <rect x="514" y="150" width="318" height="34" rx="6" fill="#fff" stroke="#a9c39a"/>
+    <text x="526" y="172">navi_char_kudryavaya_sheet_v01.png</text>
+    <rect x="514" y="192" width="318" height="34" rx="6" fill="#fff" stroke="#a9c39a"/>
+    <text x="526" y="214">navi_env_podyezd_night_final.jpg</text>
+    <rect x="514" y="234" width="318" height="34" rx="6" fill="#fff" stroke="#a9c39a"/>
+    <text x="526" y="256">navi_char_stazherka_sheet_v01.png</text>
+    <rect x="514" y="276" width="318" height="34" rx="6" fill="#fff" stroke="#a9c39a"/>
+    <text x="526" y="298">navi_props_instrumenty_v01.png</text>
+    <rect x="514" y="318" width="318" height="34" rx="6" fill="#fff" stroke="#a9c39a"/>
+    <text x="526" y="340">navi_keyframe_vanna_after_v01.jpg</text>
+  </g>
+  <text x="673" y="386" text-anchor="middle" font-size="12.5" fill="#2e5223">понятно без открытия файла; сортируется само;</text>
+  <text x="673" y="404" text-anchor="middle" font-size="12.5" fill="#2e5223">не стыдно отправить арт-директору</text>
+
+  <!-- формула -->
+  <rect x="50" y="424" width="800" height="56" rx="10" fill="#fff" stroke="#c9c2b8" stroke-width="2"/>
+  <text x="450" y="449" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">проект_тип_предмет_версия.расширение</text>
+  <text x="450" y="469" text-anchor="middle" font-size="12.5" fill="#444">типы: char · env · prop · keyframe · sheet    версии: v01, v02 … final    только латиница, нижний регистр, без пробелов</text>
+
+  <!-- правила -->
+  <g font-size="13" fill="#333">
+    <text x="70" y="504">✔ латиница и подчёркивания — ничего не ломается в почте и облаках</text>
+    <text x="70" y="526">✔ версии идут вверх, «final» — один; исходники .kra/.clip лежат отдельно от экспорта</text>
+    <text x="70" y="548">✘ никогда: «финальный», «финальный2», «точно_финальный» — версии решают это честно</text>
+    <text x="70" y="570">✘ никогда имён лбом по клавиатуре — файл переживёт твоё настроение и твою память</text>
+  </g>
+</svg>

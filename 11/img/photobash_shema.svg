@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" font-family="Arial, sans-serif">
+  <rect width="900" height="600" fill="#f7f5f2"/>
+  <text x="450" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Фотобаш: 5 операций вживления фото в живопись</text>
+
+  <!-- фото-кусок слева -->
+  <rect x="50" y="80" width="180" height="130" fill="#9aa7b1" stroke="#555" stroke-width="2"/>
+  <rect x="50" y="80" width="180" height="50" fill="#7e8c98"/>
+  <polygon points="50,210 110,130 170,210" fill="#6e7b86"/>
+  <circle cx="180" cy="105" r="14" fill="#e8e2c9"/>
+  <text x="140" y="232" text-anchor="middle" font-size="14" fill="#222">кусок фото</text>
+
+  <line x1="240" y1="145" x2="290" y2="145" stroke="#555" stroke-width="3"/>
+  <polygon points="290,137 310,145 290,153" fill="#555"/>
+
+  <!-- 5 шагов -->
+  <g font-size="14" fill="#222">
+    <!-- шаг 1 -->
+    <rect x="310" y="70" width="270" height="84" rx="9" fill="#fff" stroke="#c9c2b8" stroke-width="2"/>
+    <circle cx="338" cy="98" r="13" fill="#3a6ea8"/>
+    <text x="338" y="103" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">1</text>
+    <text x="360" y="95" font-weight="bold">Перспектива и масштаб</text>
+    <text x="360" y="115" font-size="12.5" fill="#444">Ctrl+T (Perspective/Warp) — фото ложится</text>
+    <text x="360" y="132" font-size="12.5" fill="#444">в перспективу сцены, иначе не спасти</text>
+
+    <!-- шаг 2 -->
+    <rect x="310" y="168" width="270" height="84" rx="9" fill="#fff" stroke="#c9c2b8" stroke-width="2"/>
+    <circle cx="338" cy="196" r="13" fill="#3a6ea8"/>
+    <text x="338" y="201" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">2</text>
+    <text x="360" y="193" font-weight="bold">Тон</text>
+    <text x="360" y="213" font-size="12.5" fill="#444">ЧБ-проверка: света и тени фото совпадают</text>
+    <text x="360" y="230" font-size="12.5" fill="#444">со сценой. Подгони уровнями (Levels)</text>
+
+    <!-- шаг 3 -->
+    <rect x="310" y="266" width="270" height="84" rx="9" fill="#fff" stroke="#c9c2b8" stroke-width="2"/>
+    <circle cx="338" cy="294" r="13" fill="#3a6ea8"/>
+    <text x="338" y="299" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">3</text>
+    <text x="360" y="291" font-weight="bold">Цвет</text>
+    <text x="360" y="311" font-size="12.5" fill="#444">Перекрась в палитру сцены: слой в режиме</text>
+    <text x="360" y="328" font-size="12.5" fill="#444">Color поверх фото + Gradient Map на всё</text>
+
+    <!-- шаг 4 -->
+    <rect x="310" y="364" width="270" height="84" rx="9" fill="#fff" stroke="#c9c2b8" stroke-width="2"/>
+    <circle cx="338" cy="392" r="13" fill="#3a6ea8"/>
+    <text x="338" y="397" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">4</text>
+    <text x="360" y="389" font-weight="bold">Края</text>
+    <text x="360" y="409" font-size="12.5" fill="#444">Смягчи часть краёв, смешай с мазками,</text>
+    <text x="360" y="426" font-size="12.5" fill="#444">края в тени — утащи в тень</text>
+
+    <!-- шаг 5 -->
+    <rect x="310" y="462" width="270" height="84" rx="9" fill="#fff" stroke="#c9c2b8" stroke-width="2"/>
+    <circle cx="338" cy="490" r="13" fill="#3a6ea8"/>
+    <text x="338" y="495" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">5</text>
+    <text x="360" y="487" font-weight="bold">Шум и дорисовка</text>
+    <text x="360" y="507" font-size="12.5" fill="#444">Лёгкое зерно поверх всего + ручная</text>
+    <text x="360" y="524" font-size="12.5" fill="#444">дорисовка бликов и деталей по фото</text>
+  </g>
+
+  <!-- легальные источники справа -->
+  <rect x="620" y="90" width="240" height="240" rx="10" fill="#eef4e9" stroke="#7ba05f" stroke-width="2"/>
+  <text x="640" y="120" font-weight="bold" font-size="16" fill="#2e5223">Легальные фото:</text>
+  <text x="640" y="150" font-size="13.5" fill="#222">• unsplash.com</text>
+  <text x="640" y="172" font-size="13.5" fill="#222">• pexels.com</text>
+  <text x="640" y="194" font-size="13.5" fill="#222">• polyhaven.com (CC0)</text>
+  <text x="640" y="216" font-size="13.5" fill="#222">• СВОИ фото телефоном —</text>
+  <text x="640" y="235" font-size="13.5" fill="#222">лучшее, что есть!</text>
+  <text x="640" y="268" font-size="12.5" fill="#444">Pinterest и ArtStation — только</text>
+  <text x="640" y="286" font-size="12.5" fill="#444">смотреть, не вставлять в работу</text>
+
+  <rect x="620" y="350" width="240" height="110" rx="10" fill="#f6e9e9" stroke="#b06a6a" stroke-width="2"/>
+  <text x="640" y="378" font-weight="bold" font-size="15" fill="#7a2e2e">Не вставляй:</text>
+  <text x="640" y="402" font-size="13" fill="#222">чужие фото из Google/Pinterest,</text>
+  <text x="640" y="422" font-size="13" fill="#222">чужие арты, скрины игр —</text>
+  <text x="640" y="442" font-size="13" fill="#222">это не твоё, в портфолио нельзя</text>
+
+  <text x="450" y="575" text-anchor="middle" font-size="14" fill="#444">Метрика: человек со стороны не должен понять, где тут фото, а где кисть.</text>
+</svg>
